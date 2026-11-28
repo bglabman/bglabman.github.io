@@ -1,34 +1,53 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>{{ page.title }}</title>
-    
-    <link rel="stylesheet" type="text/css" href="/css/main.css">
-  
-  </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.name %}{{ page.title }} · {{ site.name }}{% else %}{{ site.name }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <meta name="author" content="{{ site.name }}">
+  <meta property="og:title" content="{{ page.title | default: site.name }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before paint so there's no flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
 
+  <button class="cord" type="button" aria-label="Pull the light cord (toggle dark mode)" title="pull me">
+    <span class="cord-string"></span><span class="cord-knob"></span>
+  </button>
 
-  <body>
-    <nav>
-<ul>
-<li><a href="/">Home</a></li>
-<li><a href="/about">About</a></li>
-<li><a href="/cv">Resume</a></li>
-<li><a href="/games">Games</a></li>
-
-</ul>
+  <header class="site-header">
+    <a class="logo" href="/" aria-label="Home" data-logo><span>b</span><span>g</span></a>
+    <nav aria-label="Main">
+      {% assign here = page.url | remove: 'index.html' %}
+      <a href="/about/"{% if here == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="/glabimals/"{% if here == '/glabimals/' %} aria-current="page"{% endif %}>Glabimals</a>
+      <a href="/games/"{% if here == '/games/' %} aria-current="page"{% endif %}>Games</a>
+      <a href="/cv/"{% if here == '/cv/' %} aria-current="page"{% endif %}>Resume</a>
     </nav>
-<div class="container">
+  </header>
 
-  {{ content }}
+  <main id="main" class="page {{ page.class }}">
+{{ content }}
+  </main>
 
-</div>
-  
-  <footer>
-   <ul>
-   <li><a href="mailto:benglabman@gmail.com?subject=Job Offer &body=I want to hire you to work at my company with a starting salary of $250,000 dollars" target="_blank">email</a></li>
-   </ul>
+  <footer class="site-footer">
+    <a href="mailto:benglabman@gmail.com?subject=Hello%20from%20your%20website">benglabman@gmail.com</a>
+    <a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a>
+    <a class="secret-count" href="/secrets.html" hidden></a>
   </footer>
-  </body>
 
+  <div class="toast-shelf" aria-live="polite"></div>
+  <script src="/js/secrets.js"></script>
+</body>
 </html>

@@ -1,18 +1,108 @@
 ---
 layout: default
 title: Ben Glabman
+description: Ben Glabman's corner of the internet. Surfing, music, pixel pets, small games, and an unreasonable number of secrets.
+class: home
 ---
-	<div class="blurb">
-		<h1>Hi there, I'm Ben</h1>
-	</div> 
-			
-<p onclick="changeThis(this, &#39;Make yourself at home!&#39;, &#39;000&#39;)">
-       Welcome to my Website.
-      </p>
+<section class="hero">
+  <h1><button class="clicky wave" type="button" aria-label="Wave">Hi,</button> I’m <button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Period">.</button></h1>
 
-      <script> function changeThis(elem, txt, clr) {
-        x= elem; 
-        y= x.innerHTML = txt;
-        x.style.color = clr;
-       } 
-         </script>
+  <p class="lede">I grew up surfing in Newport Beach, I make music, and I build small, strange things on the internet. Most recently that's <a href="/glabimals/">a game about pixel pets with problems</a>. Almost everything on this site is clickable, including plenty that shouldn't be.</p>
+
+  <p class="welcome"><button class="clicky" type="button" id="welcome">Welcome to my website.</button></p>
+</section>
+
+<ul class="doors">
+  <li><a href="/about/"><span class="door-name">About</span><span class="door-note">The official story. Mostly true.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
+  <li><a href="/glabimals/"><span class="door-name">Glabimals</span><span class="door-note">60+ tiny pets, free on the App Store. Every one of them has issues.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
+  <li><a href="/games/"><span class="door-name">Games</span><span class="door-note">Chess, Snake, Breakout and other things I made instead of studying.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
+  <li><a href="/cv/"><span class="door-name">Resume</span><span class="door-note">Technically a resume.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
+</ul>
+
+<!-- TODO: peeking Glabimal goes here once the real game sprites are in /assets/glab/ -->
+
+<script>
+(function () {
+  // "Hi," waves back.
+  var wave = document.querySelector('.hero .wave');
+  wave.addEventListener('click', function () {
+    wave.animate([
+      { transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-8deg)' },
+      { transform: 'rotate(14deg)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(0)' }
+    ], { duration: 900, easing: 'ease-in-out' });
+  });
+
+  // Who is Ben, really?
+  var names = ['Ben', 'Benjamin', 'Benny', 'B. Glabman, Esq.', 'Big Ben', 'Gentle Ben', 'the guy who made this', 'running out of names', 'Ben'];
+  var nameEl = document.querySelector('.hero .name');
+  var n = 0;
+  nameEl.addEventListener('click', function () {
+    n = (n + 1) % names.length;
+    nameEl.textContent = names[n];
+    if (n === names.length - 1) { Secrets.find('name'); n = 0; }
+  });
+
+  // The period is loose.
+  var dot = document.querySelector('.hero .dot');
+  dot.addEventListener('click', function () {
+    dot.classList.add('rolling');
+    dot.disabled = true;
+    Secrets.find('dot');
+    setTimeout(function () { dot.style.visibility = 'hidden'; }, 2400);
+  });
+
+  // The welcome mat. (The first two lines are from the 2014 version of this site.)
+  var lines = [
+    'Welcome to my website.',
+    'Make yourself at home!',
+    'Shoes off, please.',
+    'Snacks are in the cupboard.',
+    'Not that cupboard.',
+    'Okay, you’ve made yourself a little too at home.',
+    'Are you… living here now?',
+    'Fine. Here’s a key. 🔑'
+  ];
+  var welcome = document.getElementById('welcome');
+  var w = 0;
+  welcome.addEventListener('click', function () {
+    if (w >= lines.length - 1) { welcome.textContent = '(You already have a key.)'; return; }
+    w++;
+    welcome.textContent = lines[w];
+    if (w === lines.length - 1) Secrets.find('welcome');
+  });
+
+  // Patience.
+  var idleTimer, wasIdle = false;
+  function poke() {
+    if (wasIdle) { wasIdle = false; welcome.textContent = 'Oh! You startled me.'; }
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      wasIdle = true;
+      welcome.textContent = '…hello? Are you still there?';
+      Secrets.find('idle');
+    }, 45000);
+  }
+  ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
+  poke();
+
+  // Something small lives at the bottom of the screen.
+  var sprites = ['drop', 'rock', 'sprout', 'ember', 'imp'];
+  var sayings = ['hi!', 'you found me!', 'don’t tell Ben I’m down here', 'I live here now', 'is it snack time', 'shhh, I’m hiding', '*happy noises*'];
+  var peeker = document.querySelector('.peeker');
+  if (!peeker) return;
+  var pick = sprites[Math.floor(Math.random() * sprites.length)];
+  peeker.querySelector('img').src = '/assets/glab/' + pick + '.png';
+  peeker.style.left = (8 + Math.random() * 74) + '%';
+  var said = 0;
+  peeker.addEventListener('click', function () {
+    peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
+    var old = peeker.querySelector('.bubble'); if (old) old.remove();
+    var b = document.createElement('span');
+    b.className = 'bubble';
+    b.textContent = sayings[said++ % sayings.length];
+    peeker.appendChild(b);
+    setTimeout(function () { b.remove(); }, 2200);
+    Secrets.find('peeker');
+  });
+})();
+</script>
