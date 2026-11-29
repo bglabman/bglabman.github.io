@@ -19,7 +19,7 @@ class: home
   <li><a href="/cv/"><span class="door-name">Resume</span><span class="door-note">Technically a resume.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 
-<!-- TODO: peeking Glabimal goes here once the real game sprites are in /assets/glab/ -->
+<button class="peeker" type="button" aria-label="Something small is peeking up from the bottom of the screen"><img src="/assets/glab/wee.png" alt="" width="108" height="108"></button>
 
 <script>
 (function () {
@@ -86,24 +86,53 @@ class: home
   ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
   poke();
 
-  // Something small lives at the bottom of the screen.
-  var sprites = ['drop', 'rock', 'sprout', 'ember', 'imp'];
-  var sayings = ['hi!', 'you found me!', 'don’t tell Ben I’m down here', 'I live here now', 'is it snack time', 'shhh, I’m hiding', '*happy noises*'];
+  // Something small lives at the bottom of the screen. (Real in-game sprites: _1 idle, _2 happy, _5 surprised, _8 asleep.)
+  var LINES = {
+    wee: ['blub!', 'you found me!', '*sploosh*'],
+    fropo: ['hello.', 'Fropo remains unbothered.', 'I am a rock. I live here.'],
+    zippy: ['bzzt!', 'gotta go fast', 'don’t make it weird'],
+    grungle: ['*brooding*', 'what.', 'I smell fine.'],
+    flae: ['careful, I’m warm', 'hi!!', 'do not touch the tail'],
+    chomploot: ['*creak*', 'I’m not a chest', 'okay I’m a little bit a chest'],
+    babuska: ['finally you visit', 'you look thin. eat.', 'I made soup'],
+    cheezo: ['fastest glabimal alive', 'for 6 seconds', 'I’m tired now'],
+    george: ['*rustle*', '…', 'his name is George. I’m George.']
+  };
+  var who = Object.keys(LINES)[Math.floor(Math.random() * 9)];
   var peeker = document.querySelector('.peeker');
   if (!peeker) return;
-  var pick = sprites[Math.floor(Math.random() * sprites.length)];
-  peeker.querySelector('img').src = '/assets/glab/' + pick + '.png';
+  var img = peeker.querySelector('img');
+  function frame(n) { img.src = '/assets/glab/' + who + '_' + n + '.png'; }
+  [1, 2, 5, 8].forEach(function (n) { new Image().src = '/assets/glab/' + who + '_' + n + '.png'; });
+  frame(1);
+  peeker.setAttribute('aria-label', who.charAt(0).toUpperCase() + who.slice(1) + ' is peeking up from the bottom of the screen');
   peeker.style.left = (8 + Math.random() * 74) + '%';
-  var said = 0;
-  peeker.addEventListener('click', function () {
-    peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
+  var pokes = 0, asleep = false, back;
+  peeker.addEventListener('pointerenter', function () { if (!asleep) frame(5); });
+  peeker.addEventListener('pointerleave', function () { if (!asleep) frame(1); });
+  function say(text) {
     var old = peeker.querySelector('.bubble'); if (old) old.remove();
     var b = document.createElement('span');
     b.className = 'bubble';
-    b.textContent = sayings[said++ % sayings.length];
+    b.textContent = text;
     peeker.appendChild(b);
     setTimeout(function () { b.remove(); }, 2200);
+  }
+  peeker.addEventListener('click', function () {
     Secrets.find('peeker');
+    if (asleep) return say('shhh. it’s sleeping.');
+    pokes++;
+    if (pokes >= 7) {
+      asleep = true;
+      frame(8);
+      peeker.classList.add('asleep');
+      return say('zzz');
+    }
+    peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
+    frame(2);
+    clearTimeout(back); back = setTimeout(function () { if (!asleep) frame(1); }, 900);
+    var lines = LINES[who];
+    say(pokes === 5 ? 'I’m getting sleepy' : lines[(pokes - 1) % lines.length]);
   });
 })();
 </script>

@@ -94,7 +94,8 @@
     pet: function (a) {
       var p = (a[0] || '').toLowerCase();
       if (!p) return print('pet who? Try: ' + Object.keys(PETS).join(', '));
-      print(PETS[p] ? '♥ ' + PETS[p] : 'There’s no Glabimal called ' + esc(a[0]) + '. Yet.');
+      if (!PETS[p]) return print('There’s no Glabimal called ' + esc(a[0]) + '. Yet.');
+      print('<img class="term-sprite" src="/assets/glab/' + p + '_2.png" alt="' + p + ', happy" width="72" height="72"><br>♥ ' + PETS[p]);
     },
     whoami: function () { print('A visitor with excellent taste. ' + Secrets.count() + ' of ' + Secrets.total() + ' secrets found, so far.'); },
     secrets: function () { print(Secrets.count() + ' / ' + Secrets.total() + ' found. Full list: <a href="/secrets.html">secrets.html</a>'); },

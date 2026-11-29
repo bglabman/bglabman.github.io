@@ -263,14 +263,14 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
   position: fixed;
   bottom: -14px;
   left: 12%;
-  width: 46px;
+  width: 64px;
   cursor: pointer;
   z-index: 30;
   transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
   transform: translateY(70%);
 }
 .peeker img { width: 100%; display: block; image-rendering: pixelated; }
-.peeker:hover, .peeker:focus-visible { transform: translateY(35%); }
+.peeker:hover, .peeker:focus-visible, .peeker.asleep { transform: translateY(35%); }
 .peeker.hop { animation: hop .7s cubic-bezier(.3, 1.4, .5, 1); }
 .peeker.gone { transform: translateY(140%); pointer-events: none; }
 @keyframes hop { 0% { transform: translateY(70%); } 45% { transform: translateY(-80%) rotate(-8deg); } 100% { transform: translateY(70%); } }
@@ -493,7 +493,7 @@ html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px
 .quiz input { accent-color: var(--accent); }
 .quiz-form .store-btn { justify-self: start; }
 .quiz-result { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
-.quiz-result img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); animation: squish .6s; }
+.quiz-result > img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); animation: squish .6s; }
 .quiz-name { font: 700 clamp(2.5rem, 8vw, 4rem)/1 var(--serif); margin: 0 0 .5rem; color: var(--accent); }
 
 .g-cta { margin-top: 5rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 24px; background: #1f182a; color: #eeeae3; text-align: center; }
@@ -569,7 +569,8 @@ html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px
 .go-back { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), background-color .2s; }
 
 .lost-art { margin: 2rem 0; }
-.lost-art img { width: min(270px, 70vw); animation: suspicious 3s ease-in-out infinite; }
+.lost-art img { width: min(216px, 60vw); height: auto; image-rendering: pixelated; animation: suspicious 3s ease-in-out infinite; }
+.lost-art figcaption { color: var(--muted); font: italic .95rem var(--serif); margin-top: .25rem; }
 @keyframes suspicious { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-4px); } }
 
 .versions { list-style: none; padding: 0; margin: 2.5rem 0 0; border-left: 2px solid var(--line); }
@@ -663,6 +664,11 @@ html.tier-1 .cord-knob::after { content: ""; position: absolute; left: 50%; top:
 @keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; } }
 html.tier-3:not(.completionist) .logo span { background: linear-gradient(90deg, var(--ink), var(--accent), #ff6b8b, var(--ink)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3s linear infinite; }
 
+/* Real Glabimal sprites in odd places */
+.quiz-sprite { width: 72px; height: auto; vertical-align: middle; image-rendering: pixelated; animation: cheer 1s ease-in-out infinite; }
+@keyframes cheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.term-sprite { image-rendering: pixelated; display: inline-block; margin: .25rem 0; }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */
@@ -672,7 +678,7 @@ html.tier-3:not(.completionist) .logo span { background: linear-gradient(90deg, 
   .g-hero-art { max-width: 340px; }
   .pet-grid { grid-template-columns: repeat(2, 1fr); }
   .quiz-result { grid-template-columns: 1fr; }
-  .quiz-result img { max-width: 240px; }
+  .quiz-result > img { max-width: 240px; }
 }
 
 /* ---------- Motion preferences ---------- */

@@ -27,7 +27,7 @@
     welcome:    { name: 'The Welcome Mat',     where: 'Home',       hint: 'Make yourself at home. Then keep doing that.' },
     dot:        { name: 'Loose Punctuation',   where: 'Home',       hint: 'Full stop.' },
     idle:       { name: 'Patience',            where: 'Home',       hint: 'Do absolutely nothing on the home page.' },
-    // peeker: { name: 'Something Small', where: 'Home', hint: 'Look down.' },  // re-enable once the real game sprites are in assets/glab/
+    peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Look down.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where did Ben grow up, again?' },
     quack:      { name: 'Go Ducks',            where: 'About',      hint: 'University of Oregon has a mascot.' },

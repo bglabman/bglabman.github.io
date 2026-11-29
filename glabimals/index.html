@@ -97,7 +97,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     <img alt="" width="540" height="675">
     <div>
       <p class="kicker">Today, you are</p>
-      <p class="quiz-name"></p>
+      <p class="quiz-name"><span></span> <img class="quiz-sprite" alt="" width="108" height="108"></p>
       <p class="quiz-blurb"></p>
       <button class="clicky quiz-again" type="button">Take it again (you’ll change)</button>
     </div>
@@ -246,7 +246,8 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     var best = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; })[0];
     result.querySelector('img').src = '/assets/glabimals/meet/' + best + '.jpg';
     result.querySelector('img').alt = PETS[best].name;
-    result.querySelector('.quiz-name').textContent = PETS[best].name + '.';
+    result.querySelector('.quiz-name span').textContent = PETS[best].name + '.';
+    result.querySelector('.quiz-sprite').src = '/assets/glab/' + best + '_9.png';
     result.querySelector('.quiz-blurb').textContent = PETS[best].blurb;
     form.hidden = true;
     result.hidden = false;
