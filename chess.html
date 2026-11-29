@@ -1,14 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Chess</title>
+  <title>Chess · Ben Glabman</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ben Glabman">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before paint so there's no flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/game-chrome.css">
-    <meta charset="UTF-8">
-   <link href="style.css" rel="stylesheet" type="text/css"/>
+  <style>
+    #board-wrap { --board: min(calc(100vw - 2 * var(--gutter)), 480px); width: var(--board); }
+    .board {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      outline: 1px solid var(--line);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .board td {
+      height: calc(var(--board) / 8);
+      padding: 0;
+      text-align: center;
+      vertical-align: middle;
+      font: 400 clamp(1.75rem, 10vw, 3.1rem)/1 "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", "Apple Symbols", serif;
+      color: #1d1b19;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      transition: background-color .12s ease;
+    }
+    .board td.light { background: #efe6d6; }
+    .board td.dark { background: #b9a587; }
+    .board td.selected { background: #ffb547; box-shadow: inset 0 0 0 3px #c2410c; }
+    @media (hover: hover) { .board td:hover { filter: brightness(1.06); } }
+  </style>
 </head>
-<body style="color:black;">
-  <div id="nav"><a class="back-chip" href="/games/">← Arcade</a> </div>
+<body class="arcade-page">
+<a class="back-chip" href="/games/">← Arcade</a>
+
+<main class="arcade">
+  <header class="arcade-head">
+    <h1>Chess</h1>
+    <p class="how">You’re white. Tap a piece, then tap where it should go. The engine trusts you completely, so please don’t cheat. It will notice. (It will not notice.)</p>
+  </header>
+
+  <div class="stage">
+    <div id="board-wrap"></div>
+    <p class="status" id="chess-status" aria-live="polite">Your move.</p>
+  </div>
+</main>
+
 <script>
 ///////////////////////////////////////////////////////////////////////////////////
 //                                                                               //
@@ -319,7 +371,7 @@ function print_board()
 
 function draw_board(){
   // create HTML rable tag
-  var chess_board = '<table align="center" cellspacing="0">';
+  var chess_board = '<table class="board" cellspacing="0">';
   
   // loop over board rows
   for (var row = 0; row < 8; row++)
@@ -336,7 +388,7 @@ function draw_board(){
       // make sure square is on board
       if ((square & 0x88) == 0)
         // create table cell
-        chess_board += '<td align="center" id="' + square + '"bgcolor="#' + ( ((col + row) % 2) ? 'aaa' : 'eee') + '" width="60" height="60" style="font-size: 50px;" onclick="make_move(this.id)"></td>'
+        chess_board += '<td id="' + square + '" class="' + ( ((col + row) % 2) ? 'dark' : 'light') + '" onclick="make_move(this.id)"></td>'
     }
     
     // close table row tag
@@ -347,7 +399,7 @@ function draw_board(){
   chess_board += '</table>';
   
   // render chess board to screen
-  document.write(chess_board);
+  document.getElementById('board-wrap').innerHTML = chess_board;
 }
 
 // update board position (draw pieces)
@@ -365,7 +417,8 @@ function update_board()
       // make sure square is on board
       if ((square & 0x88) == 0)
         // draw pieces
-        document.getElementById(square).innerHTML = pieces[board[square] & 15].replace('.', '');
+        // (\uFE0E asks for the text glyph, so phones don't draw an emoji pawn)
+        document.getElementById(square).innerHTML = pieces[board[square] & 15].replace('.', '') + ((board[square] & 15) ? '\uFE0E' : '');
     }
   }
 }
@@ -379,6 +432,13 @@ var user_source, user_target;
 // default search depth
 var search_depth = 3;
 
+// how many moves the human has made
+var player_moves = 0;
+
+function set_status(html) {
+  document.getElementById('chess-status').innerHTML = html;
+}
+
 function make_move(sq) {
   // convert div ID to square index
   var click_sq = parseInt(sq, 10)
@@ -386,7 +446,7 @@ function make_move(sq) {
   // if user clicks on source square 
   if(!click_lock && board[click_sq]){
     // highlight clicked square
-    document.getElementById(sq).style.backgroundColor = '#fff';
+    document.getElementById(sq).classList.add('selected');
     
     // init user source square
     user_source = click_sq;
@@ -395,15 +455,16 @@ function make_move(sq) {
     click_lock ^= 1;
   }
   
+  // tapping the selected piece again puts it back down
+  else if(click_lock && click_sq === user_source){
+    document.getElementById(user_source).classList.remove('selected');
+    click_lock ^= 1;
+  }
+
   // if user clicks on destination square
   else if(click_lock){
-    // extract row and column from target square
-    var col = user_source & 7;
-    var row = user_source >> 4;
-    
     // restore color of the square that piece has left
-    var color = (col + row) % 2 ? 'aaa' : 'eee'
-    document.getElementById(user_source).style.backgroundColor = '#' + color;
+    document.getElementById(user_source).classList.remove('selected');
     
     // move piece
     board[click_sq] = board[user_source];
@@ -423,8 +484,13 @@ function make_move(sq) {
     // update position
     update_board();
     
+    // count moves for the Opening Theory secret
+    player_moves++;
+    if (player_moves === 10 && window.Secrets) Secrets.find('theory');
+
     // make computer move in response
-    setTimeout("think(search_depth)", 100);
+    set_status('Thinking…');
+    setTimeout(function(){ think(search_depth); set_status('Your move. Moves so far: <b>' + player_moves + '</b>'); }, 100);
   }
 }
 

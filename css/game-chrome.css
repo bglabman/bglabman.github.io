@@ -1,4 +1,6 @@
-/* Shared bits for the standalone game pages. */
+/* Shared bits for the standalone game pages.
+   Load after /css/main.css, which supplies the palette, fonts and toasts. */
+
 .back-chip {
   position: fixed;
   top: 12px;
@@ -7,11 +9,99 @@
   display: inline-block;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(20, 18, 24, .85);
-  color: #eeeae3 !important;
-  font: 600 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  border: 1px solid var(--line, #322d3b);
+  background: var(--surface, rgba(20, 18, 24, .85));
+  color: var(--ink, #eeeae3) !important;
+  font: 600 14px/1.2 var(--sans, system-ui, -apple-system, "Segoe UI", sans-serif) !important;
   text-decoration: none !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, .25);
-  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow, 0 4px 14px rgba(0, 0, 0, .25));
+  transition: background-color .15s ease, color .15s ease, transform .15s ease;
 }
-.back-chip:hover { background: #ffb547; color: #17141d !important; }
+.back-chip:hover { background: var(--accent, #ffb547); color: var(--bg, #17141d) !important; transform: translateX(-2px); }
+
+/* ---------- Page shell ---------- */
+
+body.arcade-page { display: block; overflow-x: hidden; }
+
+.arcade {
+  width: 100%;
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 4rem var(--gutter, 1rem) 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.arcade-head { margin-bottom: 1.25rem; max-width: 36rem; }
+.arcade-head h1 { font-size: clamp(2.25rem, 8vw, 3.25rem); margin-bottom: .35rem; }
+.arcade-head h1 .tag { color: var(--accent); }
+.how { color: var(--muted); font-size: 1rem; line-height: 1.5; margin: 0; }
+.how kbd {
+  font: 600 .8em/1 var(--sans);
+  padding: .2em .45em;
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .9rem;
+}
+
+/* A canvas that scales down to fit, keeping its aspect ratio. */
+.stage canvas {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.status {
+  min-height: 1.5em;
+  margin: 0;
+  font: 500 .95rem/1.5 var(--sans);
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.status b { color: var(--ink); }
+
+.arcade-btn {
+  font: 600 .95rem/1 var(--sans);
+  padding: .65rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.arcade-btn:hover { border-color: var(--accent); }
+.arcade-btn:active { transform: scale(.95); }
+.arcade-btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+
+.arcade-credit {
+  margin: 2rem 0 0;
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+/* Things that only make sense with fingers. */
+@media not all and (pointer: coarse) { .touch-only { display: none !important; } }
+@media (pointer: coarse) { .keys-only { display: none !important; } }

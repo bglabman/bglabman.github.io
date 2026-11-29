@@ -1,42 +1,171 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Snake</title>
+  <title>Snake · Ben Glabman</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ben Glabman">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before paint so there's no flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/game-chrome.css">
+  <style>
+    #game-area { margin: 0 auto; padding: 0; touch-action: none; -webkit-user-select: none; user-select: none; }
+    #game-area:focus { outline: none; }
+    #game-area:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-      <meta name="author" content="Ben Glabman">
-  <!-- view window for phone vs laptop -->
-  <meta name = "viewport" content="width=device-width, initial-scale=1.0"> 
+    .snake-game-container {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .snake-playing-field { position: absolute; margin: 0; padding: 0; background: var(--bg); border-radius: 6px; }
+    .snake-snakebody-block { position: absolute; margin: 0; padding: 0; background: var(--accent); border: 1px solid var(--surface); border-radius: 5px; }
+    .snake-snakebody-dead { background: var(--muted); }
+    .snake-food-block { position: absolute; margin: 0; padding: 0; background: #e5484d; border: 3px solid var(--bg); border-radius: 50%; }
 
-    <link href="style.css" rel="stylesheet" type="text/css"/>
+    .snake-panel-component { position: absolute; margin: 0; padding: 8px; font: 600 14px/1 var(--sans); color: var(--muted); text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .snake-welcome-dialog,
+    .snake-try-again-dialog,
+    .snake-win-dialog {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(300px, 86%);
+      margin: 0;
+      padding: 1.1rem 1.25rem 1.25rem;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font: 400 15px/1.45 var(--sans);
+      text-align: center;
+    }
+    .snake-welcome-dialog { display: block; }
+    .snake-try-again-dialog, .snake-win-dialog { display: none; }
+    .snake-dialog-title { display: block; font: 600 1.75rem/1 var(--serif); margin-bottom: .25rem; }
+    .snake-welcome-dialog p, .snake-try-again-dialog p, .snake-win-dialog p { margin: .5rem 0 .9rem; }
+    .snake-game-container button {
+      font: 600 15px/1 var(--sans);
+      padding: .65rem 1.2rem;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: var(--bg);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .snake-pause-screen {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: color-mix(in srgb, var(--bg) 80%, transparent);
+      color: var(--ink);
+      font: 400 15px/1.45 var(--sans);
+    }
+    .snake-pause-msg { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(280px, 86%); text-align: center; }
+    .snake-pause-msg strong { font: 600 1.75rem/1 var(--serif); }
+
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 3.5rem);
+      grid-template-rows: repeat(2, 3.5rem);
+      gap: .4rem;
+      justify-content: center;
+    }
+    .dpad .arcade-btn { padding: 0; font-size: 1.35rem; border-radius: 14px; }
+    .dpad [data-key="38"] { grid-column: 2; grid-row: 1; }
+    .dpad [data-key="32"] { grid-column: 3; grid-row: 1; font-size: 1rem; }
+    .dpad [data-key="37"] { grid-column: 1; grid-row: 2; }
+    .dpad [data-key="40"] { grid-column: 2; grid-row: 2; }
+    .dpad [data-key="39"] { grid-column: 3; grid-row: 2; }
+  </style>
 </head>
-<body>
+<body class="arcade-page">
+<a class="back-chip" href="/games/">← Arcade</a>
 
-<div id="title">
-	<div id="header">
-		<div id="nav"><a class="back-chip" href="/games/">← Arcade</a>
+<main class="arcade">
+  <header class="arcade-head">
+    <h1>Snake</h1>
+    <p class="how">
+      <span class="keys-only">Arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> to steer, <kbd>Space</kbd> to pause.</span>
+      <span class="touch-only">Swipe on the board or use the buttons to steer.</span>
+      Eat the thing. Don’t eat yourself.
+    </p>
+  </header>
 
-        </div>
-		<div id="bg"></div>
-        <div class="box">
-    
-    <div id="game-area" tabindex="0" style="display: table; margin: 0 auto"></div>
-    <script type="text/javascript" src="snake.js"></script>
-    <script type="text/javascript">
-        var mySnakeBoard = new SNAKE.Board( {
-            boardContainer: "game-area",
-            fullScreen: false,
-            width: 580,
-            height: 400
-        });
-    </script>
+  <div class="stage">
+    <div id="game-area" tabindex="0"></div>
+    <div class="dpad touch-only" aria-label="Snake controls">
+      <button class="arcade-btn" type="button" data-key="38" aria-label="Up">↑</button>
+      <button class="arcade-btn" type="button" data-key="32" aria-label="Pause"><b>II</b></button>
+      <button class="arcade-btn" type="button" data-key="37" aria-label="Left">←</button>
+      <button class="arcade-btn" type="button" data-key="40" aria-label="Down">↓</button>
+      <button class="arcade-btn" type="button" data-key="39" aria-label="Right">→</button>
     </div>
-    <div id="output">
-<br> Ben Glabman 2019 ©
-            </div>
   </div>
-  
+
+  <p class="arcade-credit" id="output">Ben Glabman 2019 ©</p>
+</main>
+
+<script type="text/javascript" src="snake.js"></script>
+<script type="text/javascript">
+    // Fit the board to the screen: the classic 580×400 on desktop, taller and narrower on phones.
+    var boardWidth = Math.min(580, document.documentElement.clientWidth - 32);
+    var boardHeight = boardWidth >= 500 ? 400 : Math.min(Math.round(boardWidth * 1.15), 420);
+
+    var mySnakeBoard = new SNAKE.Board( {
+        boardContainer: "game-area",
+        fullScreen: false,
+        width: boardWidth,
+        height: boardHeight
+    });
+
+    (function () {
+        var area = document.getElementById('game-area');
+
+        // On-screen buttons
+        document.querySelectorAll('.dpad [data-key]').forEach(function (btn) {
+            btn.addEventListener('pointerdown', function (e) {
+                e.preventDefault();
+                mySnakeBoard.sendKey(parseInt(btn.dataset.key, 10));
+            });
+        });
+
+        // Swipes
+        var start = null;
+        area.addEventListener('touchstart', function (e) {
+            var t = e.changedTouches[0];
+            start = { x: t.clientX, y: t.clientY };
+        }, { passive: true });
+        area.addEventListener('touchmove', function (e) {
+            if (!start) return;
+            var t = e.changedTouches[0];
+            var dx = t.clientX - start.x, dy = t.clientY - start.y;
+            if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+            if (Math.abs(dx) > Math.abs(dy)) mySnakeBoard.sendKey(dx > 0 ? 39 : 37);
+            else mySnakeBoard.sendKey(dy > 0 ? 40 : 38);
+            start = { x: t.clientX, y: t.clientY }; // keep swiping without lifting
+        }, { passive: true });
+        area.addEventListener('touchend', function () { start = null; });
+    })();
+</script>
+
 <script src="/js/secrets.js" data-game="snake"></script>
 </body>
 </html>

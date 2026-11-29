@@ -635,6 +635,7 @@ SNAKE.Board = SNAKE.Board || (function() {
             mySnake,
             boardState = 1, // 0: in active; 1: awaiting game start; 2: playing game
             myKeyListener,
+            foundLongBoi = false,
             isPaused = false,//note: both the board and the snake can be paused
             // Board components
             elmContainer, elmPlayingField, elmAboutPanel, elmLengthPanel, elmHighscorePanel, elmWelcome, elmTryAgain, elmWin, elmPauseScreen;
@@ -657,11 +658,11 @@ SNAKE.Board = SNAKE.Board || (function() {
 
             elmPauseScreen = document.createElement("div");
             elmPauseScreen.className = "snake-pause-screen";
-            elmPauseScreen.innerHTML = "<div style='position:sticky; padding:100px;'>[Paused]<p/>Press [space] to unpause.</div>";
+            elmPauseScreen.innerHTML = "<div class='snake-pause-msg'><strong>Paused</strong><p>Press [space] or tap the II button to unpause. The snake will wait. It has nowhere to be.</p></div>";
 
             elmAboutPanel = document.createElement("div");
             elmAboutPanel.className = "snake-panel-component";
-            elmAboutPanel.innerHTML = "<a href='http://https://bglabman.github.io/'</a>";
+            elmAboutPanel.innerHTML = "";
 
             elmLengthPanel = document.createElement("div");
             elmLengthPanel.className = "snake-panel-component";
@@ -669,7 +670,7 @@ SNAKE.Board = SNAKE.Board || (function() {
 
             elmHighscorePanel = document.createElement("div");
             elmHighscorePanel.className = "snake-panel-component";
-            elmHighscorePanel.innerHTML = "Highscore: " + localStorage.jsSnakeHighScore;
+            elmHighscorePanel.innerHTML = "Highscore: " + (localStorage.jsSnakeHighScore || 0);
 
             elmWelcome = createWelcomeElement();
             elmTryAgain = createTryAgainElement();
@@ -717,7 +718,7 @@ SNAKE.Board = SNAKE.Board || (function() {
             if (config.fullScreen) {
                 fullScreenText = "On Windows, press F11 to play in Full Screen mode.";
             }
-            welcomeTxt.innerHTML = "Snake<p></p>Use the <strong>arrow keys</strong> on your keyboard to play the game. " + fullScreenText + "<p></p>";
+            welcomeTxt.innerHTML = "<strong class='snake-dialog-title'>Snake</strong><p>Use the <strong>arrow keys</strong> (or swipe) to play the game. " + fullScreenText + "</p>";
             var welcomeStart = document.createElement("button");
             welcomeStart.appendChild(document.createTextNode("Play Game"));
             var loadGame = function() {
@@ -1018,12 +1019,32 @@ SNAKE.Board = SNAKE.Board || (function() {
             if (mySnake.snakeLength > localStorage.jsSnakeHighScore)
             {
                 localStorage.setItem("jsSnakeHighScore", mySnake.snakeLength);
-                elmHighscorePanel.innerHTML = "Highscore: " + localStorage.jsSnakeHighScore;
+                elmHighscorePanel.innerHTML = "Highscore: " + (localStorage.jsSnakeHighScore || 0);
+            }
+            if (mySnake.snakeLength >= 10 && !foundLongBoi && window.Secrets) {
+                foundLongBoi = true;
+                Secrets.find('longboi');
             }
             if (!myFood.randomlyPlaceFood()) {
                 return false;
             }
             return true;
+        };
+
+        /**
+        * Feeds a key press into the game as if it came from the keyboard.
+        * Used by the on-screen buttons and swipes on touch screens.
+        * @method sendKey
+        * @param {Number} keyNum The key code (37-40 for arrows, 32 for space).
+        */
+        me.sendKey = function(keyNum) {
+            if (boardState === 0 || !myKeyListener) {return;}
+            myKeyListener({
+                which: keyNum,
+                keyCode: keyNum,
+                stopPropagation: function() {},
+                preventDefault: function() {}
+            });
         };
 
         /**

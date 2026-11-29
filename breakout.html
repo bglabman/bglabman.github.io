@@ -1,24 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset=utf-8>
-    <title>Breakout</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/css/game-chrome.css">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breakout · Ben Glabman</title>
   <meta name="description" content="HTML5 Breakout demo" />
   <meta name="keywords" content="html5, breakout" />
-   <link href="https://bglabman.github.io/style.css" rel="stylesheet" type="text/css"/>
-  <meta name="viewport" content="width=device-width"/>
-  <div id="nav"><a class="back-chip" href="/games/">← Arcade</a> </div>
-<br>
-<br>
+  <meta name="author" content="Ben Glabman">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>
+    // Set the theme before paint so there's no flash.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/game-chrome.css">
+  <style>
+    #game { width: 400px; background: var(--surface); cursor: none; }
+  </style>
+</head>
+<body class="arcade-page">
+<a class="back-chip" href="/games/">← Arcade</a>
 
-<canvas width="400" height="500" id="game"></canvas>
+<main class="arcade">
+  <header class="arcade-head">
+    <h1>Breakout</h1>
+    <p class="how">
+      <span class="keys-only"><kbd>Space</kbd> launches, <kbd>←</kbd> <kbd>→</kbd> or the mouse move the paddle.</span>
+      <span class="touch-only">Tap to launch. Drag anywhere on the board to move the paddle.</span>
+      Bricks. A ball. Unresolved anger.
+    </p>
+  </header>
+
+  <div class="stage">
+    <canvas width="400" height="500" id="game" aria-label="Breakout game board"></canvas>
+    <p class="status" aria-live="polite"><b>56</b> bricks left</p>
+  </div>
+</main>
+
 <script>
 /*jshint esversion: 6 */
-  
+
 const canvas = document.getElementById('game');
 const context = canvas.getContext('2d');
+const statusEl = document.querySelector('.status');
+
+// read colours from the site palette so the board follows light/dark mode
+function token(name, fallback) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
 
 
 // each row is 7 bricks long. the level consists of 6 blank rows then 8 rows
@@ -30,7 +62,7 @@ const level1 = [
   [],
   [],
   [],
-  ['R','R','R','R','R','R','R'],  
+  ['R','R','R','R','R','R','R'],
   ['R','R','R','R','R','R','R'],
   ['O','O','O','O','O','O','O'],
   ['O','O','O','O','O','O','O'],
@@ -43,10 +75,10 @@ const level1 = [
 
 // create a mapping between color short code (R, O, G, Y) and color name
 const colorMap = {
-  'R': 'red',
-  'O': 'orange',
-  'Y': 'yellow',
-  'G': 'green'
+  'R': '#e5484d',
+  'O': '#f0892e',
+  'Y': '#f2c230',
+  'G': '#3fa35b'
 };
 
 // use a 2px gap between each brick
@@ -60,15 +92,20 @@ const brickHeight = 15;
 const wallSize = 12;
 const bricks = [];
 
+// how many bricks are left in each row (for the Demolition Permit secret)
+const rowCounts = [];
+
 // create the level by looping over each row and column in the level1 array
 // and creating an object with the bricks position (x, y) and color
 for (let row = 0; row < level1.length; row++) {
+  rowCounts[row] = level1[row].length;
   for (let col = 0; col < level1[row].length; col++) {
     const colorCode = level1[row][col];
 
     bricks.push({
       x: wallSize + (brickWidth + brickGap) * col,
       y: wallSize + (brickHeight + brickGap) * row,
+      row: row,
       color: colorMap[colorCode],
       width: brickWidth,
       height: brickHeight
@@ -101,6 +138,8 @@ const ball = {
   dy: 0
 };
 
+let won = false;
+
 // check for collision between two objects using axis-aligned bounding box (AABB)
 // @see https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection
 function collides(obj1, obj2) {
@@ -108,6 +147,19 @@ function collides(obj1, obj2) {
          obj1.x + obj1.width > obj2.x &&
          obj1.y < obj2.y + obj2.height &&
          obj1.y + obj1.height > obj2.y;
+}
+
+function brickBroken(brick) {
+  rowCounts[brick.row]--;
+  statusEl.innerHTML = bricks.length ? '<b>' + bricks.length + '</b> bricks left' : '<b>You win!</b> Tap or press Space to play again.';
+  if (rowCounts[brick.row] === 0 && window.Secrets) {
+    Secrets.find('demolition');
+  }
+  if (!bricks.length) {
+    won = true;
+    ball.dx = 0;
+    ball.dy = 0;
+  }
 }
 
 // game loop
@@ -184,18 +236,20 @@ function loop() {
         ball.dx *= -1;
       }
 
+      brickBroken(brick);
       break;
     }
   }
 
   // draw walls
-  context.fillStyle = 'lightgrey';
+  context.fillStyle = token('--line', 'lightgrey');
   context.fillRect(0, 0, canvas.width, wallSize);
   context.fillRect(0, 0, wallSize, canvas.height);
   context.fillRect(canvas.width - wallSize, 0, wallSize, canvas.height);
 
   // draw ball if it's moving
   if (ball.dx || ball.dy) {
+    context.fillStyle = token('--ink', '#000');
     context.fillRect(ball.x, ball.y, ball.width, ball.height);
   }
 
@@ -206,8 +260,26 @@ function loop() {
   });
 
   // draw paddle
-  context.fillStyle = '#3366FF';
+  context.fillStyle = token('--accent', '#3366FF');
   context.fillRect(paddle.x, paddle.y, paddle.width, paddle.height);
+
+  // a little prompt while the ball is waiting
+  if (!ball.dx && !ball.dy && !won) {
+    context.fillStyle = token('--muted', '#888');
+    context.font = '500 15px ' + token('--sans', 'system-ui');
+    context.textAlign = 'center';
+    context.fillText(matchMedia('(pointer: coarse)').matches ? 'Tap to launch' : 'Press Space to launch', canvas.width / 2, 320);
+  }
+}
+
+// if they ball is not moving, we can launch the ball. ball will move towards
+// the bottom right to start
+function launch() {
+  if (won) { location.reload(); return; }
+  if (ball.dx === 0 && ball.dy === 0) {
+    ball.dx = ball.speed;
+    ball.dy = ball.speed;
+  }
 }
 
 // listen to keyboard events to move the paddle
@@ -222,11 +294,13 @@ document.addEventListener('keydown', function(e) {
   }
 
   // space key
-  // if they ball is not moving, we can launch the ball using the space key. ball
-  // will move towards the bottom right to start
-  if (ball.dx === 0 && ball.dy === 0 && e.which === 32) {
-    ball.dx = ball.speed;
-    ball.dy = ball.speed;
+  if (e.which === 32) {
+    launch();
+  }
+
+  // don't scroll the page while playing
+  if (e.which === 32 || e.which === 37 || e.which === 39) {
+    e.preventDefault();
   }
 });
 
@@ -237,17 +311,23 @@ document.addEventListener('keyup', function(e) {
   }
 });
 
-  //Game start alert!
-window.alert("Use the SPACEBAR and ARROW KEYS on your keyboard to play.");
+// mouse and touch: the paddle follows the pointer, a tap launches the ball
+function pointerToPaddle(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  paddle.dx = 0;
+  paddle.x = x - paddle.width / 2;
+}
+canvas.addEventListener('pointermove', pointerToPaddle);
+canvas.addEventListener('pointerdown', function(e) {
+  pointerToPaddle(e);
+  launch();
+  if (canvas.setPointerCapture) canvas.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
 
 // start the game
 requestAnimationFrame(loop);
-
-// Win
-if (level1.length === 0) {
-            window.alert( "You Win!");
-            location.reload();
-        }
 
 </script>
 <script src="/js/secrets.js" data-game="breakout"></script>
