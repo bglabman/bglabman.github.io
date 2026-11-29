@@ -1,13 +1,40 @@
 ---
-
 layout: default
-
 title: WHY DID YOU CLICK??!
-
+description: It said don't click it.
+class: no-page
 ---
+<h1 class="shout">WHAT’S WRONG WITH YOU????</h1>
+<p class="lede">It said <em>don’t click here.</em> It was in parentheses and everything. Can you read??</p>
 
-<strong font-size: 60px;> WHAT'S WRONG WITH YOU????</strong>
+<p class="no-escalate"><button class="clicky" type="button" id="sorry">I’m sorry.</button></p>
 
-		<p>can you read??<br>
+<p><a class="store-btn go-back" href="/about/">Go back to where you were supposed to be</a></p>
 
-			</p>
+<script>
+(function () {
+  Secrets.find('rebel');
+  var lines = [
+    'I’m sorry.',
+    'Are you, though?',
+    'You don’t sound sorry.',
+    'Fine. Apology accepted.',
+    'Actually no. I’m still upset.',
+    'Okay, I’m over it. Want a cookie? 🍪',
+    'You can’t have the cookie. You clicked the link.'
+  ];
+  var i = 0, btn = document.getElementById('sorry');
+  btn.addEventListener('click', function () {
+    i = Math.min(i + 1, lines.length - 1);
+    btn.textContent = lines[i];
+  });
+
+  var back = document.querySelector('.go-back'), dodges = 0;
+  back.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse' || dodges >= 2) return;
+    dodges++;
+    back.style.transform = 'translate(' + (dodges % 2 ? 140 : -60) + 'px,' + (dodges * 24) + 'px) rotate(' + (dodges % 2 ? 4 : -3) + 'deg)';
+    if (dodges === 2) back.textContent = 'Okay fine, go back';
+  });
+})();
+</script>

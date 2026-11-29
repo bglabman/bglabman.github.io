@@ -1,0 +1,61 @@
+---
+layout: default
+title: Changelog
+description: Every version of bglabman.github.io, from 2014 to now.
+class: changelog
+---
+<h1>Changelog</h1>
+<p class="lede">Every version of this website, as best I can remember.</p>
+
+<ol class="versions">
+  <li>
+    <p class="ver">v2.0 <span class="muted">· {{ 'now' | date: '%Y' }}</span></p>
+    <ul>
+      <li>Rebuilt the entire site. It is now clean and minimal, which is a lie.</li>
+      <li>Added <span class="secret-total">a lot of</span> secrets. Everything is clickable. Most of it shouldn’t be.</li>
+      <li>Added a light cord. Please don’t yank it.</li>
+      <li>Added a whole page for <a href="/glabimals/">Glabimals</a>.</li>
+      <li>Removed one (1) phone number.</li>
+      <li>The Secrets page now contains secrets, resolving a twelve-year-old bug.</li>
+    </ul>
+  </li>
+  <li>
+    <p class="ver">v1.3 <span class="muted">· 2024</span></p>
+    <ul><li>Added a downloadable resume. It is a gif of a monk.</li></ul>
+  </li>
+  <li>
+    <p class="ver">v1.2 <span class="muted">· 2019</span></p>
+    <ul><li>Added Snake. Signed it “Ben Glabman 2019 ©” like a painting.</li></ul>
+  </li>
+  <li>
+    <p class="ver">v1.1</p>
+    <ul><li>Launched a blog. Wrote zero posts. The blog has since been retired with full honors.</li></ul>
+  </li>
+  <li>
+    <p class="ver"><button class="clicky" type="button" id="v1">v1.0</button> <span class="muted">· 2014</span></p>
+    <ul><li>“Hi there, I’m Ben.” Launched the site. Added a page called Secrets with no secrets on it.</li></ul>
+  </li>
+  <li class="v0" hidden>
+    <p class="ver">v0.0.1-alpha <span class="muted">· a dorm room, very late</span></p>
+    <ul>
+      <li>Typed <code>&lt;h1&gt;Hello World&lt;/h1&gt;</code>. Pressed save. Felt incredibly powerful.</li>
+      <li>Made the background bright yellow. Undid that.</li>
+      <li>This version was never released. You’re not supposed to know about it.</li>
+    </ul>
+  </li>
+</ol>
+
+<script>
+(function () {
+  var t = document.querySelector('.secret-total');
+  if (t) t.textContent = Secrets.total();
+  var n = 0, v1 = document.getElementById('v1');
+  v1.addEventListener('click', function () {
+    if (++n === 3) {
+      document.querySelector('.v0').hidden = false;
+      v1.textContent = 'v1.0 (not the first)';
+      Secrets.find('changelog');
+    }
+  });
+})();
+</script>

@@ -1,10 +1,245 @@
 ---
 layout: default
 title: Glabimals
-description: Glabimals is a game about 60+ tiny pixel pets. Collect them, breed them, dress them, take them everywhere. Free on the App Store.
+description: Glabimals is a tiny phone game with 60+ pixel pets, 35+ places, and a lot of secrets. Collect them, breed them, dress them, take them everywhere. Free on the App Store.
+class: glabimals wide
 ---
-<h1>Glabimals</h1>
-<p class="lede">Sixty-something tiny pixel pets. Collect them, breed them, dress them, take them everywhere. Free on the App Store.</p>
-<img class="pixel-art" src="/glabimals-media/posts/c01_meet_the_glabimals/01_cover.jpg" alt="Meet the Glabimals: a row of small pixel-art pets on a starry background" width="1080" height="1350">
-<p><a href="https://apps.apple.com/us/app/glabimals/id6803317686">Get Glabimals free on the App Store →</a></p>
-<p><em>A proper page is on the way.</em></p>
+<section class="g-hero">
+  <div class="g-hero-text">
+    <p class="kicker">A tiny phone game by Ben</p>
+    <h1>Glabimals</h1>
+    <p class="lede">60+ pixel pets. 35+ places. A lot of secrets. Collect them, breed them, dress them, take them everywhere. Every single one of them has a problem.</p>
+    <p><a class="store-btn" href="{{ site.glabimals_app_store }}">Free on the App Store <span aria-hidden="true">↗</span></a></p>
+  </div>
+  <img class="g-hero-art" src="/assets/glabimals/meet/cover.jpg" alt="Meet the Glabimals: a rock, an electric chick, a fire lizard, a water drop, a tiny devil, a treasure chest and a leopard cat, all in pixel art." width="540" height="675">
+</section>
+
+<section class="g-section">
+  <h2 class="section-title meet-title"><span>Meet a few of them</span></h2>
+  <p class="muted">They’re all like this. Give them a pat.</p>
+  <div class="pet-grid">
+    {% assign pets = "wee|fropo|zippy|grungle|flae|chomploot|babuska|cheezo|george" | split: "|" %}
+    {% for p in pets %}
+    <button class="pet" type="button" data-pet="{{ p }}" aria-label="Pet {{ p | capitalize }}">
+      <img src="/assets/glabimals/meet/{{ p }}.jpg" alt="" loading="lazy" width="540" height="675">
+      <span class="pet-heart" aria-hidden="true">♥</span>
+      <span class="pet-says" aria-live="polite"></span>
+    </button>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="g-section">
+  <h2 class="section-title">35+ places</h2>
+  <p class="muted">A few of them. Scroll sideways.</p>
+  <div class="places" tabindex="0" aria-label="Places in Glabimals">
+    <img src="/assets/glabimals/places/forest_play.jpg" alt="The Forest: catch fireflies at night. One of them is a queen." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/casino_play.jpg" alt="The Casino: the toad is the house. The house always wins." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/castle.jpg" alt="The Castle: climb it. Something at the top has a temper." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/bumper_court.jpg" alt="Pinball Palace: three tables. The king will see you now." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/sky_play.jpg" alt="Sky Island: stack your Glabimals as high as you dare." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/desert.jpg" alt="The Desert: match three in the heat. Mind the cactus." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/island.jpg" alt="Shellback Island: it’s a giant turtle. It’s fine." loading="lazy" width="540" height="675">
+    <img src="/assets/glabimals/places/glab_putt.jpg" alt="Glab Putt: tap to aim, tap to power, tap to whack." loading="lazy" width="540" height="675">
+  </div>
+</section>
+
+<section class="g-section tv-section">
+  <h2 class="section-title">Glab TV</h2>
+  <p class="muted">Now broadcasting on 13 channels. Probably more.</p>
+  <div class="tv">
+    <div class="tv-screen">
+      <video class="tv-video" playsinline muted loop preload="none"></video>
+      <div class="tv-test" hidden><div class="bars"></div><p>NOTHING IS ON.<br>GO OUTSIDE.</p></div>
+      <canvas class="tv-static" width="160" height="284" aria-hidden="true"></canvas>
+      <div class="tv-osd" aria-live="polite"></div>
+    </div>
+    <div class="tv-panel">
+      <button class="tv-btn" type="button" data-ch="-1" aria-label="Channel down">CH ▼</button>
+      <button class="tv-btn" type="button" data-ch="1" aria-label="Channel up">CH ▲</button>
+      <button class="tv-btn tv-sound" type="button" aria-pressed="false">🔇 Sound</button>
+      <span class="tv-brand">GLABTRON 3000</span>
+    </div>
+  </div>
+</section>
+
+<section class="g-section quiz">
+  <h2 class="section-title">Which Glabimal are you today?</h2>
+  <p class="muted">Three questions. Scientifically meaningless.</p>
+  <form class="quiz-form">
+    <fieldset>
+      <legend>It’s Saturday morning. You…</legend>
+      <label><input type="radio" name="q1" value="fropo george" required> Stay exactly where you are.</label>
+      <label><input type="radio" name="q1" value="cheezo zippy"> Already went for a run. Done. Lying down now.</label>
+      <label><input type="radio" name="q1" value="babuska flae"> Make soup for people who didn’t ask for soup.</label>
+      <label><input type="radio" name="q1" value="grungle chomploot"> Lurk.</label>
+    </fieldset>
+    <fieldset>
+      <legend>Someone compliments you. You…</legend>
+      <label><input type="radio" name="q2" value="cheezo wee" required> Accept it. You knew.</label>
+      <label><input type="radio" name="q2" value="zippy grungle"> Leave immediately.</label>
+      <label><input type="radio" name="q2" value="chomploot flae"> Bite them. A little.</label>
+      <label><input type="radio" name="q2" value="george fropo"> Rustle quietly.</label>
+    </fieldset>
+    <fieldset>
+      <legend>Pick a snack.</legend>
+      <label><input type="radio" name="q3" value="wee fropo" required> Water. Just water. A lot of it.</label>
+      <label><input type="radio" name="q3" value="babuska george"> Soup (homemade) (by you) (you’re welcome).</label>
+      <label><input type="radio" name="q3" value="chomploot grungle"> Whatever is inside me.</label>
+      <label><input type="radio" name="q3" value="flae cheezo zippy"> Something spicy.</label>
+    </fieldset>
+    <button class="store-btn" type="submit">Tell me who I am</button>
+  </form>
+  <div class="quiz-result" hidden>
+    <img alt="" width="540" height="675">
+    <div>
+      <p class="kicker">Today, you are</p>
+      <p class="quiz-name"></p>
+      <p class="quiz-blurb"></p>
+      <button class="clicky quiz-again" type="button">Take it again (you’ll change)</button>
+    </div>
+  </div>
+</section>
+
+<section class="g-cta">
+  <h2>There are 60+ more.</h2>
+  <p class="lede">And a casino run by a toad. And a castle with a temper. And a bush named George.</p>
+  <p><a class="store-btn" href="{{ site.glabimals_app_store }}">Get Glabimals free <span aria-hidden="true">↗</span></a></p>
+</section>
+
+<script>
+(function () {
+  var PETS = {
+    wee:       { name: 'Wee',       blurb: 'A tiny blue blob with the confidence of a much larger puddle.', says: ['*sploosh*', 'blub!', 'you are now slightly damp'] },
+    fropo:     { name: 'Fropo',     blurb: 'A gray rock who has accepted himself completely, which is honestly inspiring.', says: ['Fropo has accepted your pat.', '…', 'Fropo remains unbothered.'] },
+    zippy:     { name: 'Zippy',     blurb: 'Runs very fast. Emotionally unavailable.', says: ['Zippy was gone before you finished.', 'bzzt', 'Zippy does not want to talk about it.'] },
+    grungle:   { name: 'Grungle',   blurb: 'Smells like really not good.', says: ['Your hand smells now.', '*brooding intensifies*', 'Grungle allows it. Barely.'] },
+    flae:      { name: 'Flae',      blurb: 'Warm to the touch. Keep away from children.', says: ['Ow. Warm.', 'OW. Hot.', 'You should see someone about that burn.'] },
+    chomploot: { name: 'Chomploot', blurb: 'Looks exactly like a treasure chest. Is a treasure chest. Also has teeth. Also is alive. Very confusing.', says: ['*creak*', '*CHOMP*', 'it’s hungry'] },
+    babuska:   { name: 'Babuska',   blurb: 'You never come visit Babuska. Why? Babuska made soup. You eat.', says: ['You are too thin. Eat.', 'Finally you visit.', 'Babuska made more soup.'] },
+    cheezo:    { name: 'Cheezo',    blurb: 'Fastest Glabimal alive for 6 seconds.', says: ['Fastest pat alive.', 'that was 6 seconds. Cheezo is tired now.', 'zzz'] },
+    george:    { name: 'George',    blurb: 'A bush. His name is George.', says: ['You pet a bush.', '*rustle*', 'His name is George.'] }
+  };
+
+  /* ----- Petting ----- */
+  var petted = {};
+  var chomps = 0;
+  document.querySelectorAll('.pet').forEach(function (btn) {
+    var id = btn.dataset.pet, n = 0;
+    btn.addEventListener('click', function () {
+      var says = btn.querySelector('.pet-says');
+      says.textContent = PETS[id].says[n++ % PETS[id].says.length];
+      btn.classList.remove('petting'); void btn.offsetWidth; btn.classList.add('petting');
+      btn.classList.add('petted');
+      clearTimeout(btn._t); btn._t = setTimeout(function () { btn.classList.remove('petting'); says.textContent = ''; }, 1800);
+      petted[id] = true;
+      if (Object.keys(petted).length === Object.keys(PETS).length) Secrets.find('pets');
+      if (id === 'chomploot' && ++chomps === 3) chompTitle();
+    });
+  });
+
+  function chompTitle() {
+    var t = document.querySelector('.meet-title');
+    t.classList.add('bitten');
+    t.querySelector('span').textContent = 'Meet a few of th';
+    Secrets.toast('Chomploot ate part of the heading. <b>Very confusing.</b>');
+    Secrets.find('chomp');
+  }
+
+  /* ----- Glab TV ----- */
+  var CHANNELS = [
+    ['r01_launch_trailer', 'Launch trailer'],
+    ['r14_every_pet_has_a_problem', 'Every pet has a problem'],
+    ['r05_babuska_guilt_trip', 'Babuska’s guilt trip'],
+    ['r07_ashoo_sneezed', 'Ashoo sneezed'],
+    ['r16_the_casino_job_v2', 'The casino job'],
+    ['r17_the_strange_wheel', 'The strange wheel'],
+    ['r21_blind_date', 'Blind date'],
+    ['r09_void_talks_back', 'The void talks back'],
+    ['r12_five_nukes', 'Five nukes'],
+    ['v03_haunted_house_nuke', 'Haunted house'],
+    ['r19_its_in_the_reeds', 'It’s in the reeds'],
+    ['r20_home_for_the_holidays', 'Home for the holidays'],
+    ['r02_how_many_places', 'How many places?']
+  ];
+  var video = document.querySelector('.tv-video');
+  var test = document.querySelector('.tv-test');
+  var osd = document.querySelector('.tv-osd');
+  var staticCanvas = document.querySelector('.tv-static');
+  var sctx = staticCanvas.getContext('2d');
+  var ch = 1, watched = {}, staticRaf;
+
+  function noise(ms) {
+    staticCanvas.style.opacity = 1;
+    var end = performance.now() + ms;
+    cancelAnimationFrame(staticRaf);
+    (function frame(now) {
+      var img = sctx.createImageData(staticCanvas.width, staticCanvas.height);
+      for (var i = 0; i < img.data.length; i += 4) {
+        var v = Math.random() * 255 | 0;
+        img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255;
+      }
+      sctx.putImageData(img, 0, 0);
+      if (now < end) staticRaf = requestAnimationFrame(frame);
+      else staticCanvas.style.opacity = 0;
+    })(performance.now());
+  }
+
+  function tune(n, autoplay) {
+    ch = (n + CHANNELS.length + 1) % (CHANNELS.length + 1); // channel 0 exists. Sort of.
+    noise(350);
+    var label = 'CH ' + String(ch).padStart(2, '0');
+    if (ch === 0) {
+      video.pause(); video.removeAttribute('src'); video.load();
+      test.hidden = false;
+      osd.textContent = label;
+    } else {
+      test.hidden = true;
+      var c = CHANNELS[ch - 1];
+      video.poster = '/assets/glabimals/tv/' + c[0] + '.jpg';
+      video.src = '/glabimals-media/reels/' + c[0] + '.mp4';
+      if (autoplay) video.play().catch(function () {});
+      osd.textContent = label + ' · ' + c[1];
+      watched[ch] = true;
+      if (Object.keys(watched).length >= 5) Secrets.find('tv');
+    }
+    osd.classList.remove('show'); void osd.offsetWidth; osd.classList.add('show');
+  }
+
+  document.querySelectorAll('[data-ch]').forEach(function (b) {
+    b.addEventListener('click', function () { tune(ch + Number(b.dataset.ch), true); });
+  });
+  var sound = document.querySelector('.tv-sound');
+  sound.addEventListener('click', function () {
+    video.muted = !video.muted;
+    sound.setAttribute('aria-pressed', String(!video.muted));
+    sound.textContent = video.muted ? '🔇 Sound' : '🔊 Sound';
+    if (video.paused && ch) video.play().catch(function () {});
+  });
+  video.addEventListener('click', function () { video.paused ? video.play() : video.pause(); });
+  tune(1, false);
+  watched = {}; // the first channel is free
+
+  /* ----- Quiz ----- */
+  var form = document.querySelector('.quiz-form');
+  var result = document.querySelector('.quiz-result');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var score = {};
+    new FormData(form).forEach(function (v) {
+      v.split(' ').forEach(function (p) { score[p] = (score[p] || 0) + 1 + Math.random() * 0.5; });
+    });
+    var best = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; })[0];
+    result.querySelector('img').src = '/assets/glabimals/meet/' + best + '.jpg';
+    result.querySelector('img').alt = PETS[best].name;
+    result.querySelector('.quiz-name').textContent = PETS[best].name + '.';
+    result.querySelector('.quiz-blurb').textContent = PETS[best].blurb;
+    form.hidden = true;
+    result.hidden = false;
+    Secrets.find('quiz');
+  });
+  document.querySelector('.quiz-again').addEventListener('click', function () {
+    form.reset(); form.hidden = false; result.hidden = true;
+  });
+})();
+</script>

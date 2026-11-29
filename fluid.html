@@ -3,10 +3,12 @@
   <head>
     <meta charset=utf-8>
     <title>Fluid</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/game-chrome.css">
 	<meta name="description" content="HTML5 demo using Canvas and JavaScript, 500 particles to play around with." />
 	<meta name="keywords" content="html5,particles,canvas" />
 	<meta name="viewport" content="width=device-width"/>
-	<div id="nav"><a href="https://bglabman.github.io/games">Games</a> 
+	<div id="nav"><a class="back-chip" href="/games/">← Arcade</a> 
 	<style>
 		  html, body {
 			  text-align: center;
@@ -99,22 +101,6 @@ F;document.onmouseup=G;document.onmousemove=E;setInterval(C,33);}else document.g
 			</div>
 		</div>
 	</div>
-<script type="text/javascript">
-var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
-document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
-</script>
-<script type="text/javascript">
-try {
-var pageTracker = _gat._getTracker("UA-11054609-1");
-pageTracker._trackPageview();
-} catch(err) {}
-(function(){
-var isTouch = ("ontouchstart" in window);
-var DOWN = isTouch ? "touchstart" : "mousedown";
-var type = isTouch ? "mobile" : "desktop";
-document.getElementById("app-link2").addEventListener( DOWN , function(){ pageTracker._trackEvent( "LiquidParticles" , "app-link" , type , 1 ); } , false );
-//document.getElementById("more-experiments").addEventListener( DOWN , function(){ pageTracker._trackEvent( "LiquidParticles" , "more-experiments" , type , 1 ); } , false );
-}());
-</script>
+<script src="/js/secrets.js" data-game="fluid"></script>
 </body>
 </html>

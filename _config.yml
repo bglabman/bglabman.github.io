@@ -2,7 +2,6 @@ name: Ben Glabman
 description: Ben Glabman's corner of the internet. Surfing, music, pixel pets, small games, and an unreasonable number of secrets.
 url: https://bglabman.github.io
 markdown: kramdown
-permalink: /blog/:year/:month/:day/:title
+glabimals_app_store: https://apps.apple.com/us/app/glabimals/id6803317686
 exclude:
   - README.md
-glabimals_app_store: https://apps.apple.com/us/app/glabimals/id6803317686

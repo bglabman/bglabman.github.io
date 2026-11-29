@@ -18,8 +18,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/css/main.css">
+  <script src="/js/secrets.js"></script>
 </head>
-<body>
+<body{% if page.game %} data-game="{{ page.game }}"{% endif %}>
   <a class="skip" href="#main">Skip to content</a>
 
   <button class="cord" type="button" aria-label="Pull the light cord (toggle dark mode)" title="pull me">
@@ -44,10 +45,24 @@
   <footer class="site-footer">
     <a href="mailto:benglabman@gmail.com?subject=Hello%20from%20your%20website">benglabman@gmail.com</a>
     <a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a>
+    <a href="/changelog/">Changelog</a>
+    <span class="copyright">© <button class="clicky archive-year" type="button" title="a simpler time">2014</button>–{{ 'now' | date: '%Y' }}</span>
     <a class="secret-count" href="/secrets.html" hidden></a>
   </footer>
+  <div class="bottom"><button class="clicky bottom-dot" type="button" aria-label="A dot">·</button></div>
 
-  <div class="toast-shelf" aria-live="polite"></div>
-  <script src="/js/secrets.js"></script>
+  <dialog class="archive" aria-label="This website, as it looked in 2014">
+    <div class="archive-window">
+      <div class="archive-bar"><span>bglabman.github.io — 2014</span><button type="button" data-close aria-label="Close">×</button></div>
+      <div class="archive-page">
+        <p class="archive-nav"><a>Home</a> <a>About</a> <a>Resume</a> <a>Games</a></p>
+        <h1>Hi there, I'm Ben</h1>
+        <p class="archive-welcome">Welcome to my Website.</p>
+        <hr>
+        <p class="archive-nav"><a>email</a></p>
+      </div>
+    </div>
+  </dialog>
+
 </body>
 </html>

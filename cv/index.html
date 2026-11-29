@@ -1,15 +1,102 @@
 ---
 layout: default
 title: Resume
+description: The resume of Ben Glabman. Technically.
+class: resume
 ---
+<header class="cv-head">
+  <p class="kicker">Resume (technically)</p>
+  <h1>Ben Glabman</h1>
+  <p class="cv-contact"><a href="mailto:benglabman@gmail.com?subject=Hello%20from%20your%20website">benglabman@gmail.com</a> · <a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a></p>
+  <p><a class="store-btn cv-download" href="/cv/2024%20resume.html">Download resume <span aria-hidden="true">↓</span></a></p>
+</header>
 
-	<div class="cv">			
-					<h1>Ben Glabman</h1>
-					<address>
-					<strong><a href="https://bglabman.github.io/cv/2024%20resume.html" title="Download Resume as PDF">Download Resume</a></strong><br>
-					<abbr title="phone">P:</abbr> (949) 630-5800<br>
-					<span class="obfuscate">benglabman@gmail.com</span>
-					</address>
+<section class="cv-section">
+  <h2>Objective</h2>
+  <p>To be read by you, specifically, right now. <span class="muted">(Achieved.)</span></p>
+</section>
 
+<section class="cv-section">
+  <h2>Experience</h2>
+  <div class="cv-item">
+    <h3>Game developer · <a href="/glabimals/">Glabimals</a></h3>
+    <p>Made a phone game with 60+ pixel pets and 35+ places, including a casino where the toad is the house. Responsible for a bush named George. Free on the <a href="{{ site.glabimals_app_store }}">App Store</a>.</p>
+  </div>
+  <div class="cv-item">
+    <h3>Surfer · <a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman">World Surf League</a></h3>
+    <p>Has an official athlete page, which is more than most people can say.</p>
+  </div>
+  <div class="cv-item">
+    <h3>Musician · <a href="https://soundcloud.com/benglabman">SoundCloud</a></h3>
+    <p>Makes music. Some of it is on SoundCloud. The rest is in a folder called “final_final_v3”.</p>
+  </div>
+  <div class="cv-item">
+    <h3>Webmaster · bglabman.github.io <span class="muted">· 2014 to present</span></h3>
+    <p>Built this website in college. Rebuilt it. Personally oversaw the installation of <span class="secret-total">several</span> secrets and the removal of one (1) phone number.</p>
+  </div>
+</section>
 
-	</div>
+<section class="cv-section">
+  <h2>Education</h2>
+  <div class="cv-item">
+    <h3>University of Oregon</h3>
+    <p>Graduate. Go Ducks.</p>
+  </div>
+</section>
+
+<section class="cv-section">
+  <h2>Skills</h2>
+  <p class="muted">Skills can be improved with practice. Click to practice.</p>
+  <ul class="skills">
+    <li><button class="skill" type="button" data-level="80"><span class="skill-name">Surfing</span><span class="skill-bar"><span></span></span></button></li>
+    <li><button class="skill" type="button" data-level="70"><span class="skill-name">Making music</span><span class="skill-bar"><span></span></span></button></li>
+    <li><button class="skill" type="button" data-level="90"><span class="skill-name">Pixel pets</span><span class="skill-bar"><span></span></span></button></li>
+    <li><button class="skill" type="button" data-level="35"><span class="skill-name">Chess</span><span class="skill-bar"><span></span></span></button></li>
+    <li><button class="skill" type="button" data-level="5"><span class="skill-name">Modesty</span><span class="skill-bar"><span></span></span></button></li>
+  </ul>
+</section>
+
+<section class="cv-section">
+  <h2>References</h2>
+  <p>Available upon request. They are mostly Glabimals. <a href="/glabimals/">Babuska</a> will tell you I never visit.</p>
+</section>
+
+<div class="print-only">
+  <p><strong>You printed a website.</strong> In {{ 'now' | date: '%Y' }}. Ben is honored. The trees are less so.</p>
+</div>
+
+<script>
+(function () {
+  var t = document.querySelector('.secret-total');
+  if (t) t.textContent = Secrets.total();
+
+  document.querySelectorAll('.skill').forEach(function (s) {
+    var lvl = Number(s.dataset.level);
+    var bar = s.querySelector('.skill-bar span');
+    var name = s.querySelector('.skill-name');
+    var base = name.textContent;
+    function draw() {
+      bar.style.width = Math.min(lvl, 100) + '%';
+      s.setAttribute('aria-label', base + ': ' + lvl + '%. Click to practice.');
+      s.classList.toggle('maxed', lvl >= 100);
+    }
+    draw();
+    s.addEventListener('click', function () {
+      if (lvl >= 100) {
+        lvl = 110;
+        name.textContent = base + ' · 110%. That’s not how percentages work.';
+        draw();
+        return;
+      }
+      lvl = Math.min(100, lvl + 15);
+      draw();
+      if (lvl >= 100) {
+        name.textContent = base === 'Modesty' ? 'Modesty · the best at it, honestly' : base + ' · mastered';
+        Secrets.find('skills');
+      }
+    });
+  });
+
+  addEventListener('beforeprint', function () { Secrets.find('print'); });
+})();
+</script>

@@ -1,22 +1,149 @@
 ---
 layout: default
-title: About Ben Glabman
+title: About
+description: The official story of Ben Glabman. Mostly true.
+class: about
 ---
+<h1>About</h1>
+<p class="lede">The official story. Mostly true.</p>
 
-		<div class="about">
-			<h1>About</h1>
-			<p>I grew up in Newport Beach, California, and am a graduate of the University of Oregon. My passions include traveling, reading, surfing, and making music.
+<div class="prose">
+  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, California</button>, and I’m a graduate of the <button class="clicky word" type="button" data-gag="quack">University of Oregon</button>.</p>
 
-				
-				If you have any questions, don’t hesitate to reach out!</p>
-			
-			<ul class="contacts">
-				<li><a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a></li>
-				<li><a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman">WSL</a></li>
-				<li><a href="https://soundcloud.com/benglabman">Soundcloud</a></li>
-				</ul>
-		</div>
-<br>
-<div style=float:right;>
-<a href="https://bglabman.github.io/no.html" class="download" title="DONT EVEN THINK ABOUT IT!">(Dont Click Here)</a>
-	</div>
+  <p>These days I spend my time surfing (competitively, <a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman">here’s proof</a>), <button class="clicky word" type="button" data-gag="jam">making music</button>, <button class="clicky word" type="button" data-gag="book">reading</button>, <button class="clicky word" type="button" data-gag="plane">traveling</button>, and building <a href="/glabimals/">Glabimals</a>, a phone game about tiny pets with large problems.</p>
+
+  <p>I made the first version of this website in college, back in 2014. It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
+
+  <p>If you have any questions, don’t hesitate to reach out.</p>
+</div>
+
+<h2 class="section-title">Elsewhere</h2>
+<ul class="link-list">
+  <li><a href="https://www.linkedin.com/in/benglabman/"><span>LinkedIn</span><span class="link-note">The professional one</span></a></li>
+  <li><a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman"><span>World Surf League</span><span class="link-note">The wet one</span></a></li>
+  <li><a href="https://soundcloud.com/benglabman"><span>SoundCloud</span><span class="link-note">The loud one</span></a></li>
+  <li><a href="https://apps.apple.com/us/app/glabimals/id6803317686"><span>Glabimals on the App Store</span><span class="link-note">The one with pets</span></a></li>
+</ul>
+
+<p class="dont"><a href="/no.html" class="runaway">(Don’t click here)</a></p>
+
+<div class="book-pop" role="status" hidden></div>
+
+<script>
+(function () {
+  var total = document.querySelector('.secret-total');
+  if (total) total.textContent = Secrets.total();
+
+  // A tiny synth for quacks and jams.
+  var ctx;
+  function audio() {
+    if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, start, dur, type, endFreq, vol) {
+    var a = audio(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'triangle';
+    o.frequency.setValueAtTime(freq, a.currentTime + start);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, a.currentTime + start + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, a.currentTime + start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + start + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(a.currentTime + start); o.stop(a.currentTime + start + dur + 0.05);
+  }
+
+  // Send something across the screen.
+  function fly(html, cls, ms) {
+    var el = document.createElement('div');
+    el.className = 'flyer ' + cls;
+    el.innerHTML = html;
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, ms);
+    return el;
+  }
+
+  function floatNote(from, txt) {
+    var r = from.getBoundingClientRect();
+    var n = document.createElement('span');
+    n.className = 'float-note';
+    n.textContent = txt;
+    n.style.left = (r.left + r.width * Math.random()) + 'px';
+    n.style.top = (r.top + window.scrollY - 10) + 'px';
+    document.body.appendChild(n);
+    setTimeout(function () { n.remove(); }, 1400);
+  }
+
+  var gags = {
+    local: function (el) {
+      fly('<svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q 75 0 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z"/></svg>', 'wave-sweep', 3200);
+      Secrets.toast('🌊 It’s 72° and sunny. It is always 72° and sunny.');
+      Secrets.find('local');
+    },
+    quack: function (el) {
+      var d = fly('<span class="duck">🦆</span><span class="quack">quack</span>', 'duck-walk', 6000);
+      tone(520, 0, 0.18, 'sawtooth', 300, 0.12);
+      tone(500, 0.25, 0.18, 'sawtooth', 280, 0.12);
+      Secrets.find('quack');
+    },
+    jam: (function () {
+      var scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
+      var times = 0;
+      return function (el) {
+        times++;
+        if (times < 4) {
+          for (var i = 0; i < 3; i++) tone(scale[Math.floor(Math.random() * scale.length)], i * 0.16, 0.3);
+          floatNote(el, ['♪', '♫', '♬'][times - 1]);
+          if (times === 3) Secrets.toast('Getting warmed up…');
+        } else {
+          var song = [392, 392, 440, 392, 523.3, 493.9, 0, 392, 392, 440, 392, 587.3, 523.3];
+          song.forEach(function (f, i) { if (f) tone(f, i * 0.2, 0.28, 'square', null, 0.07); });
+          for (var k = 0; k < 6; k++) setTimeout(function () { floatNote(el, '♪'); }, k * 300);
+          Secrets.find('jam');
+          times = 0;
+        }
+      };
+    })(),
+    book: (function () {
+      var pages = [
+        'Currently reading: this sentence.',
+        'Still reading it. It’s a good sentence.',
+        'Finished. Great ending. Didn’t see it coming.'
+      ];
+      var p = 0;
+      return function (el) {
+        var pop = document.querySelector('.book-pop');
+        pop.textContent = '📖 ' + pages[p];
+        pop.hidden = false;
+        var r = el.getBoundingClientRect();
+        pop.style.left = Math.min(r.left, window.innerWidth - 300) + 'px';
+        pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
+        clearTimeout(pop._t); pop._t = setTimeout(function () { pop.hidden = true; }, 2600);
+        if (p === pages.length - 1) Secrets.find('book');
+        p = (p + 1) % pages.length;
+      };
+    })(),
+    plane: function (el) {
+      var spots = ['WISH YOU WERE HERE', 'BACK SOON', 'GONE SURFING', 'DID I LEAVE THE OVEN ON'];
+      fly('<span class="banner">' + spots[Math.floor(Math.random() * spots.length)] + '</span><span class="plane">✈️</span>', 'plane-fly', 7000);
+      Secrets.find('plane');
+    }
+  };
+
+  document.querySelectorAll('[data-gag]').forEach(function (el) {
+    el.addEventListener('click', function () { gags[el.dataset.gag](el); });
+  });
+
+  // The link that doesn't want to be clicked.
+  var run = document.querySelector('.runaway');
+  var dodges = 0;
+  var pleas = ['(Don’t click here)', '(I said don’t)', '(Please)', '(Fine. Click it. See if I care.)'];
+  run.addEventListener('pointerenter', function (e) {
+    if (e.pointerType !== 'mouse' || dodges >= 3) return;
+    dodges++;
+    run.style.transform = 'translate(' + (Math.random() * 160 - 160) + 'px,' + (Math.random() * 60 - 30) + 'px)';
+    run.textContent = pleas[dodges];
+  });
+})();
+</script>

@@ -1,15 +1,85 @@
 ---
 layout: default
 title: Games
-description: Chess, Snake, Breakout, a fluid toy and an idle game, made by Ben Glabman.
+description: The arcade. Chess, Snake, Breakout, a fluid toy and an idle game from the college days.
+class: games
 ---
+<h1>Arcade</h1>
+<p class="lede">Browser games from the college days. No quarters required, although you’re welcome to try.</p>
 
+<div class="coin-op">
+  <div class="credits" aria-live="polite">CREDITS <span class="credit-n">00</span></div>
+  <button class="coin-slot" type="button" aria-label="Insert coin"><span class="coin" aria-hidden="true"></span><span class="slot-label">INSERT COIN</span></button>
+</div>
 
-      <ul id="games">
-      <li><a href="https://bglabman.github.io/chess.html">Chess</a></li>
-      <li><a href="https://bglabman.github.io/snake.html">Snake</a></li>
-      <li><a href="https://bglabman.github.io/fluid.html">Fluid</a></li>
-      <li><a href="https://bglabman.github.io/breakout.html">Breakout</a></li>
-      <li><a href="https://bglabman.github.io/idle.html">Idle Game</a></li>
+<ul class="cabinets">
+  <li>
+    <a href="/chess.html">
+      <span class="cab-icon" aria-hidden="true">♞</span>
+      <span class="cab-name">Chess</span>
+      <span class="cab-note">A whole chess engine in one HTML file. It plays back.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/snake.html">
+      <span class="cab-icon" aria-hidden="true">🐍</span>
+      <span class="cab-name">Snake</span>
+      <span class="cab-note">You know how this goes. Eat the thing. Don’t eat yourself.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/breakout.html">
+      <span class="cab-icon" aria-hidden="true">🧱</span>
+      <span class="cab-name">Breakout</span>
+      <span class="cab-note">Bricks. A ball. Unresolved anger.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/fluid.html">
+      <span class="cab-icon" aria-hidden="true">💧</span>
+      <span class="cab-name">Fluid</span>
+      <span class="cab-note">500 particles. Push them around. Very calming. Not technically a game.</span>
+    </a>
+  </li>
+  <li>
+    <a href="/idle.html">
+      <span class="cab-icon" aria-hidden="true">⏳</span>
+      <span class="cab-name">Idle Game</span>
+      <span class="cab-note">Make a number go up. Then make it go up faster.</span>
+    </a>
+  </li>
 </ul>
 
+<aside class="bonus">
+  <p><strong>Want more?</strong> <a href="/glabimals/">Glabimals</a> has 35+ places to play, including a casino run by a toad.</p>
+</aside>
+
+<script>
+(function () {
+  var credits = 0;
+  var slot = document.querySelector('.coin-slot');
+  var n = document.querySelector('.credit-n');
+  var label = document.querySelector('.slot-label');
+  var lines = ['INSERT COIN', 'THANK YOU', 'ANOTHER?', 'FREE PLAY'];
+  slot.addEventListener('click', function () {
+    slot.classList.remove('dropping'); void slot.offsetWidth; slot.classList.add('dropping');
+    credits = Math.min(credits + 1, 99);
+    n.textContent = String(credits).padStart(2, '0');
+    label.textContent = lines[Math.min(credits, 3)];
+    try {
+      var a = new (window.AudioContext || window.webkitAudioContext)();
+      [988, 1319].forEach(function (f, i) {
+        var o = a.createOscillator(), g = a.createGain();
+        o.type = 'square'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.06, a.currentTime + i * 0.08);
+        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + i * 0.08 + 0.25);
+        o.connect(g); g.connect(a.destination); o.start(a.currentTime + i * 0.08); o.stop(a.currentTime + i * 0.08 + 0.3);
+      });
+    } catch (e) {}
+    if (credits === 3) {
+      document.querySelector('.cabinets').classList.add('free-play');
+      Secrets.find('coin');
+    }
+  });
+})();
+</script>
