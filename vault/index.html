@@ -108,6 +108,12 @@ class: vault-page
 
   document.querySelector('.vault-handle').addEventListener('click', function () {
     if (vals.join() === COMBO.join()) return open();
+    if (vals.join() === '0,0,0') {
+      msg.textContent = '00-00-00? Bold. Wrong, but bold.';
+      vault.classList.remove('denied'); void vault.offsetWidth; vault.classList.add('denied');
+      Secrets.find('lazy');
+      return;
+    }
     tries++;
     msg.textContent = nope[Math.min(tries - 1, nope.length - 1)];
     vault.classList.remove('denied'); void vault.offsetWidth; vault.classList.add('denied');

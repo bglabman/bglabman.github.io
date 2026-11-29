@@ -5,7 +5,7 @@ description: The official story of Ben Glabman. Mostly true.
 class: about
 ---
 <h1>About</h1>
-<p class="lede">The official story. Mostly true.</p>
+<p class="lede">The official story. <button class="clicky fact" type="button">Mostly true.</button></p>
 
 <div class="prose">
   <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, California</button>, and I’m a graduate of the <button class="clicky word" type="button" data-gag="quack">University of Oregon</button>.</p>
@@ -133,6 +133,15 @@ class: about
 
   document.querySelectorAll('[data-gag]').forEach(function (el) {
     el.addEventListener('click', function () { gags[el.dataset.gag](el); });
+  });
+
+  // Fact check.
+  var fact = document.querySelector('.fact'), f = 0;
+  var claims = ['Mostly true.', 'Entirely true.', 'Okay, mostly true.', 'Some of it is true.', 'The duck part is true.', 'Look, the duck part is definitely true.'];
+  fact.addEventListener('click', function () {
+    f = (f + 1) % claims.length;
+    fact.textContent = claims[f];
+    if (f === claims.length - 1) Secrets.find('factcheck');
   });
 
   // The link that doesn't want to be clicked.

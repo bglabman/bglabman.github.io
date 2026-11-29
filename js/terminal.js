@@ -129,7 +129,28 @@
       Secrets.find('sudo');
     },
     glab: function () { print('Glab is not a command. It is a <b>lifestyle</b>.'); },
-    coffee: function () { print('Error 418: I’m a teapot.'); }
+    coffee: function () { print('Error 418: I’m a teapot.'); },
+    sl: function () {
+      var train = [
+        '      ====        ________                ___________',
+        '  _D _|  |_______/        \\__I_I_____===__|_________|',
+        '   |(_)---  |   H\\________/ |   |        =|___ ___|',
+        '   /     |  |   H  |  |     |   |         ||_| |_||',
+        '  |      |  |   H  |__--------------------| [___] |',
+        '  | ________|___H__/__|_____/[][]~\\_______|       |',
+        '  |/ |   |-----------I_____I [][] []  D   |=======|_',
+        '__/ =| o |=-~~\\  /~~\\  /~~\\  /~~\\ ____Y___________|__',
+        ' |/-=|___|=    ||    ||    ||    |_____/~\\___/',
+        '  \\_/      \\O=====O=====O=====O_/      \\_/'
+      ].join('\n');
+      var p = document.createElement('pre');
+      p.className = 'term-train';
+      p.textContent = train;
+      out.appendChild(p);
+      out.scrollTop = out.scrollHeight;
+      setTimeout(function () { p.remove(); print('You typed sl instead of ls. A train ran you over. It happens to everyone.'); }, 3200);
+      Secrets.find('choochoo');
+    }
   };
 
   function run(line) {

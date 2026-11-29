@@ -78,6 +78,10 @@ class: games
         o.connect(g); g.connect(a.destination); o.start(a.currentTime + i * 0.08); o.stop(a.currentTime + i * 0.08 + 0.3);
       });
     } catch (e) {}
+    if (credits === 25) {
+      label.textContent = 'WHALE ALERT';
+      Secrets.find('whale');
+    }
     if (credits === 3) {
       document.querySelector('.cabinets').classList.add('free-play');
       Secrets.find('coin');

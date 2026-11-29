@@ -118,9 +118,21 @@ class: home
     peeker.appendChild(b);
     setTimeout(function () { b.remove(); }, 2200);
   }
+  var nudges = 0;
+  if (Secrets.isNight) { asleep = true; frame(8); peeker.classList.add('asleep'); }
   peeker.addEventListener('click', function () {
     Secrets.find('peeker');
-    if (asleep) return say('shhh. it’s sleeping.');
+    if (asleep) {
+      nudges++;
+      if (nudges < 4) return say(['shhh. it’s sleeping.', 'zzz…', 'it’s still sleeping'][nudges - 1]);
+      asleep = false; nudges = 0; pokes = 0;
+      peeker.classList.remove('asleep');
+      frame(5);
+      peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
+      clearTimeout(back); back = setTimeout(function () { if (!asleep) frame(1); }, 1400);
+      Secrets.find('wake');
+      return say('WHAT. I was SLEEPING.');
+    }
     pokes++;
     if (pokes >= 7) {
       asleep = true;

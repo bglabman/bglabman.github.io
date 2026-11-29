@@ -20,6 +20,13 @@
     bottom:     { name: 'Bottom Feeder',       where: 'Everywhere', hint: 'There is a dot at the very bottom of every page.' },
     terminal:   { name: 'Hacker',              where: 'Everywhere', hint: 'Press the key above Tab. (On a phone, the © in the footer is not just a symbol.)' },
     sudo:       { name: 'Not in the Sudoers File', where: 'Everywhere', hint: 'Once you’re in the terminal, try to take charge.' },
+    choochoo:   { name: 'Choo Choo',           where: 'Everywhere', hint: 'In the terminal, make the classic typo of ls.' },
+    namecall:   { name: 'Name Caller',         where: 'Everywhere', hint: 'Type a Glabimal’s name. Anywhere. They come when called.' },
+    rollcall:   { name: 'Roll Call',           where: 'Everywhere', hint: 'Call all nine Glabimals by name.' },
+    night:      { name: 'Night Owl',           where: 'Everywhere', hint: 'Visit between midnight and 5am. The Glabimals will be asleep.' },
+    selectall:  { name: 'Select All',          where: 'Everywhere', hint: 'The keyboard shortcut for “all of it, please.”' },
+    copycat:    { name: 'Copycat',             where: 'Everywhere', hint: 'Copy something. Anything.' },
+    offline:    { name: 'Unplugged',           where: 'Everywhere', hint: 'Lose your internet connection while you’re here.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
     // Home
     logo:       { name: 'Not Load-Bearing',    where: 'Home',       hint: 'The logo on the home page is held on with tape.' },
@@ -28,6 +35,7 @@
     dot:        { name: 'Loose Punctuation',   where: 'Home',       hint: 'Full stop.' },
     idle:       { name: 'Patience',            where: 'Home',       hint: 'Do absolutely nothing on the home page.' },
     peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Look down.' },
+    wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Poke the little one until it falls asleep. Then keep poking.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where did Ben grow up, again?' },
     quack:      { name: 'Go Ducks',            where: 'About',      hint: 'University of Oregon has a mascot.' },
@@ -35,11 +43,14 @@
     plane:      { name: 'Frequent Flyer',      where: 'About',      hint: 'Ben likes to travel.' },
     book:       { name: 'Bookworm',            where: 'About',      hint: 'Ben likes to read. Read what he likes to read.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
+    factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
     // Glabimals
     pets:       { name: 'Petted Them All',     where: 'Glabimals',  hint: 'Every Glabimal deserves a pat.' },
     chomp:      { name: 'Very Confusing',      where: 'Glabimals',  hint: 'Chomploot is a treasure chest. Treasure chests can be opened.' },
     tv:         { name: 'Couch Potato',        where: 'Glabimals',  hint: 'Glab TV has more than one channel.' },
     quiz:       { name: 'Know Thyself',        where: 'Glabimals',  hint: 'Which Glabimal are you today?' },
+    places:     { name: 'Went Everywhere',     where: 'Glabimals',  hint: 'Scroll the places all the way to the end.' },
+    static:     { name: 'Test Pattern',        where: 'Glabimals',  hint: 'Glab TV has a channel below channel one.' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s near the places.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
@@ -47,6 +58,7 @@
     // Games
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
+    whale:      { name: 'Big Spender',         where: 'Games',      hint: 'Insert way, way too many coins.' },
     // Arcade
     longboi:    { name: 'Long Boi',            where: 'Arcade',     hint: 'Get the snake into double digits. It’s not bragging if it’s true.' },
     demolition: { name: 'Demolition Permit',   where: 'Arcade',     hint: 'In Breakout, clear an entire row of bricks. The whole row.' },
@@ -59,8 +71,10 @@
     print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
+    nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
-    vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' }
+    vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
+    lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' }
   };
 
   var thisScript = document.currentScript;
@@ -209,6 +223,36 @@
     sudo:  function () { toast('Nice try.'); }
   };
 
+  /* Type a Glabimal's name and it pops up to say hi. */
+  var GLABS = {
+    wee: 'blub!', fropo: 'you rang?', zippy: 'bzzt! already here!', grungle: '…what.', flae: 'hi!! careful, I’m warm',
+    chomploot: '*creak* you called?', babuska: 'finally you call', cheezo: 'I came as fast as I could (6 seconds)', george: '*rustle*'
+  };
+  var called = [];
+  try { called = JSON.parse(localStorage.getItem('bg-called')) || []; } catch (e) {}
+  function popGlab(name) {
+    if (!document.body) return;
+    var old = document.querySelector('.glab-pop'); if (old) old.remove();
+    var el = document.createElement('div');
+    el.className = 'glab-pop';
+    el.innerHTML = '<span class="glab-pop-bubble"></span><img alt="" width="108" height="108">';
+    el.querySelector('img').src = '/assets/glab/' + name + '_2.png';
+    el.querySelector('img').alt = name;
+    el.querySelector('.glab-pop-bubble').textContent = GLABS[name];
+    el.style.left = (10 + Math.random() * 70) + '%';
+    document.body.appendChild(el);
+    setTimeout(function () { el.classList.add('leaving'); }, 2400);
+    setTimeout(function () { el.remove(); }, 3100);
+    find('namecall');
+    if (called.indexOf(name) === -1) {
+      called.push(name);
+      try { localStorage.setItem('bg-called', JSON.stringify(called)); } catch (e) {}
+    }
+    if (called.length >= Object.keys(GLABS).length) find('rollcall');
+    else if (called.length > 1 && !has('rollcall')) toast('Roll call: ' + called.length + '/9');
+  }
+  Object.keys(GLABS).forEach(function (n) { WORDS[n] = function () { popGlab(n); }; });
+
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.classList.contains('retro')) { setRetro(false); return; }
 
@@ -222,6 +266,10 @@
     }
 
     var tag = (e.target && e.target.tagName) || '';
+    if ((e.metaKey || e.ctrlKey) && key === 'a' && !/INPUT|TEXTAREA|SELECT/.test(tag)) {
+      if (find('selectall')) setTimeout(function () { toast('Selecting everything? Bold. Respect.'); }, 600);
+      return;
+    }
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
     if (/^[a-z]$/.test(key)) {
       typed = (typed + key).slice(-12);
@@ -230,6 +278,23 @@
       }
     }
   });
+
+  /* ---------- Copying, going offline, staying up late ---------- */
+
+  document.addEventListener('copy', function () {
+    if (find('copycat')) setTimeout(function () { toast('Plagiarism detected. (It’s fine. Take whatever you want.)'); }, 600);
+  });
+  addEventListener('offline', function () {
+    toast('You went offline. The website is still here. It’s loyal like that.');
+    find('offline');
+  });
+  var hour = new Date().getHours();
+  window.Secrets.isNight = hour < 5;
+  if (hour < 5) {
+    setTimeout(function () {
+      if (find('night')) setTimeout(function () { toast('It’s late. The Glabimals are asleep. Shouldn’t you be?'); }, 700);
+    }, 1500);
+  }
 
   /* ---------- Leave the tab, come back ---------- */
 

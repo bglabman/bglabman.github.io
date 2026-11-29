@@ -188,6 +188,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
       video.pause(); video.removeAttribute('src'); video.load();
       test.hidden = false;
       osd.textContent = label;
+      Secrets.find('static');
     } else {
       test.hidden = true;
       var c = CHANNELS[ch - 1];
@@ -233,6 +234,14 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
   video.addEventListener('click', toggle);
   tune(1, false);
   watched = {}; // the first channel is free
+
+  /* ----- Places: scroll to the very end ----- */
+  var placesEl = document.querySelector('.places');
+  placesEl.addEventListener('scroll', function () {
+    if (placesEl.scrollLeft + placesEl.clientWidth >= placesEl.scrollWidth - 6 && Secrets.find('places')) {
+      setTimeout(function () { Secrets.toast('That’s 8 of 35+. The rest are in the app.'); }, 700);
+    }
+  }, { passive: true });
 
   /* ----- Quiz ----- */
   var form = document.querySelector('.quiz-form');

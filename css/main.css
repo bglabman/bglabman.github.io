@@ -641,7 +641,7 @@ html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px
 .term { position: fixed; left: 0; right: 0; top: 0; z-index: 80; height: min(55vh, 420px); display: flex; flex-direction: column; background: rgba(12, 11, 16, .96); color: #d6ffd9; font: 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; box-shadow: 0 20px 60px rgba(0,0,0,.5); border-bottom: 2px solid #6dff7a; transform: translateY(-105%); transition: transform .3s cubic-bezier(.3, 1.2, .5, 1); backdrop-filter: blur(6px); }
 .term:not(.open) { visibility: hidden; transition: transform .3s cubic-bezier(.3, 1.2, .5, 1), visibility 0s .3s; } /* closed = out of the tab order */
 .term.open { transform: none; }
-.term-out { flex: 1; overflow-y: auto; padding: 1rem 1.25rem .5rem; white-space: pre-wrap; word-break: break-word; }
+.term-out { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 1rem 1.25rem .5rem; white-space: pre-wrap; word-break: break-word; }
 .term-out b { color: #6dff7a; font-weight: 700; }
 .term-out a { color: #ffb547; }
 .term-prompt, .term-line label { color: #ffb547; }
@@ -668,6 +668,19 @@ html.tier-3:not(.completionist) .logo span { background: linear-gradient(90deg, 
 .quiz-sprite { width: 72px; height: auto; vertical-align: middle; image-rendering: pixelated; animation: cheer 1s ease-in-out infinite; }
 @keyframes cheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .term-sprite { image-rendering: pixelated; display: inline-block; margin: .25rem 0; }
+
+/* Type a Glabimal's name */
+.glab-pop { position: fixed; bottom: 0; z-index: 55; width: 96px; pointer-events: none; animation: glab-up .55s cubic-bezier(.3, 1.6, .5, 1); }
+.glab-pop img { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.glab-pop.leaving { animation: glab-down .6s ease-in forwards; }
+.glab-pop-bubble { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-40%); background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; padding: .35rem .65rem; font: 500 .85rem/1.2 var(--sans); white-space: nowrap; box-shadow: var(--shadow); }
+@keyframes glab-up { from { transform: translateY(110%); } }
+@keyframes glab-down { to { transform: translateY(110%); } }
+
+.term-train { margin: .5rem 0; color: #ffb547; white-space: pre; overflow: hidden; animation: train 3.2s linear forwards; }
+@keyframes train { from { transform: translateX(100%); } to { transform: translateX(-110%); } }
+.trophies button.t-name { font: 600 1.15rem var(--serif); color: var(--muted); letter-spacing: .2em; text-align: left; }
+.trophies button.t-name:hover { color: var(--accent); }
 
 /* ==========================================================================
    Small screens
