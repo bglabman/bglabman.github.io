@@ -18,6 +18,8 @@
     surf:       { name: 'Surf’s Up',           where: 'Everywhere', hint: 'Type the thing Ben does in the ocean.' },
     archive:    { name: 'Archaeologist',       where: 'Everywhere', hint: 'The footer remembers a simpler time.' },
     bottom:     { name: 'Bottom Feeder',       where: 'Everywhere', hint: 'There is a dot at the very bottom of every page.' },
+    terminal:   { name: 'Hacker',              where: 'Everywhere', hint: 'Press the key above Tab. (On a phone, the © in the footer is not just a symbol.)' },
+    sudo:       { name: 'Not in the Sudoers File', where: 'Everywhere', hint: 'Once you’re in the terminal, try to take charge.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
     // Home
     logo:       { name: 'Not Load-Bearing',    where: 'Home',       hint: 'The logo on the home page is held on with tape.' },
@@ -130,7 +132,7 @@
     toast('Hint <b>(' + REGISTRY[id].where + ')</b>: ' + REGISTRY[id].hint);
   }
 
-  window.Secrets = { find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY };
+  window.Secrets = { find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
 
   if (count() === total()) root.classList.add('completionist');
 
