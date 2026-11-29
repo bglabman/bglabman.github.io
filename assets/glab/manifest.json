@@ -1,0 +1,201 @@
+{
+  "game": "Glabimals",
+  "source": "assets/sprites/glabimals/ (final in-game 3x3 sprite sheets)",
+  "frame_size": [
+    108,
+    108
+  ],
+  "frames_per_character": 9,
+  "notes": "Each character: <id>.png is the idle frame (sheet frame 0). <id>_1..<id>_9 are all 9 sheet frames in reading order (left-to-right, top-to-bottom); _1 is idle, _2 is the happy frame the Ranch and Home use. Only the 9 Glabimals bglabman.github.io uses (its meet/ cards, quiz and terminal). Exported at native resolution, unscaled. Order is the Title screen parade order.",
+  "characters": [
+    {
+      "id": "wee",
+      "name": "Wee",
+      "idle": "wee.png",
+      "frames": [
+        "wee_1.png",
+        "wee_2.png",
+        "wee_3.png",
+        "wee_4.png",
+        "wee_5.png",
+        "wee_6.png",
+        "wee_7.png",
+        "wee_8.png",
+        "wee_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/wee.png"
+    },
+    {
+      "id": "fropo",
+      "name": "Fropo",
+      "idle": "fropo.png",
+      "frames": [
+        "fropo_1.png",
+        "fropo_2.png",
+        "fropo_3.png",
+        "fropo_4.png",
+        "fropo_5.png",
+        "fropo_6.png",
+        "fropo_7.png",
+        "fropo_8.png",
+        "fropo_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/fropo.png"
+    },
+    {
+      "id": "zippy",
+      "name": "Zippy",
+      "idle": "zippy.png",
+      "frames": [
+        "zippy_1.png",
+        "zippy_2.png",
+        "zippy_3.png",
+        "zippy_4.png",
+        "zippy_5.png",
+        "zippy_6.png",
+        "zippy_7.png",
+        "zippy_8.png",
+        "zippy_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/zippy.png"
+    },
+    {
+      "id": "grungle",
+      "name": "Grungle",
+      "idle": "grungle.png",
+      "frames": [
+        "grungle_1.png",
+        "grungle_2.png",
+        "grungle_3.png",
+        "grungle_4.png",
+        "grungle_5.png",
+        "grungle_6.png",
+        "grungle_7.png",
+        "grungle_8.png",
+        "grungle_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/grungle.png"
+    },
+    {
+      "id": "flae",
+      "name": "Flae",
+      "idle": "flae.png",
+      "frames": [
+        "flae_1.png",
+        "flae_2.png",
+        "flae_3.png",
+        "flae_4.png",
+        "flae_5.png",
+        "flae_6.png",
+        "flae_7.png",
+        "flae_8.png",
+        "flae_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/flae.png"
+    },
+    {
+      "id": "babuska",
+      "name": "Babuska",
+      "idle": "babuska.png",
+      "frames": [
+        "babuska_1.png",
+        "babuska_2.png",
+        "babuska_3.png",
+        "babuska_4.png",
+        "babuska_5.png",
+        "babuska_6.png",
+        "babuska_7.png",
+        "babuska_8.png",
+        "babuska_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/babuska.png"
+    },
+    {
+      "id": "cheezo",
+      "name": "Cheezo",
+      "idle": "cheezo.png",
+      "frames": [
+        "cheezo_1.png",
+        "cheezo_2.png",
+        "cheezo_3.png",
+        "cheezo_4.png",
+        "cheezo_5.png",
+        "cheezo_6.png",
+        "cheezo_7.png",
+        "cheezo_8.png",
+        "cheezo_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/cheezo.png"
+    },
+    {
+      "id": "george",
+      "name": "George",
+      "idle": "george.png",
+      "frames": [
+        "george_1.png",
+        "george_2.png",
+        "george_3.png",
+        "george_4.png",
+        "george_5.png",
+        "george_6.png",
+        "george_7.png",
+        "george_8.png",
+        "george_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/george.png"
+    },
+    {
+      "id": "chomploot",
+      "name": "Chomploot",
+      "idle": "chomploot.png",
+      "frames": [
+        "chomploot_1.png",
+        "chomploot_2.png",
+        "chomploot_3.png",
+        "chomploot_4.png",
+        "chomploot_5.png",
+        "chomploot_6.png",
+        "chomploot_7.png",
+        "chomploot_8.png",
+        "chomploot_9.png"
+      ],
+      "frame_size": [
+        108,
+        108
+      ],
+      "source": "assets/sprites/glabimals/chomploot.png"
+    }
+  ]
+}
