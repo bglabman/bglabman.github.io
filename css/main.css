@@ -461,6 +461,14 @@ html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px
 .places { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem .25rem 1.25rem; margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: thin; }
 .places img { flex: 0 0 auto; width: min(260px, 70vw); height: auto; border-radius: 14px; scroll-snap-align: start; box-shadow: var(--shadow); }
 
+/* A single firefly that wandered off from the Forest. Follow it. */
+.stray-firefly { display: block; position: relative; height: 0; width: 0; -webkit-tap-highlight-color: transparent; }
+.stray-firefly span { position: absolute; left: clamp(9.5rem, 34vw, 13.5rem); top: -2.9rem; width: 30px; height: 30px; display: grid; place-items: center; animation: stray-drift 11s ease-in-out infinite; }
+.stray-firefly span::before { content: ""; width: 4px; height: 4px; background: #d8f23c; box-shadow: 0 0 0 1px rgba(120, 140, 0, .25), 0 0 5px 2px rgba(200, 240, 60, .6), 0 0 14px 5px rgba(200, 240, 60, .28); animation: stray-blink 3.2s steps(1) infinite; }
+.stray-firefly:hover span::before, .stray-firefly:focus-visible span::before { background: #fff6b0; box-shadow: 0 0 6px 3px rgba(255, 230, 120, .7), 0 0 16px 6px rgba(255, 210, 80, .35); animation: none; }
+@keyframes stray-drift { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(14px, -7px); } 50% { transform: translate(26px, 3px); } 75% { transform: translate(9px, 8px); } }
+@keyframes stray-blink { 0%, 55%, 70%, 100% { opacity: 1; } 50%, 62% { opacity: .12; } }
+
 .tv { max-width: 380px; margin: 1.5rem auto 0; background: linear-gradient(#5a4632, #3d2f22); border-radius: 28px; padding: 22px 22px 16px; box-shadow: var(--shadow), inset 0 2px 0 rgba(255,255,255,.12); }
 .tv-screen { position: relative; aspect-ratio: 9 / 16; background: #0b0a0f; border-radius: 22px / 18px; overflow: hidden; box-shadow: inset 0 0 40px rgba(0,0,0,.9), 0 0 0 6px #1d1712; }
 .tv-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); border-radius: inherit; }
