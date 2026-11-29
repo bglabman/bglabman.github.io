@@ -5,6 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Ben Glabman">
+  <meta name="description" content="Make a number go up. Then make it go up faster. Then retire to the beach.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <script>
     // Set the theme before paint so there's no flash.
@@ -16,32 +17,148 @@
   <link rel="stylesheet" href="/css/main.css">
   <link rel="stylesheet" href="/css/game-chrome.css">
   <style>
-    .bank { font: 600 clamp(2.5rem, 12vw, 4rem)/1 var(--serif); letter-spacing: -.03em; margin: .25rem 0 .75rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-    .clicker { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-bottom: 1.75rem; color: var(--muted); font-size: 1rem; }
-    .clicker img { cursor: pointer; border-radius: 10px; box-shadow: var(--shadow); transition: transform .1s ease; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-    .clicker img:active { transform: scale(.88) rotate(-6deg); }
-    .clicker b { color: var(--ink); font-variant-numeric: tabular-nums; }
-    .arcade h2 { font-size: 1.5rem; margin: 0 0 .75rem; }
-    #main { width: 100%; max-width: 30rem; display: grid; gap: .5rem; text-align: left; }
+    .idle { width: 100%; max-width: 34rem; }
+
+    /* ---------- The bank ---------- */
+    .bank {
+      position: relative;
+      padding: 1.25rem 1rem 1rem;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+      margin-bottom: 1rem;
+    }
+    .money { font: 600 clamp(2.4rem, 11vw, 3.6rem)/1 var(--serif); letter-spacing: -.03em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .rate { margin-top: .35rem; color: var(--muted); font-size: .95rem; font-variant-numeric: tabular-nums; }
+    .rate b { color: var(--ink); }
+    .boards { margin-top: .25rem; font-size: .9rem; color: var(--accent); font-weight: 600; }
+    .ticker {
+      margin: .9rem 0 0;
+      padding-top: .75rem;
+      border-top: 1px dashed var(--line);
+      font-size: .9rem;
+      line-height: 1.4;
+      color: var(--muted);
+      min-height: 2.8em;
+    }
+    .ticker::before { content: "BREAKING "; font-weight: 700; letter-spacing: .06em; font-size: .75rem; color: var(--accent); }
+    .ticker.fresh { animation: tick-in .5s ease; }
+    @keyframes tick-in { from { opacity: 0; transform: translateY(4px); } }
+
+    /* ---------- Work button ---------- */
+    .work-wrap { position: relative; display: flex; justify-content: center; margin: .5rem 0 1.25rem; }
+    .work {
+      position: relative;
+      font: 600 1.05rem/1.2 var(--sans);
+      padding: 1rem 1.75rem;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: var(--bg);
+      cursor: pointer;
+      box-shadow: 0 6px 0 color-mix(in srgb, var(--accent) 60%, #000), var(--shadow);
+      transition: transform .06s ease, box-shadow .06s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .work small { display: block; font-weight: 500; font-size: .8rem; opacity: .85; font-variant-numeric: tabular-nums; }
+    .work:active { transform: translateY(5px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000), var(--shadow); }
+    .pop {
+      position: absolute;
+      pointer-events: none;
+      font: 700 1rem/1 var(--sans);
+      color: var(--accent);
+      animation: pop-up .9s ease-out forwards;
+      white-space: nowrap;
+      z-index: 2;
+    }
+    @keyframes pop-up { to { transform: translate(-50%, -60px); opacity: 0; } from { transform: translate(-50%, 0); } }
+
+    /* ---------- Buy amount ---------- */
+    .bar-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .6rem; }
+    .bar-row h2 { font-size: 1.4rem; margin: 0; }
+    .qty { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--surface); }
+    .qty button {
+      font: 600 .85rem/1 var(--sans);
+      padding: .5rem .8rem;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .qty button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+    /* ---------- Businesses ---------- */
+    .biz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; text-align: left; }
     .biz {
       display: grid;
-      grid-template-columns: 1fr auto auto auto;
+      grid-template-columns: 1fr auto;
       align-items: center;
       gap: .75rem;
-      padding: .6rem .6rem .6rem 1rem;
+      padding: .75rem .75rem .75rem 1rem;
       border: 1px solid var(--line);
-      border-radius: 12px;
+      border-radius: 14px;
       background: var(--surface);
-      font: 500 1rem/1.3 var(--sans);
+      transition: border-color .2s ease, opacity .2s ease;
     }
-    .biz-amount { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; min-width: 2ch; text-align: right; }
-    .biz-cost { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
-    .biz .arcade-btn { padding: .5rem .9rem; }
+    .biz.can { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .biz.mystery { opacity: .55; }
+    .biz-name { font: 600 1.02rem/1.25 var(--sans); }
+    .biz-owned { color: var(--accent); font-variant-numeric: tabular-nums; margin-left: .25rem; }
+    .biz-flavor { font-size: .85rem; line-height: 1.35; color: var(--muted); margin-top: .1rem; }
+    .biz-meta { font-size: .8rem; color: var(--muted); margin-top: .35rem; font-variant-numeric: tabular-nums; }
+    .biz-meta b { color: var(--ink); font-weight: 600; }
+    .meter { height: 4px; border-radius: 4px; background: var(--line); margin-top: .4rem; overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+    .biz-buy {
+      min-width: 6.5rem;
+      font: 600 .9rem/1.2 var(--sans);
+      padding: .6rem .8rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      touch-action: manipulation;
+      transition: transform .1s ease, background-color .15s ease;
+    }
+    .biz-buy span { display: block; font-weight: 500; font-size: .8rem; color: var(--muted); }
+    .biz.can .biz-buy { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+    .biz.can .biz-buy span { color: inherit; opacity: .85; }
+    .biz-buy:disabled { cursor: not-allowed; opacity: .6; }
+    .biz-buy:not(:disabled):active { transform: scale(.95); }
+    .biz.bought { animation: bought .35s ease; }
+    @keyframes bought { 40% { transform: scale(1.015); } }
+
+    /* ---------- Retirement ---------- */
+    .retire {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+    .retire p { margin: 0 0 .75rem; }
+    .retire b { color: var(--ink); }
+    .small-print { margin-top: 1.25rem; font-size: .8rem; color: var(--muted); }
+    .linkish { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+    .linkish:hover { color: var(--ink); }
+    .linkish:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
     @media (max-width: 420px) {
-      .biz { grid-template-columns: 1fr auto auto; gap: .2rem .6rem; }
-      .biz-cost { grid-column: 1; grid-row: 2; }
-      .biz-amount { grid-column: 2; grid-row: 1 / span 2; }
-      .biz .arcade-btn { grid-column: 3; grid-row: 1 / span 2; }
+      .biz { grid-template-columns: 1fr; }
+      .biz-buy { width: 100%; display: flex; justify-content: space-between; align-items: baseline; }
+      .biz-buy span { display: inline; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pop, .ticker.fresh, .biz.bought { animation: none; }
+      .pop { display: none; }
     }
   </style>
 </head>
@@ -51,128 +168,423 @@
 <main class="arcade">
   <header class="arcade-head">
     <h1>Idle Game</h1>
-    <p class="how">Buy businesses. They make money while you do nothing. Buy more businesses. This is also how the economy works.</p>
+    <p class="how">Do some work. Buy a business. It makes money while you do nothing. Buy more businesses. This is also how the economy works.</p>
   </header>
 
-  <div class="bank" aria-live="off">$<span id="goldTxt">0</span></div>
+  <div class="idle">
+    <section class="bank" aria-label="Your money">
+      <div class="money">$<span id="money">0</span></div>
+      <div class="rate"><b id="rate">$0</b> per second</div>
+      <div class="boards" id="boards" hidden></div>
+      <p class="ticker" id="ticker" aria-live="polite"></p>
+    </section>
 
-  <div class="clicker">
-    <img src="/deadblock.png" alt="A small block. Click it." width="50" height="50">
-    <span>Score: <b class="score-value">0</b></span>
+    <div class="work-wrap">
+      <button class="work" id="work" type="button">Do some work<small id="work-value">+$1</small></button>
+    </div>
+
+    <div class="bar-row">
+      <h2>Your Businesses</h2>
+      <div class="qty" role="group" aria-label="How many to buy">
+        <button type="button" data-qty="1" aria-pressed="true">×1</button>
+        <button type="button" data-qty="10" aria-pressed="false">×10</button>
+        <button type="button" data-qty="max" aria-pressed="false">Max</button>
+      </div>
+    </div>
+    <ul class="biz-list" id="biz-list"></ul>
+
+    <section class="retire" aria-label="Retirement">
+      <p id="retire-text"></p>
+      <button class="arcade-btn" id="retire" type="button" disabled>Retire to the beach</button>
+    </section>
+
+    <p class="small-print">Progress saves in this browser. <button class="linkish" id="reset" type="button">Start over</button></p>
   </div>
-
-  <h2>Your Businesses</h2>
-  <div id="main"></div>
 </main>
 
 <script>
+(function () {
+  'use strict';
 
-class Game {
-  constructor() {
-    this.score = 0;
+  /* ---------- The economy ---------- */
+
+  // cost: price of the first one. rate: dollars per second each one makes.
+  var BUSINESSES = [
+    { name: 'Stocks',              cost: 15,     rate: 0.5,    flavor: 'Buy low, sell high. Or the other way round. One of those.' },
+    { name: 'Crypto',              cost: 100,    rate: 3,      flavor: 'Worth something different every time you look at it.' },
+    { name: 'Property',            cost: 1.1e3,  rate: 8,      flavor: 'Three bedrooms. One is a closet with ambitions.' },
+    { name: 'Farm',                cost: 1.2e4,  rate: 47,     flavor: 'Organic, free-range and mostly vibes.' },
+    { name: 'Factory',             cost: 1.3e5,  rate: 260,    flavor: 'Makes widgets. Nobody has ever asked what a widget is.' },
+    { name: 'Energy',              cost: 1.4e6,  rate: 1400,   flavor: 'Powered by a very large hamster wheel. Do not ask about the hamster.' },
+    { name: 'Politicians',         cost: 2e7,    rate: 7800,   flavor: 'Technically it’s a donation.' },
+    { name: 'Big Pharma',          cost: 3.3e8,  rate: 44000,  flavor: 'Side effects may include profit.' },
+    { name: 'Military Industrial', cost: 5.1e9,  rate: 2.6e5,  flavor: 'Hammers, but each one costs as much as a house.' },
+    { name: 'Space Travel',        cost: 7.5e10, rate: 1.6e6,  flavor: 'Billionaires, but in space. Briefly.' },
+    { name: 'Time Travel',         cost: 1e12,   rate: 1e7,    flavor: 'Buy the stocks yesterday.' },
+    { name: 'Multiverse Travel',   cost: 1.4e13, rate: 6.5e7,  flavor: 'Somewhere out there, you already won.' }
+  ];
+  var GROWTH = 1.15;                                   // each one costs 15% more than the last
+  var MILESTONES = [25, 50, 100, 150, 200, 300, 400, 500]; // each one doubles that business
+  var BOARD_BONUS = 0.10;                              // +10% income per surfboard
+  var BOARD_UNIT = 1e8;                                // lifetime earnings for the first board
+  var OFFLINE_RATE = 0.5;                              // businesses work at half speed while you're away
+  var OFFLINE_CAP = 8 * 3600;                          // ...for up to 8 hours
+  var SAVE_KEY = 'bg-idle-v2';
+
+  // [headline, index of the business it jokes about (-1: always fair game)]
+  var HEADLINES = [
+    ['Local person clicks button, feels nothing, clicks it again.', -1],
+    ['Economists baffled as number goes up.', -1],
+    ['Stocks up, down and sideways in what analysts are calling “a day”.', 0],
+    ['Crypto bro explains crypto to crypto, crypto still confused.', 1],
+    ['Studies show 9 out of 10 businesses prefer being bought.', -1],
+    ['Farm animals unionise, demand “fewer apps”.', 3],
+    ['Factory produces record number of widgets. Still no word on what they’re for.', 4],
+    ['Hamster powering the Energy sector requests a raise.', 5],
+    ['Politician denies being owned, is owned.', 6],
+    ['New pill cures the side effects of the old pill.', 7],
+    ['Pentagon orders 400 hammers, loses 401.', 8],
+    ['Rocket reaches space, comes back, is somehow cheaper to fly than a regional airline.', 9],
+    ['Time traveller warns you not to buy Time Travel. Too late.', 10],
+    ['Alternate-universe you is doing great, thanks for asking.', 11],
+    ['Ben spotted surfing during business hours. Again.', -1],
+    ['Experts agree: having more money is better than having less money.', -1],
+    ['Area man refreshes page to see if the number is still there. It is.', -1],
+    ['Breaking: this ticker has run out of news and is now just a ticker.', -1]
+  ];
+
+  /* ---------- State ---------- */
+
+  function fresh(keep) {
+    return {
+      money: 0,
+      owned: BUSINESSES.map(function () { return 0; }),
+      lifetime: keep ? keep.lifetime : 0,  // everything ever earned, across retirements
+      boards: keep ? keep.boards : 0,      // surfboards from retiring
+      clicks: keep ? keep.clicks : 0,
+      saved: Date.now()
+    };
   }
 
-  incrementScore() {
-    this.score += 1;
+  var state = load();
+  var qty = 1;
+  var crypto = 1;            // Crypto's mood: a random walk around 1
+  var millionaire = false;
+
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(SAVE_KEY));
+      if (s && s.owned && s.owned.length === BUSINESSES.length) return s;
+    } catch (e) {}
+    return fresh();
   }
-}
-
-class UserInterface {
-  constructor() {
-    this.scoreValueEl = document.querySelector('.score-value');
+  function save() {
+    state.saved = Date.now();
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  renderScore(score) {
-    this.scoreValueEl.textContent = score;
+  /* ---------- Maths ---------- */
+
+  function costOf(i, n) {           // price of the next n of business i
+    var first = BUSINESSES[i].cost * Math.pow(GROWTH, state.owned[i]);
+    return first * (Math.pow(GROWTH, n) - 1) / (GROWTH - 1);
   }
-}
-
-const game = new Game();
-const ui = new UserInterface();
-
-ui.renderScore(game.score);
-
-const img = document.querySelector('img');
-img.addEventListener('click', () => {
-  game.incrementScore();
-  ui.renderScore(game.score);
-});
-
-/* simple clicker game */
-
-var gold = 2;
-var business = ["Stocks", "Crypto", "Property", "Farm", "Factory", "Energy", "Politicians", "Big Pharma", "Military Industrial", "Space Travel", "Time Travel", "Multiverse Travel"];
-var businessAmount = new Array();
-var rich = false;
-
-function update() {
-	for(i = 0; i < business.length; i++) {
-		gold += businessAmount[i] * ((i + 1) * (i + 1));
+  function maxAffordable(i) {
+    var first = BUSINESSES[i].cost * Math.pow(GROWTH, state.owned[i]);
+    return Math.max(0, Math.floor(Math.log(state.money * (GROWTH - 1) / first + 1) / Math.log(GROWTH)));
   }
-  
-  goldTxt.innerHTML = gold;
-
-  if (gold >= 1000000 && !rich) {
-    rich = true;
-    if (window.Secrets) Secrets.find('millionaire');
+  function doublings(n) {
+    var d = 0;
+    for (var k = 0; k < MILESTONES.length; k++) if (n >= MILESTONES[k]) d++;
+    return d;
   }
-}
-
-function setBusiness() {
-	for(i = 0 ; i < business.length; i++) {
-    businessAmount.push(0);
-    
-  	var div = document.createElement('div');
-    div.id = business[i];
-    div.innerHTML = business[i];
-    
-    var amount = document.createElement('span');
-    amount.id = "amount" + i;
-    amount.innerHTML = "0";
-    
-    var cost = document.createElement('span');
-    cost.id = "cost" + i;
-    cost.innerHTML = "$" + businessCost(i);
-    
-    var button = document.createElement('input');
-    button.type = "button";
-    button.id = i;
-    button.value = 'Buy'
-    button.onclick = buyBusiness;
-    
-    div.className = "biz";
-    amount.className = "biz-amount";
-    cost.className = "biz-cost";
-    button.className = "arcade-btn";
-
-    div.appendChild(amount);
-    div.appendChild(cost);
-    div.appendChild(button);
-  	main.appendChild(div);
+  function nextMilestone(n) {
+    for (var k = 0; k < MILESTONES.length; k++) if (n < MILESTONES[k]) return MILESTONES[k];
+    return null;
   }
-}
-
-function buyBusiness() {
-	if(gold >= businessCost(this.id)) {
-    gold -= businessCost(this.id);
-    businessAmount[this.id]++;
-    document.getElementById("amount" + this.id).innerHTML = businessAmount[this.id];
+  function globalBonus() { return 1 + BOARD_BONUS * state.boards; }
+  function rateOf(i, live) {
+    var n = state.owned[i];
+    if (!n) return 0;
+    var r = BUSINESSES[i].rate * n * Math.pow(2, doublings(n)) * globalBonus();
+    if (i === 1 && live) r *= crypto;
+    return r;
   }
-  
-  document.getElementById("cost" + this.id).innerHTML = "$" + businessCost(this.id);
-}
+  function totalRate(live) {
+    var r = 0;
+    for (var i = 0; i < BUSINESSES.length; i++) r += rateOf(i, live);
+    return r;
+  }
+  function clickValue() { return (1 + 0.02 * totalRate(false)) * globalBonus(); }
+  function boardsEarned() { return Math.floor(Math.sqrt(state.lifetime / BOARD_UNIT)); }
+  function boardsPending() { return Math.max(0, boardsEarned() - state.boards); }
 
-function businessCost(id) {
-	return (id + 2) * (id + 1) * (id + 1) * (businessAmount[id] + 1);
-}
+  function earn(amount) {
+    state.money += amount;
+    state.lifetime += amount;
+  }
 
-setBusiness();
-for(i = 0 ; i < business.length; i++) {
-	 document.getElementById(i).onclick();
-}
+  /* ---------- Formatting ---------- */
 
-setInterval(update, 2000/7);
+  var SUFFIX = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
+  function fmt(n, small) {
+    if (!isFinite(n)) return '∞';
+    if (n < 1000) return small && n < 100 ? String(+n.toFixed(1)) : String(Math.floor(n));
+    var tier = Math.floor(Math.log10(n) / 3);
+    if (tier >= SUFFIX.length) return n.toExponential(2).replace('+', '');
+    var v = n / Math.pow(1000, tier);
+    return (v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2)) + SUFFIX[tier];
+  }
 
+  /* ---------- Build the list once ---------- */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $('biz-list');
+  var rows = BUSINESSES.map(function (b, i) {
+    var li = document.createElement('li');
+    li.className = 'biz';
+    li.innerHTML =
+      '<div><div class="biz-name"><span class="n"></span><span class="biz-owned"></span></div>' +
+      '<div class="biz-flavor"></div><div class="biz-meta"></div><div class="meter"><i></i></div></div>' +
+      '<button class="biz-buy" type="button"></button>';
+    var btn = li.querySelector('.biz-buy');
+    btn.addEventListener('click', function () { buy(i); });
+    list.appendChild(li);
+    return {
+      li: li, btn: btn,
+      name: li.querySelector('.n'), owned: li.querySelector('.biz-owned'),
+      flavor: li.querySelector('.biz-flavor'), meta: li.querySelector('.biz-meta'),
+      meter: li.querySelector('.meter i')
+    };
+  });
+
+  function buy(i) {
+    var n = qty === 'max' ? maxAffordable(i) : qty;
+    if (n < 1) return;
+    var price = costOf(i, n);
+    if (price > state.money + 1e-9) return;
+    var before = doublings(state.owned[i]);
+    state.money -= price;
+    state.owned[i] += n;
+    var row = rows[i];
+    row.li.classList.remove('bought'); void row.li.offsetWidth; row.li.classList.add('bought');
+    if (doublings(state.owned[i]) > before) {
+      say(BUSINESSES[i].name + ' hits ' + state.owned[i] + '. Twice as profitable, half as ethical.');
+    }
+    render();
+    save();
+  }
+
+  /* ---------- Rendering ---------- */
+
+  function highestOwned() {
+    var h = -1;
+    for (var i = 0; i < BUSINESSES.length; i++) if (state.owned[i] > 0) h = i;
+    return h;
+  }
+
+  function render() {
+    $('money').textContent = fmt(state.money);
+    $('rate').textContent = '$' + fmt(totalRate(true), true);
+    $('work-value').textContent = '+$' + fmt(clickValue(), true);
+
+    var boards = $('boards');
+    boards.hidden = !state.boards;
+    boards.textContent = '🏄 ' + state.boards + ' surfboard' + (state.boards === 1 ? '' : 's') + ' · +' + Math.round(BOARD_BONUS * state.boards * 100) + '% income';
+
+    var h = highestOwned();
+    for (var i = 0; i < BUSINESSES.length; i++) {
+      var b = BUSINESSES[i], r = rows[i], n = state.owned[i];
+      var visible = i <= h + 1;
+      var mystery = i === h + 2;
+      r.li.hidden = !(visible || mystery);
+      if (r.li.hidden) continue;
+      r.li.classList.toggle('mystery', mystery);
+
+      if (mystery) {
+        r.name.textContent = '???';
+        r.owned.textContent = '';
+        r.flavor.textContent = 'Buy the one above to find out.';
+        r.meta.textContent = '';
+        r.meter.style.width = '0';
+        r.btn.disabled = true;
+        r.btn.innerHTML = 'Locked<span>$' + fmt(b.cost) + '</span>';
+        r.li.classList.remove('can');
+        continue;
+      }
+
+      var count = qty === 'max' ? Math.max(1, maxAffordable(i)) : qty;
+      var price = costOf(i, count);
+      var can = price <= state.money;
+      r.name.textContent = b.name;
+      r.owned.textContent = n ? '×' + n : '';
+      r.flavor.textContent = b.flavor;
+
+      var each = b.rate * Math.pow(2, doublings(n)) * globalBonus();
+      var meta = '<b>$' + fmt(each, true) + '/s</b> each';
+      if (n) meta += ' · <b>$' + fmt(rateOf(i, true), true) + '/s</b> total';
+      if (i === 1 && n) meta += ' · mood ' + (crypto >= 1 ? '📈' : '📉') + ' ×' + crypto.toFixed(2);
+      var next = nextMilestone(n);
+      if (next) meta += ' · ×2 at ' + next;
+      r.meta.innerHTML = meta;
+
+      var prev = 0;
+      for (var k = 0; k < MILESTONES.length; k++) if (n >= MILESTONES[k]) prev = MILESTONES[k];
+      r.meter.style.width = next ? Math.min(100, (n - prev) / (next - prev) * 100) + '%' : '100%';
+
+      r.btn.disabled = !can;
+      r.btn.innerHTML = 'Buy ×' + count + '<span>$' + fmt(price) + '</span>';
+      r.btn.setAttribute('aria-label', 'Buy ' + count + ' ' + b.name + ' for $' + fmt(price));
+      r.li.classList.toggle('can', can);
+    }
+
+    var pending = boardsPending();
+    var btn = $('retire');
+    btn.disabled = pending < 1;
+    if (pending >= 1) {
+      $('retire-text').innerHTML = 'Retire now and you’ll get <b>' + pending + ' surfboard' + (pending === 1 ? '' : 's') +
+        '</b> (+' + Math.round(pending * BOARD_BONUS * 100) + '% income, forever). You lose your money and businesses. You keep the boards.';
+    } else {
+      var target = Math.pow(boardsEarned() + 1, 2) * BOARD_UNIT;
+      $('retire-text').innerHTML = 'Burned out? Retire to the beach and trade it all for surfboards. Next board at <b>$' +
+        fmt(target) + '</b> lifetime earnings (you’re at $' + fmt(state.lifetime) + ').';
+    }
+
+    if (!millionaire && state.money >= 1e6 && window.Secrets) {
+      millionaire = true;
+      if (window.Secrets) Secrets.find('millionaire');
+    }
+  }
+
+  /* ---------- The ticker ---------- */
+
+  var tickerEl = $('ticker');
+  var headlineAt = 0;
+  function say(text) {
+    tickerEl.textContent = text;
+    tickerEl.classList.remove('fresh'); void tickerEl.offsetWidth; tickerEl.classList.add('fresh');
+    headlineAt = Date.now();
+  }
+  function nextHeadline() {
+    // only joke about things you've unlocked (plus the general ones)
+    var h = highestOwned();
+    var pool = HEADLINES.filter(function (line) { return line[1] <= h; });
+    say(pool[Math.floor(Math.random() * pool.length)][0]);
+  }
+
+  /* ---------- Input ---------- */
+
+  var workBtn = $('work');
+  var pops = 0;
+  workBtn.addEventListener('click', function (e) {
+    var v = clickValue();
+    earn(v);
+    state.clicks++;
+    if (state.clicks === 100) say('100 clicks. Your manager would be proud, if you had one.');
+    if (pops < 12) {
+      pops++;
+      var p = document.createElement('span');
+      p.className = 'pop';
+      p.textContent = '+$' + fmt(v, true);
+      var wrap = workBtn.parentNode.getBoundingClientRect();
+      var x = e.clientX ? e.clientX - wrap.left : wrap.width / 2;
+      p.style.left = x + 'px';
+      p.style.top = '-6px';
+      workBtn.parentNode.appendChild(p);
+      setTimeout(function () { p.remove(); pops--; }, 900);
+    }
+    render();
+  });
+
+  document.querySelectorAll('.qty button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      qty = b.dataset.qty === 'max' ? 'max' : parseInt(b.dataset.qty, 10);
+      document.querySelectorAll('.qty button').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      render();
+    });
+  });
+
+  // Two-tap confirmation, so nobody loses everything by accident.
+  function armed(btn, label, confirmLabel, action) {
+    var timer = null;
+    btn.addEventListener('click', function () {
+      if (btn.dataset.armed) {
+        clearTimeout(timer);
+        delete btn.dataset.armed;
+        btn.textContent = label;
+        action();
+        return;
+      }
+      btn.dataset.armed = '1';
+      btn.textContent = confirmLabel;
+      timer = setTimeout(function () { delete btn.dataset.armed; btn.textContent = label; }, 3000);
+    });
+  }
+
+  armed($('retire'), 'Retire to the beach', 'Really? Tap again to retire', function () {
+    var gained = boardsPending();
+    if (gained < 1) return;
+    state = fresh({ lifetime: state.lifetime, boards: state.boards + gained, clicks: state.clicks });
+    millionaire = false;
+    say('You sold everything and moved to the beach. Gained ' + gained + ' surfboard' + (gained === 1 ? '' : 's') + '. Surf’s up.');
+    if (window.Secrets) Secrets.toast('🏄 Retired with <b>' + state.boards + '</b> surfboard' + (state.boards === 1 ? '' : 's') + '. Everything earns more now.');
+    save();
+    render();
+  });
+
+  armed($('reset'), 'Start over', 'Erase everything? Tap again', function () {
+    state = fresh();
+    millionaire = false;
+    say('Fresh start. The economy forgives you.');
+    save();
+    render();
+  });
+
+  /* ---------- Time ---------- */
+
+  // Money earned while the tab was closed.
+  (function offline() {
+    var away = Math.min((Date.now() - (state.saved || Date.now())) / 1000, OFFLINE_CAP);
+    var earned = totalRate(false) * away * OFFLINE_RATE;
+    if (away > 30 && earned >= 1) {
+      earn(earned);
+      var msg = 'While you were away, your businesses made $' + fmt(earned) + '. Nobody even noticed you were gone.';
+      say(msg);
+      setTimeout(function () { if (window.Secrets) Secrets.toast('Welcome back. Your businesses made <b>$' + fmt(earned) + '</b> while you were gone.'); }, 400);
+    }
+  })();
+
+  var last = Date.now();
+  var lastSave = last;
+  var lastMood = last;
+  setInterval(function () {
+    var now = Date.now();
+    var dt = Math.min((now - last) / 1000, 60);
+    last = now;
+
+    // Crypto's mood swings, once a second, drifting back towards 1
+    if (now - lastMood > 1000) {
+      lastMood = now;
+      crypto += (Math.random() - 0.5) * 0.35 + (1 - crypto) * 0.08;
+      crypto = Math.max(0.1, Math.min(2.5, crypto));
+    }
+
+    earn(totalRate(true) * dt);
+    render();
+
+    if (now - headlineAt > 14000) nextHeadline();
+    if (now - lastSave > 5000) { lastSave = now; save(); }
+  }, 100);
+
+  document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+  window.addEventListener('pagehide', save);
+
+  if (!tickerEl.textContent) say(highestOwned() < 0 ? 'Market opens. You have $0 and a dream. Try doing some work.' : HEADLINES[1][0]);
+  render();
+
+  // For the console crowd: yes, you can cheat. No, it doesn't count as character growth.
+  window.idle = { get state() { return state; }, fmt: fmt, costOf: costOf };
+})();
 </script>
 <script src="/js/secrets.js" data-game="idle"></script>
 </body>
