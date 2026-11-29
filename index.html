@@ -5,7 +5,7 @@ description: Ben Glabman's corner of the internet. Surfing, music, pixel pets, s
 class: home
 ---
 <section class="hero">
-  <h1><button class="clicky wave" type="button">Hi,</button> I’m <button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Full stop">.</button></h1>
+  <h1><button class="clicky wave" type="button">Hi,</button> I’m <span class="name-wrap"><button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Full stop">.</button></span></h1>
 
   <p class="lede">I grew up in Newport Beach, CA, I <a class="word" data-hover="notes" href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a>, and I build stuff. Most recently: <a class="word glab-caps" data-hover="glab" href="/glabimals/">GLABIMALS</a>.</p>
   <p class="lede">Almost everything on this site is clickable, <button class="clicky" type="button" data-secret="selfaware" data-cycle="[&quot;yes, this one.&quot;, &quot;okay, you can stop now.&quot;, &quot;fine, keep going. It’s your afternoon.&quot;]">including this sentence.</button></p>
@@ -44,9 +44,19 @@ class: home
   var names = ['Ben', 'Benjamin', 'Benny', 'B. D. Glabman', 'Big B', 'Benji', 'Ben With Benefits', 'Benjamin Unbuttoned', 'Daddy', 'Benny G', 'Mr. Glabman', 'Your Favorite', 'Ben There, Undone That', 'Tall, Dark & Benjamin', 'Objectively Handsome', 'the guy who made this', 'running out of names', 'Ben'];
   var nameEl = document.querySelector('.hero .name');
   var n = 0;
+  // Long names stay on one line with their period, shrinking to fit if they have to.
+  var nameWrap = document.querySelector('.hero .name-wrap'), heroH1 = document.querySelector('.hero h1');
+  function fitName() {
+    nameWrap.style.fontSize = '';
+    var room = heroH1.clientWidth, need = nameWrap.scrollWidth;
+    if (need > room) nameWrap.style.fontSize = Math.max(.4, (room / need) * .98) + 'em';
+  }
+  addEventListener('resize', fitName);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
   nameEl.addEventListener('click', function () {
     n = (n + 1) % names.length;
     nameEl.textContent = names[n];
+    fitName();
     if (n === names.length - 1) { Secrets.find('name'); n = 0; }
   });
 

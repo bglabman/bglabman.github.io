@@ -241,7 +241,8 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .hero h1 { margin-bottom: .35em; }
 .hero h1 .wave { display: inline-block; transform-origin: 70% 70%; }
 .hero h1 .name { font-style: italic; font-variation-settings: "SOFT" 100, "WONK" 1; color: var(--accent); background: linear-gradient(transparent 64%, color-mix(in srgb, var(--pop) 55%, transparent) 64% 90%, transparent 90%); padding: 0 .08em; }
-.hero h1 .name:hover { color: var(--ink); }
+.hero h1 .name-wrap { display: inline-block; white-space: nowrap; }
+.hero h1 .name:hover { color: var(--accent); filter: brightness(1.12); }
 .hero h1 .dot { color: var(--accent); }
 .hero .lede { font-size: clamp(1.15rem, 3vw, 1.35rem); color: var(--muted); max-width: 34rem; }
 .hero .lede a { color: var(--ink); }
