@@ -138,12 +138,20 @@
     print('command not found: ' + esc(cmd) + '. Try <b>help</b>.');
   }
 
+  var returnTo = null;
   function toggle(on) {
     if (!el) build();
     open = on === undefined ? !open : on;
     el.classList.toggle('open', open);
-    if (open) { setTimeout(function () { input.focus(); }, 50); Secrets.find('terminal'); }
-    else input.blur();
+    if (open) {
+      if (document.activeElement !== input) returnTo = document.activeElement;
+      setTimeout(function () { input.focus(); }, 50); Secrets.find('terminal');
+    } else {
+      input.blur();
+      // Hand focus back to whatever opened it (the © button, usually).
+      if (returnTo && returnTo.focus && document.contains(returnTo)) returnTo.focus();
+      returnTo = null;
+    }
   }
 
   window.Secrets.terminal = toggle;
