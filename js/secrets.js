@@ -51,6 +51,22 @@
     regular:    { name: 'Regular',             where: 'Everywhere', hint: 'Come back. A lot. Ten visits should do it.' },
     loiter:     { name: 'Loiterer',            where: 'Everywhere', hint: 'Spend ten whole minutes on this website. Total.' },
     grandtour:  { name: 'Grand Tour',          where: 'Everywhere', hint: 'Visit every main page at least once (yes, including the Vault).' },
+    rawr:       { name: 'Jurassic',            where: 'Everywhere', hint: 'Type the noise a dinosaur makes.' },
+    ufo:        { name: 'Abducted',            where: 'Everywhere', hint: 'Type three letters for a flying saucer.' },
+    quake:      { name: 'The Big One',         where: 'Everywhere', hint: 'It’s California. Type the thing everyone’s waiting for.' },
+    balloon:    { name: '99 Balloons',         where: 'Everywhere', hint: 'Type a party decoration that floats.' },
+    fireworks:  { name: 'Grand Finale',        where: 'Everywhere', hint: 'Type what goes off on the Fourth of July.' },
+    zoom:       { name: 'Enhance',             where: 'Everywhere', hint: 'Type what a camera lens does.' },
+    upside:     { name: 'Australia Mode',      where: 'Everywhere', hint: 'Type which way is down, but wrong. No spaces.' },
+    invert:     { name: 'Negative',            where: 'Everywhere', hint: 'Type the word for swapping light and dark, photo-style.' },
+    rain:       { name: 'Rainy Day',           where: 'Everywhere', hint: 'Type the weather that ruins a beach day.' },
+    literal:    { name: 'Literalist',          where: 'Everywhere', hint: 'Instead of entering the famous code, just type its name.' },
+    shortcuts:  { name: 'Shortcut Seeker',     where: 'Everywhere', hint: 'Press the key you press when you have a question.' },
+    vim:        { name: 'Vim Brain',           where: 'Everywhere', hint: 'Scroll like a programmer: j goes down, k goes up.' },
+    shake:      { name: 'Mouse Shaker',        where: 'Everywhere', hint: 'Shake your mouse like it owes you money.' },
+    exit:       { name: 'Don’t Go',            where: 'Everywhere', hint: 'Head for the exit (move your mouse up off the page, toward the tabs).' },
+    weekend:    { name: 'Weekend Warrior',     where: 'Everywhere', hint: 'Visit on a Saturday or a Sunday.' },
+    stare:      { name: 'Staring Contest',     where: 'Everywhere', hint: 'Stare at the logo. Don’t move your mouse.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
     // Home
     logo:       { name: 'Not Load-Bearing',    where: 'Home',       hint: 'The logo on the home page is held on with tape.' },
@@ -71,6 +87,7 @@
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
     wander:     { name: 'Wanderlust',          where: 'About',      hint: 'Where exactly is “Elsewhere”?' },
     ama:        { name: 'Ask Me Anything',     where: 'About',      hint: 'Ben said not to hesitate to reach out. Don’t hesitate.' },
+    oldtimes:   { name: 'Back in My Day',      where: 'About',      hint: 'This site was made a long time ago. How long, exactly?' },
     // Glabimals
     pets:       { name: 'Petted Them All',     where: 'Glabimals',  hint: 'Every Glabimal deserves a pat.' },
     chomp:      { name: 'Very Confusing',      where: 'Glabimals',  hint: 'Chomploot is a treasure chest. Treasure chests can be opened.' },
@@ -82,6 +99,8 @@
     audio:      { name: 'Audiophile',          where: 'Glabimals',  hint: 'Glab TV has a sound button.' },
     credit:     { name: 'Credit Where Due',    where: 'Glabimals',  hint: 'Who really made this game?' },
     peer:       { name: 'Peer Review',         where: 'Glabimals',  hint: 'The quiz claims to be scientifically meaningless. Check its sources.' },
+    boom:       { name: 'Population Boom',     where: 'Glabimals',  hint: 'There are 60+ more. Are you sure?' },
+    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Stare at the big Meet the Glabimals picture. Keep staring.' },
     upgrade:    { name: 'Upgrade',             where: 'Glabimals',  hint: 'The TV has a model number. Models can be upgraded.' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s near the places.' },
@@ -92,6 +111,7 @@
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
     whale:      { name: 'Big Spender',         where: 'Games',      hint: 'Insert way, way too many coins.' },
     house:      { name: 'The House Always Wins', where: 'Games',    hint: 'The Arcade page mentions a toad. Ask about the toad.' },
+    study:      { name: 'Study Break',         where: 'Games',      hint: 'These games are from the college days. Which days, exactly?' },
     // Arcade
     longboi:    { name: 'Long Boi',            where: 'Arcade',     hint: 'Get the snake into double digits. It’s not bragging if it’s true.' },
     demolition: { name: 'Demolition Permit',   where: 'Arcade',     hint: 'In Breakout, clear an entire row of bricks. The whole row.' },
@@ -105,18 +125,23 @@
     overachiever: { name: 'Overachiever',      where: 'Resume',     hint: 'The objective was achieved. Achieve it harder.' },
     ducks:      { name: 'School Spirit',       where: 'Resume',     hint: 'Go Ducks. Louder.' },
     versions:   { name: 'Version Control',     where: 'Resume',     hint: 'Every musician has a file called final_final. Open it.' },
+    humble:     { name: 'Humblebrag',          where: 'Resume',     hint: 'The surfing line says it’s more than most people can say. Say more.' },
+    refs:       { name: 'References Available',where: 'Resume',     hint: 'References are available upon request. Request them.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
     ptooey:     { name: 'Ptooey',              where: 'Nowhere',    hint: 'Make Chomploot give back what it ate.' },
     nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     shh:        { name: 'Shh',                 where: 'Secrets',    hint: 'Secrets should be quiet. Tell the heading.' },
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
+    selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says plenty of things shouldn’t be clickable. Including that sentence?' },
     changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
     slither:    { name: 'Sssssecret',          where: 'Changelog',  hint: 'Version 1.2 added a snake. Where is it now?' },
     lostpost:   { name: 'The Lost Post',       where: 'Changelog',  hint: 'The blog had zero posts. Allegedly.' },
+    monk:       { name: 'Monk Check',          where: 'Changelog',  hint: 'How is the monk doing these days?' },
     vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
     lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' },
-    polished:   { name: 'Polished',            where: 'The Vault',  hint: 'Open the Vault. Then give the trophy a rub. (It’s gold-plated. Don’t tell anyone.)' }
+    polished:   { name: 'Polished',            where: 'The Vault',  hint: 'Open the Vault. Then give the trophy a rub. (It’s gold-plated. Don’t tell anyone.)' },
+    spoiler:    { name: 'Spoiler Alert',       where: 'The Vault',  hint: 'One of the Vault clues gives away more than it should. Push it.' }
   };
 
   var thisScript = document.currentScript;
@@ -248,6 +273,27 @@
 
   var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   var pos = 0;
+  var vimCount = 0;
+  function showShortcuts() {
+    var d = document.querySelector('.shortcuts');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.className = 'shortcuts';
+      d.setAttribute('aria-label', 'Keyboard shortcuts');
+      d.innerHTML = '<h2>Keyboard shortcuts</h2><dl>' +
+        '<dt><kbd>?</kbd></dt><dd>This list</dd>' +
+        '<dt><kbd>`</kbd></dt><dd>The terminal</dd>' +
+        '<dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Scroll down and up, like a programmer</dd>' +
+        '<dt><kbd>Esc</kbd></dt><dd>Close things, escape 1998</dd>' +
+        '<dt>Words</dt><dd>Type some. Anywhere. You’ll see.</dd>' +
+        '</dl><p class="muted">There are more. I’m not listing them. That’s the whole point.</p><button class="store-btn" type="button">Got it</button>';
+      document.body.appendChild(d);
+      d.querySelector('button').addEventListener('click', function () { d.close(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    }
+    if (!d.open) d.showModal();
+    find('shortcuts');
+  }
   var RKONAMI = ['a', 'b', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowUp'];
   var rpos = 0;
   var typed = '';
@@ -356,6 +402,55 @@
   WORDS.flip = function () { page().classList.toggle('mirrored'); find('flip'); };
   WORDS.comicsans = function () { root.classList.toggle('comic'); find('comic'); };
   WORDS.xyzzy = function () { toast('Nothing happens.'); find('xyzzy'); };
+  WORDS.rawr = function () {
+    if (!document.body) return;
+    var d = document.createElement('div'); d.className = 'dino'; d.innerHTML = '<span>🦖</span>';
+    document.body.appendChild(d); setTimeout(function () { d.remove(); }, 6500);
+    toast('🦖 RAWR. (It means “hello” in dinosaur.)');
+    find('rawr');
+  };
+  WORDS.ufo = function () {
+    var logo = document.querySelector('.logo');
+    if (!document.body) return;
+    var u = document.createElement('div'); u.className = 'ufo'; u.innerHTML = '<span class="ufo-ship">🛸</span><span class="ufo-beam"></span>';
+    document.body.appendChild(u);
+    if (logo) setTimeout(function () { logo.classList.add('abducted'); }, 1400);
+    setTimeout(function () { u.remove(); if (logo) logo.classList.remove('abducted'); toast('The logo has been returned. It doesn’t want to talk about it.'); }, 5200);
+    find('ufo');
+  };
+  WORDS.earthquake = function () {
+    if (!calm()) page().animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-12px,6px) rotate(-1deg)' }, { transform: 'translate(10px,-8px) rotate(1deg)' }, { transform: 'translate(-8px,-4px) rotate(-.5deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 160, iterations: 12 });
+    toast('🌎 That was a 4.2. Everyone in California barely looked up.');
+    find('quake');
+  };
+  WORDS.balloon = function () { rain(['🎈', '🎈', '🎈'], 24, 'heart balloon', 6000); find('balloon'); };
+  WORDS.fireworks = function () {
+    if (!document.body || calm()) { find('fireworks'); return; }
+    var c = document.createElement('canvas'); c.className = 'fw'; c.width = innerWidth; c.height = innerHeight;
+    document.body.appendChild(c);
+    var g = c.getContext('2d'), parts = [], t = 0;
+    function burst() {
+      var x = innerWidth * (.15 + Math.random() * .7), y = innerHeight * (.15 + Math.random() * .4), h = Math.random() * 360;
+      for (var i = 0; i < 60; i++) { var a = Math.random() * 6.283, v = 2 + Math.random() * 5; parts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 60 + Math.random() * 30, h: h }); }
+    }
+    (function frame() {
+      if (t % 25 === 0 && t < 150) burst();
+      g.clearRect(0, 0, c.width, c.height);
+      parts.forEach(function (p) { p.vy += .06; p.vx *= .985; p.x += p.vx; p.y += p.vy; p.life--; g.fillStyle = 'hsla(' + p.h + ',95%,60%,' + Math.max(p.life / 90, 0) + ')'; g.fillRect(p.x, p.y, 3, 3); });
+      parts = parts.filter(function (p) { return p.life > 0; });
+      if (++t < 260) requestAnimationFrame(frame); else c.remove();
+    })();
+    find('fireworks');
+  };
+  WORDS.zoom = function () {
+    if (!calm()) page().animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 1600, easing: 'ease-in-out' });
+    toast('🔍 ENHANCE.');
+    find('zoom');
+  };
+  WORDS.upsidedown = function () { page().classList.toggle('upside'); find('upside'); };
+  WORDS.invert = function () { root.classList.toggle('inverted'); find('invert'); };
+  WORDS.rain = function () { rain(['💧', '|', '❘'], 70, 'raindrop', 3000); toast('🌧 Beach day cancelled.'); find('rain'); };
+  WORDS.konami = function () { toast('That’s… not how the code works. But I respect the confidence.'); find('literal'); };
   WORDS.abracadabra = function () {
     var names = Object.keys(GLABS);
     popGlab(names[Math.floor(Math.random() * names.length)], '✨ ta-da ✨', 9);
@@ -389,6 +484,15 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.classList.contains('retro')) { setRetro(false); return; }
+    var etag = (e.target && e.target.tagName) || '';
+    var typing = /INPUT|TEXTAREA|SELECT/.test(etag);
+    if (!typing && document.querySelector('.site-footer')) {
+      if (e.key === '?') { showShortcuts(); }
+      if ((e.key === 'j' || e.key === 'k') && !e.metaKey && !e.ctrlKey) {
+        scrollBy({ top: e.key === 'j' ? 90 : -90, behavior: calm() ? 'auto' : 'smooth' });
+        if (++vimCount === 10 && find('vim')) setTimeout(function () { toast(':wq'); }, 600);
+      }
+    }
 
     var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
     rpos = key === RKONAMI[rpos] ? rpos + 1 : (key === RKONAMI[0] ? 1 : 0);
@@ -464,6 +568,41 @@
     }
   });
 
+  /* ---------- Shaking, leaving, staring ---------- */
+
+  var lastX = null, lastDir = 0, flips = [];
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    if (lastX !== null) {
+      var dx = e.clientX - lastX;
+      if (Math.abs(dx) > 12) {
+        var dir = dx > 0 ? 1 : -1;
+        if (dir !== lastDir) {
+          var now = Date.now();
+          flips = flips.filter(function (t) { return now - t < 1200; });
+          flips.push(now);
+          if (flips.length >= 12 && find('shake')) setTimeout(function () { toast('Whoa. Easy. Everything’s fine.'); }, 500);
+          lastDir = dir;
+        }
+      }
+    }
+    lastX = e.clientX;
+  });
+
+  var exited = false;
+  document.addEventListener('mouseout', function (e) {
+    if (exited || e.relatedTarget || e.clientY > 0) return;
+    exited = true;
+    toast('Leaving so soon? (Kidding. Go wherever you want.)');
+    find('exit');
+  });
+
+  function wireDwell(el, ms, secret, msg) {
+    var t;
+    el.addEventListener('pointerenter', function () { t = setTimeout(function () { if (find(secret)) toast(msg); }, ms); });
+    el.addEventListener('pointerleave', function () { clearTimeout(t); });
+  }
+
   /* ---------- Triple-clicks, loyalty, and the grand tour ---------- */
 
   document.addEventListener('click', function (e) {
@@ -490,6 +629,8 @@
         sessionStorage.setItem('bg-counted', '1');
       }
       if (visits >= 10) find('regular');
+      var day = new Date().getDay();
+      if ((day === 0 || day === 6) && find('weekend')) setTimeout(function () { toast('Browsing personal websites on a weekend. Respect.'); }, 700);
     } catch (e) {}
     var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/changelog/', '/secrets.html', '/vault/'];
     try {
@@ -527,6 +668,11 @@
 
   function wire() {
   /* ---------- Cyclers: click text, it changes, the last line is a secret ---------- */
+  var lg = document.querySelector('.logo');
+  if (lg) wireDwell(lg, 4000, 'stare', 'You blinked first. (The logo doesn’t have eyes. It still won.)');
+  document.querySelectorAll('[data-dwell]').forEach(function (el) {
+    wireDwell(el, Number(el.dataset.dwellMs) || 5000, el.dataset.dwell, el.dataset.dwellMsg || 'You stared for a while there.');
+  });
   document.querySelectorAll('[data-cycle]').forEach(function (el) {
     var lines;
     try { lines = [el.textContent].concat(JSON.parse(el.dataset.cycle)); } catch (e) { return; }
