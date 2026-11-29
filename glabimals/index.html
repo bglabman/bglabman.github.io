@@ -13,17 +13,16 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     <p class="lede">60+ pixel pets. 35+ places. A lot of secrets. Collect them, breed them, dress them, take them everywhere. Every single one of them has a problem.</p>
     <p><a class="store-btn" href="{{ site.glabimals_app_store }}">Free on the App Store <span aria-hidden="true">↗</span></a></p>
   </div>
-  <img class="g-hero-art" src="/assets/glabimals/meet/cover.jpg" alt="Meet the Glabimals: a rock, an electric chick, a fire lizard, a water drop, a tiny devil, a treasure chest and a leopard cat, all in pixel art." width="540" height="675">
+  <img class="g-hero-art" src="/assets/glabimals/meet/cover.jpg" alt="Meet the Glabimals: a rock, an electric chick, a fire lizard, a water drop, a tiny devil, a treasure chest and a leopard cat, all in pixel art." width="540" height="675" fetchpriority="high">
 </section>
 
 <section class="g-section">
   <h2 class="section-title meet-title"><span>Meet a few of them</span></h2>
   <p class="muted">They’re all like this. Give them a pat.</p>
   <div class="pet-grid">
-    {% assign pets = "wee|fropo|zippy|grungle|flae|chomploot|babuska|cheezo|george" | split: "|" %}
-    {% for p in pets %}
-    <button class="pet" type="button" data-pet="{{ p }}" aria-label="Pet {{ p | capitalize }}">
-      <img src="/assets/glabimals/meet/{{ p }}.jpg" alt="" loading="lazy" width="540" height="675">
+    {% for entry in site.data.pets %}{% assign p = entry[0] %}{% assign pet = entry[1] %}
+    <button class="pet" type="button" data-pet="{{ p }}" aria-label="Pet {{ pet.name }}. {{ pet.tags }}. {{ pet.blurb | escape }}">
+      <img src="/assets/glabimals/meet/{{ p }}.jpg" alt="" loading="lazy" decoding="async" width="540" height="675">
       <span class="pet-heart" aria-hidden="true">♥</span>
       <span class="pet-says" aria-live="polite"></span>
     </button>
@@ -34,15 +33,15 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
 <section class="g-section">
   <h2 class="section-title">35+ places</h2>
   <p class="muted">A few of them. Scroll sideways.</p>
-  <div class="places" tabindex="0" aria-label="Places in Glabimals">
-    <img src="/assets/glabimals/places/forest_play.jpg" alt="The Forest: catch fireflies at night. One of them is a queen." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/casino_play.jpg" alt="The Casino: the toad is the house. The house always wins." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/castle.jpg" alt="The Castle: climb it. Something at the top has a temper." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/bumper_court.jpg" alt="Pinball Palace: three tables. The king will see you now." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/sky_play.jpg" alt="Sky Island: stack your Glabimals as high as you dare." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/desert.jpg" alt="The Desert: match three in the heat. Mind the cactus." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/island.jpg" alt="Shellback Island: it’s a giant turtle. It’s fine." loading="lazy" width="540" height="675">
-    <img src="/assets/glabimals/places/glab_putt.jpg" alt="Glab Putt: tap to aim, tap to power, tap to whack." loading="lazy" width="540" height="675">
+  <div class="places" tabindex="0" role="region" aria-label="Places in Glabimals (scrolls sideways)">
+    <img src="/assets/glabimals/places/forest_play.jpg" alt="The Forest: catch fireflies at night. One of them is a queen." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/casino_play.jpg" alt="The Casino: the toad is the house. The house always wins." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/castle.jpg" alt="The Castle: climb it. Something at the top has a temper." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/bumper_court.jpg" alt="Pinball Palace: three tables. The king will see you now." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/sky_play.jpg" alt="Sky Island: stack your Glabimals as high as you dare." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/desert.jpg" alt="The Desert: match three in the heat. Mind the cactus." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/island.jpg" alt="Shellback Island: it’s a giant turtle. It’s fine." loading="lazy" decoding="async" width="540" height="675">
+    <img src="/assets/glabimals/places/glab_putt.jpg" alt="Glab Putt: tap to aim, tap to power, tap to whack." loading="lazy" decoding="async" width="540" height="675">
   </div>
 </section>
 
@@ -51,15 +50,16 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
   <p class="muted">Now broadcasting on 13 channels. Probably more.</p>
   <div class="tv">
     <div class="tv-screen">
-      <video class="tv-video" playsinline muted loop preload="none"></video>
+      <video class="tv-video" playsinline muted loop preload="none" aria-label="Glab TV"></video>
       <div class="tv-test" hidden><div class="bars"></div><p>NOTHING IS ON.<br>GO OUTSIDE.</p></div>
       <canvas class="tv-static" width="160" height="284" aria-hidden="true"></canvas>
       <div class="tv-osd" aria-live="polite"></div>
     </div>
     <div class="tv-panel">
+      <button class="tv-btn tv-power" type="button" aria-pressed="false">▶ Play</button>
       <button class="tv-btn" type="button" data-ch="-1" aria-label="Channel down">CH ▼</button>
       <button class="tv-btn" type="button" data-ch="1" aria-label="Channel up">CH ▲</button>
-      <button class="tv-btn tv-sound" type="button" aria-pressed="false">🔇 Sound</button>
+      <button class="tv-btn tv-sound" type="button" aria-pressed="false" aria-label="Sound"><span aria-hidden="true">🔇</span> Sound</button>
       <span class="tv-brand">GLABTRON 3000</span>
     </div>
   </div>
@@ -92,7 +92,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     </fieldset>
     <button class="store-btn" type="submit">Tell me who I am</button>
   </form>
-  <div class="quiz-result" hidden>
+  <div class="quiz-result" hidden tabindex="-1">
     <img alt="" width="540" height="675">
     <div>
       <p class="kicker">Today, you are</p>
@@ -111,17 +111,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
 
 <script>
 (function () {
-  var PETS = {
-    wee:       { name: 'Wee',       blurb: 'A tiny blue blob with the confidence of a much larger puddle.', says: ['*sploosh*', 'blub!', 'you are now slightly damp'] },
-    fropo:     { name: 'Fropo',     blurb: 'A gray rock who has accepted himself completely, which is honestly inspiring.', says: ['Fropo has accepted your pat.', '…', 'Fropo remains unbothered.'] },
-    zippy:     { name: 'Zippy',     blurb: 'Runs very fast. Emotionally unavailable.', says: ['Zippy was gone before you finished.', 'bzzt', 'Zippy does not want to talk about it.'] },
-    grungle:   { name: 'Grungle',   blurb: 'Smells like really not good.', says: ['Your hand smells now.', '*brooding intensifies*', 'Grungle allows it. Barely.'] },
-    flae:      { name: 'Flae',      blurb: 'Warm to the touch. Keep away from children.', says: ['Ow. Warm.', 'OW. Hot.', 'You should see someone about that burn.'] },
-    chomploot: { name: 'Chomploot', blurb: 'Looks exactly like a treasure chest. Is a treasure chest. Also has teeth. Also is alive. Very confusing.', says: ['*creak*', '*CHOMP*', 'it’s hungry'] },
-    babuska:   { name: 'Babuska',   blurb: 'You never come visit Babuska. Why? Babuska made soup. You eat.', says: ['You are too thin. Eat.', 'Finally you visit.', 'Babuska made more soup.'] },
-    cheezo:    { name: 'Cheezo',    blurb: 'Fastest Glabimal alive for 6 seconds.', says: ['Fastest pat alive.', 'that was 6 seconds. Cheezo is tired now.', 'zzz'] },
-    george:    { name: 'George',    blurb: 'A bush. His name is George.', says: ['You pet a bush.', '*rustle*', 'His name is George.'] }
-  };
+  var PETS = {{ site.data.pets | jsonify }};
 
   /* ----- Petting ----- */
   var petted = {};
@@ -169,9 +159,11 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
   var osd = document.querySelector('.tv-osd');
   var staticCanvas = document.querySelector('.tv-static');
   var sctx = staticCanvas.getContext('2d');
-  var ch = 1, watched = {}, staticRaf;
+  var ch = 1, watched = {}, staticRaf, pending = null;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
 
   function noise(ms) {
+    if (still.matches) ms = 0; // one frame of static, no flicker
     staticCanvas.style.opacity = 1;
     var end = performance.now() + ms;
     cancelAnimationFrame(staticRaf);
@@ -199,14 +191,33 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
       test.hidden = true;
       var c = CHANNELS[ch - 1];
       video.poster = '/assets/glabimals/tv/' + c[0] + '.jpg';
-      video.src = '/glabimals-media/reels/' + c[0] + '.mp4';
-      if (autoplay) video.play().catch(function () {});
+      // Don't download a single byte of video until someone actually watches.
+      pending = '/glabimals-media/reels/' + c[0] + '.mp4';
+      video.pause(); video.removeAttribute('src'); video.load();
+      if (autoplay) play();
       osd.textContent = label + ' · ' + c[1];
       watched[ch] = true;
       if (Object.keys(watched).length >= 5) Secrets.find('tv');
     }
     osd.classList.remove('show'); void osd.offsetWidth; osd.classList.add('show');
+    syncPower();
   }
+
+  function play() {
+    if (!ch) return;
+    if (pending) { video.src = pending; pending = null; }
+    video.play().catch(function () {});
+  }
+  function toggle() { video.paused ? play() : video.pause(); }
+  var power = document.querySelector('.tv-power');
+  function syncPower() {
+    var on = !video.paused && !!ch;
+    power.setAttribute('aria-pressed', String(on));
+    power.textContent = on ? '❚❚ Pause' : '▶ Play';
+  }
+  power.addEventListener('click', toggle);
+  video.addEventListener('play', syncPower);
+  video.addEventListener('pause', syncPower);
 
   document.querySelectorAll('[data-ch]').forEach(function (b) {
     b.addEventListener('click', function () { tune(ch + Number(b.dataset.ch), true); });
@@ -215,10 +226,10 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
   sound.addEventListener('click', function () {
     video.muted = !video.muted;
     sound.setAttribute('aria-pressed', String(!video.muted));
-    sound.textContent = video.muted ? '🔇 Sound' : '🔊 Sound';
-    if (video.paused && ch) video.play().catch(function () {});
+    sound.firstChild.textContent = video.muted ? '🔇' : '🔊';
+    if (video.paused) play();
   });
-  video.addEventListener('click', function () { video.paused ? video.play() : video.pause(); });
+  video.addEventListener('click', toggle);
   tune(1, false);
   watched = {}; // the first channel is free
 
@@ -238,10 +249,12 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     result.querySelector('.quiz-blurb').textContent = PETS[best].blurb;
     form.hidden = true;
     result.hidden = false;
+    result.focus();
     Secrets.find('quiz');
   });
   document.querySelector('.quiz-again').addEventListener('click', function () {
     form.reset(); form.hidden = false; result.hidden = true;
+    form.querySelector('input').focus();
   });
 })();
 </script>
