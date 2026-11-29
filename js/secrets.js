@@ -47,7 +47,8 @@
     print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
-    changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' }
+    changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
+    vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' }
   };
 
   var thisScript = document.currentScript;

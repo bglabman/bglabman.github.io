@@ -580,6 +580,45 @@ html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px
 .secret-tools .clicky:hover { color: var(--accent); }
 
 /* ==========================================================================
+   The Vault
+   ========================================================================== */
+
+.vault-tease { margin-top: 2rem; font: italic 1.1rem var(--serif); color: var(--muted); }
+.clues { margin: 1.5rem 0 2.5rem; padding-left: 1.4rem; }
+.clues li { margin: .4rem 0; }
+.vault { position: relative; max-width: 460px; margin: 0 auto; aspect-ratio: 1; perspective: 1400px; }
+.vault-inside { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle, #3a2b1a, #120f0a 70%); display: grid; place-items: center; box-shadow: inset 0 0 60px #000; }
+.loot { position: relative; font-size: 5rem; }
+.loot-glow { position: absolute; inset: -40px; border-radius: 50%; background: radial-gradient(circle, rgba(255,181,71,.6), transparent 65%); animation: pulse 2s ease-in-out infinite; }
+.loot-item { position: relative; }
+@keyframes pulse { 50% { transform: scale(1.15); opacity: .7; } }
+.vault-door { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #a3a9b3, #5b616b 55%, #3a3f47); box-shadow: var(--shadow), inset 0 0 0 14px #4a4f57, inset 0 0 0 18px #2b2f35, inset 0 6px 30px rgba(255,255,255,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; transform-origin: left center; transition: transform 1.4s cubic-bezier(.6, 0, .3, 1); color: #f2f2f2; }
+.vault.open .vault-door { transform: rotateY(-115deg); pointer-events: none; }
+.vault-door > * { transition: opacity .4s ease .3s; }
+.vault.open .vault-door > * { opacity: 0; }
+.vault.denied .vault-door { animation: shake .45s cubic-bezier(.36, .07, .19, .97); }
+.vault-bolts i { position: absolute; width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #d9dde3, #6b717a); box-shadow: 0 2px 3px rgba(0,0,0,.4); }
+.vault-bolts i:nth-child(1) { top: 9%; left: 48%; } .vault-bolts i:nth-child(2) { bottom: 9%; left: 48%; } .vault-bolts i:nth-child(3) { left: 9%; top: 48%; } .vault-bolts i:nth-child(4) { right: 9%; top: 48%; }
+.dials { display: flex; gap: .6rem; }
+.dial { display: grid; justify-items: center; gap: .2rem; background: #23262b; border-radius: 12px; padding: .4rem .5rem; box-shadow: inset 0 2px 8px rgba(0,0,0,.6); }
+.dial:focus-within { outline: 2px solid #ffb547; outline-offset: 2px; }
+.dial-btn { all: unset; cursor: pointer; color: #aab0b9; font-size: .8rem; padding: .15rem .6rem; border-radius: 6px; user-select: none; touch-action: manipulation; }
+.dial-btn:hover, .dial-btn:focus-visible { color: #ffb547; background: rgba(255,255,255,.06); }
+.dial-num { font: 700 clamp(1.6rem, 6vw, 2.2rem)/1 "Courier New", monospace; color: #6dff7a; text-shadow: 0 0 8px rgba(109,255,122,.6); min-width: 2ch; text-align: center; }
+.vault-handle { all: unset; cursor: pointer; padding: .55rem 1.4rem; border-radius: 999px; background: linear-gradient(#e8eaee, #9ea4ad); color: #23262b; font: 700 .95rem var(--sans); box-shadow: 0 3px 0 #4a4f57; }
+.vault-handle:active { transform: translateY(2px); box-shadow: 0 1px 0 #4a4f57; }
+.vault-handle:focus-visible { outline: 2px solid #ffb547; outline-offset: 3px; }
+.vault-msg { margin: 0; max-width: 70%; text-align: center; font-size: .85rem; color: #e4e6ea; min-height: 2.6em; }
+.certificate-maker { margin-top: 3rem; }
+.cert-form label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.cert-row { display: flex; gap: .6rem; flex-wrap: wrap; }
+.cert-row input { flex: 1 1 14rem; padding: .75rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; }
+.cert-row input:focus-visible { outline: 2px solid var(--accent); }
+.cert { width: 100%; height: auto; margin-top: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); }
+.vault-note { margin-top: 2rem; font-style: italic; }
+.confetti { position: fixed; inset: 0; z-index: 70; pointer-events: none; display: none; }
+
+/* ==========================================================================
    Small screens
    ========================================================================== */
 

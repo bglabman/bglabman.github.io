@@ -1,0 +1,193 @@
+---
+layout: default
+title: The Vault
+description: There is a vault. It has a combination. The combination is somewhere on this website.
+class: vault-page
+---
+<p class="kicker">Restricted area</p>
+<h1>The Vault</h1>
+<p class="lede">It has a combination. The combination is somewhere on this website. I’m not going to say where. (I’m going to say a little bit where.)</p>
+
+<ol class="clues">
+  <li>The year this all started. <span class="muted">Last two digits. Check the fine print.</span></li>
+  <li>The temperature in Newport Beach. <span class="muted">It’s always the same.</span></li>
+  <li>How many seconds Cheezo is the fastest Glabimal alive.</li>
+</ol>
+
+<div class="vault" aria-label="A vault door with a three-number combination lock">
+  <div class="vault-inside" aria-hidden="true">
+    <div class="loot">
+      <span class="loot-glow"></span>
+      <span class="loot-item">🏆</span>
+    </div>
+  </div>
+  <div class="vault-door">
+    <div class="vault-bolts" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="dials">
+      {% for i in (0..2) %}
+      <div class="dial" data-dial="{{ i }}">
+        <button class="dial-btn" type="button" data-step="1" aria-label="Number {{ i | plus: 1 }} up">▲</button>
+        <output class="dial-num" aria-live="polite">00</output>
+        <button class="dial-btn" type="button" data-step="-1" aria-label="Number {{ i | plus: 1 }} down">▼</button>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="vault-handle" type="button">Open</button>
+    <p class="vault-msg" aria-live="polite">Tip: hold a button to spin faster. Arrow keys work too.</p>
+  </div>
+</div>
+
+<section class="certificate-maker" hidden>
+  <h2>You’re in.</h2>
+  <p class="lede">Inside the vault is a single trophy and a certificate with your name on it. Well, it will be once you type your name.</p>
+  <form class="cert-form">
+    <label for="cert-name">Your name</label>
+    <div class="cert-row">
+      <input id="cert-name" name="name" maxlength="40" autocomplete="name" placeholder="Someone with a lot of free time" required>
+      <button class="store-btn" type="submit">Make my certificate</button>
+    </div>
+  </form>
+  <canvas class="cert" width="1600" height="1130" hidden></canvas>
+  <p class="cert-actions" hidden><a class="store-btn cert-download" download="certificate-of-excessive-clicking.png" href="#">Download it ↓</a></p>
+  <p class="muted vault-note">A note from Ben: thank you for clicking on everything. Genuinely. This website was made for exactly one kind of person, and it’s you.</p>
+</section>
+
+<canvas class="confetti" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  var COMBO = [14, 72, 6];
+  var vals = [0, 0, 0];
+  var dials = document.querySelectorAll('.dial');
+  var msg = document.querySelector('.vault-msg');
+  var vault = document.querySelector('.vault');
+  var tries = 0;
+
+  function draw(i) { dials[i].querySelector('.dial-num').textContent = String(vals[i]).padStart(2, '0'); }
+  function spin(i, step) { vals[i] = (vals[i] + step + 100) % 100; draw(i); tick(); }
+
+  var ctx;
+  function tick() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'square'; o.frequency.value = 1800;
+      g.gain.setValueAtTime(0.02, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.03);
+      o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + 0.04);
+    } catch (e) {}
+  }
+
+  dials.forEach(function (d, i) {
+    d.querySelectorAll('.dial-btn').forEach(function (b) {
+      var step = Number(b.dataset.step), hold, rep;
+      function start(e) {
+        e.preventDefault();
+        spin(i, step);
+        hold = setTimeout(function () { rep = setInterval(function () { spin(i, step); }, 60); }, 350);
+      }
+      function stop() { clearTimeout(hold); clearInterval(rep); }
+      b.addEventListener('pointerdown', start);
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { b.addEventListener(ev, stop); });
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); spin(i, step); } });
+    });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp') { e.preventDefault(); spin(i, 1); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); spin(i, -1); }
+    });
+  });
+
+  var nope = [
+    'Nope.',
+    'Still nope.',
+    'The vault is unimpressed.',
+    'Have you tried the About page?',
+    'Have you tried reading the footer really carefully?',
+    'The vault is starting to feel sorry for you.',
+    'Hint: Secrets → “Give me a hint” exists for a reason.'
+  ];
+
+  document.querySelector('.vault-handle').addEventListener('click', function () {
+    if (vals.join() === COMBO.join()) return open();
+    tries++;
+    msg.textContent = nope[Math.min(tries - 1, nope.length - 1)];
+    vault.classList.remove('denied'); void vault.offsetWidth; vault.classList.add('denied');
+  });
+
+  function open() {
+    vault.classList.add('open');
+    msg.textContent = '*clunk*';
+    Secrets.find('vault');
+    confetti();
+    var maker = document.querySelector('.certificate-maker');
+    setTimeout(function () { maker.hidden = false; maker.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1200);
+    try { localStorage.setItem('bg-vault', '1'); } catch (e) {}
+  }
+
+  /* ----- Confetti ----- */
+  function confetti() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var c = document.querySelector('.confetti'), x = c.getContext('2d');
+    c.width = innerWidth; c.height = innerHeight; c.style.display = 'block';
+    var colors = ['#ffb547', '#c2410c', '#ff6b8b', '#8a7dff', '#3bc9db', '#6dff7a'];
+    var bits = [];
+    for (var i = 0; i < 180; i++) bits.push({ x: innerWidth / 2, y: innerHeight / 2, vx: (Math.random() - .5) * 18, vy: Math.random() * -18 - 4, r: Math.random() * 6 + 3, c: colors[i % colors.length], a: Math.random() * 6, va: (Math.random() - .5) * .4 });
+    var t = 0;
+    (function frame() {
+      x.clearRect(0, 0, c.width, c.height);
+      bits.forEach(function (b) {
+        b.vy += .45; b.vx *= .99; b.x += b.vx; b.y += b.vy; b.a += b.va;
+        x.save(); x.translate(b.x, b.y); x.rotate(b.a); x.fillStyle = b.c; x.fillRect(-b.r, -b.r / 2, b.r * 2, b.r); x.restore();
+      });
+      if (++t < 220) requestAnimationFrame(frame); else c.style.display = 'none';
+    })();
+  }
+
+  /* ----- Certificate ----- */
+  var form = document.querySelector('.cert-form');
+  var canvas = document.querySelector('.cert');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = form.name.value.trim() || 'Someone';
+    var g = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+    g.fillStyle = '#faf8f3'; g.fillRect(0, 0, W, H);
+    g.strokeStyle = '#c2410c'; g.lineWidth = 6; g.strokeRect(40, 40, W - 80, H - 80);
+    g.lineWidth = 2; g.strokeRect(60, 60, W - 120, H - 120);
+    g.textAlign = 'center'; g.fillStyle = '#c2410c';
+    g.font = '600 28px Inter, system-ui, sans-serif';
+    g.fillText('BGLABMAN.GITHUB.IO PROUDLY PRESENTS THE', W / 2, 200);
+    g.fillStyle = '#1d1b19';
+    g.font = '700 84px Fraunces, Georgia, serif';
+    g.fillText('Certificate of', W / 2, 310);
+    g.fillText('Excessive Clicking', W / 2, 405);
+    g.font = 'italic 34px Fraunces, Georgia, serif'; g.fillStyle = '#6b665e';
+    g.fillText('awarded to', W / 2, 500);
+    g.fillStyle = '#c2410c';
+    var size = 110; g.font = 'italic 700 ' + size + 'px Fraunces, Georgia, serif';
+    while (g.measureText(name).width > W - 260 && size > 40) { size -= 6; g.font = 'italic 700 ' + size + 'px Fraunces, Georgia, serif'; }
+    g.fillText(name, W / 2, 640);
+    g.fillStyle = '#1d1b19'; g.font = '32px Inter, system-ui, sans-serif';
+    g.fillText('for opening the Vault, finding ' + Secrets.count() + ' of ' + Secrets.total() + ' secrets,', W / 2, 750);
+    g.fillText('and clicking on things that clearly should not have been clicked.', W / 2, 800);
+    g.font = 'italic 40px Fraunces, Georgia, serif';
+    g.fillText('Ben Glabman', W / 2 - 380, 960);
+    g.fillText(new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }), W / 2 + 380, 960);
+    g.strokeStyle = '#1d1b19'; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(W / 2 - 560, 980); g.lineTo(W / 2 - 200, 980); g.moveTo(W / 2 + 200, 980); g.lineTo(W / 2 + 560, 980); g.stroke();
+    g.font = '600 22px Inter, system-ui, sans-serif'; g.fillStyle = '#6b665e';
+    g.fillText('WEBMASTER', W / 2 - 380, 1015); g.fillText('DATE', W / 2 + 380, 1015);
+    // seal
+    g.save(); g.translate(W / 2, 960);
+    g.fillStyle = '#ffb547'; g.beginPath();
+    for (var i = 0; i < 24; i++) { var r = i % 2 ? 70 : 84, a = i * Math.PI / 12; g.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    g.closePath(); g.fill();
+    g.fillStyle = '#c2410c'; g.font = '700 46px Fraunces, Georgia, serif'; g.textBaseline = 'middle'; g.fillText('bg', 0, 2);
+    g.restore();
+    canvas.hidden = false;
+    var dl = document.querySelector('.cert-download');
+    dl.href = canvas.toDataURL('image/png');
+    document.querySelector('.cert-actions').hidden = false;
+  });
+
+  try { if (localStorage.getItem('bg-vault')) msg.textContent = 'Welcome back. You know the combination.'; } catch (e) {}
+})();
+</script>
