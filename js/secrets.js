@@ -96,10 +96,11 @@
     wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Poke the little one until it falls asleep. Then keep poking.' },
     waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
-    local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where did Ben grow up, again?' },
+    local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where does Ben live, again?' },
     quack:      { name: 'Go Ducks',            where: 'About',      hint: 'Fact-check the About page until it admits the duck part is true.' },
     build:      { name: 'Under Construction',  where: 'About',      hint: 'Ben builds stuff. Watch him do it.' },
-    jam:        { name: 'Jam Session',         where: 'About',      hint: 'Ben makes music. Ask nicely, several times.' },
+    jam:        { name: 'Jam Session',         where: 'About',      hint: 'Hover over the music. Then again. And again.' },
+    jumpout:    { name: 'Jump Out',            where: 'About',      hint: 'Hover over GLABIMALS. Something lives in there.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
     wander:     { name: 'Wanderlust',          where: 'About',      hint: 'Where exactly is “Elsewhere”?' },
@@ -743,6 +744,47 @@
   document.querySelectorAll('[data-dwell]').forEach(function (el) {
     wireDwell(el, Number(el.dataset.dwellMs) || 5000, el.dataset.dwell, el.dataset.dwellMsg || 'You stared for a while there.');
   });
+  /* Hover the music: notes float out. Hover GLABIMALS: one jumps out. */
+  var noteHovers = 0;
+  document.querySelectorAll('[data-hover="notes"]').forEach(function (el) {
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || calm()) return;
+      var r = el.getBoundingClientRect();
+      for (var i = 0; i < 6; i++) (function (i) {
+        setTimeout(function () {
+          var n = document.createElement('span');
+          n.className = 'hover-note';
+          n.textContent = ['♪', '♫', '♬', '♩'][Math.floor(Math.random() * 4)];
+          n.style.left = (r.left + scrollX + Math.random() * r.width) + 'px';
+          n.style.top = (r.top + scrollY - 6) + 'px';
+          n.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+          n.style.fontSize = (16 + Math.random() * 12) + 'px';
+          document.body.appendChild(n);
+          setTimeout(function () { n.remove(); }, 1600);
+        }, i * 110);
+      })(i);
+      if (++noteHovers === 4 && find('jam')) setTimeout(function () { toast('♫ Jam session. Hear the real stuff on Spotify.'); }, 500);
+    });
+  });
+  var GLAB_IDS = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
+  document.querySelectorAll('[data-hover="glab"]').forEach(function (el) {
+    var busy = false;
+    el.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || busy) return;
+      busy = true;
+      var r = el.getBoundingClientRect();
+      var g = document.createElement('img');
+      g.className = 'jump-glab';
+      g.alt = '';
+      g.src = '/assets/glab/' + GLAB_IDS[Math.floor(Math.random() * GLAB_IDS.length)] + '_' + (Math.random() < .5 ? 2 : 9) + '.png';
+      g.style.left = (r.left + scrollX + r.width / 2 - 28) + 'px';
+      g.style.top = (r.top + scrollY - 46) + 'px';
+      document.body.appendChild(g);
+      setTimeout(function () { g.remove(); busy = false; }, calm() ? 900 : 1300);
+      find('jumpout');
+    });
+  });
+
   document.querySelectorAll('[data-cycle]').forEach(function (el) {
     var lines;
     try { lines = [el.textContent].concat(JSON.parse(el.dataset.cycle)); } catch (e) { return; }
@@ -845,7 +887,7 @@
       } else if (hits === 5) {
         shatterLogo(logo);
         find('logo');
-        setTimeout(function () { toast('You broke the logo. All of them. It’ll be back when you reload.'); }, 1100);
+        setTimeout(function () { toast('You broke the logo. It’ll be back when you reload.'); }, 1100);
       }
     });
   }
@@ -855,7 +897,7 @@
     var stage = logo.querySelector('.logo-stage');
     if (calm()) { logo.style.visibility = 'hidden'; return; }
     var pieces = [];
-    logo.querySelectorAll('.lv').forEach(function (v) {
+    logo.querySelectorAll('.lv.on').forEach(function (v) {
       v.querySelectorAll('.lv4 i, svg').forEach(function (el) { pieces.push(el); });
       v.querySelectorAll('mark').forEach(function (m) {
         var r = m.getBoundingClientRect(), bar = document.createElement('span');

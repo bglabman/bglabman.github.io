@@ -8,7 +8,7 @@ class: about
 <p class="lede">The official story. <button class="clicky fact" type="button">Mostly true.</button></p>
 
 <div class="prose">
-  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, CA</button>, I <a href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a><button class="clicky jam-note" type="button" data-gag="jam" aria-label="Play a little tune">♪</button>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="glab-caps" href="/glabimals/">GLABIMALS</a>.</p>
+  <p>I live in <button class="clicky word" type="button" data-gag="local">Orange County, CA</button>, I <a class="word" data-hover="notes" href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="word glab-caps" data-hover="glab" href="/glabimals/">GLABIMALS</a>.</p>
 
   <p>I made the first version of this website in college, <button class="clicky" type="button" data-secret="oldtimes" data-cycle="[&quot;back when phones still had headphone jacks.&quot;, &quot;back when “the cloud” was just weather.&quot;, &quot;back when this was the best website on the internet. (It wasn’t.)&quot;]">back in 2014.</button> It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
 </div>
@@ -74,24 +74,6 @@ class: about
       Secrets.toast('🌊 It’s 72° and sunny. It is always 72° and sunny.');
       Secrets.find('local');
     },
-    jam: (function () {
-      var scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
-      var times = 0;
-      return function (el) {
-        times++;
-        if (times < 4) {
-          for (var i = 0; i < 3; i++) tone(scale[Math.floor(Math.random() * scale.length)], i * 0.16, 0.3);
-          floatNote(el, ['♪', '♫', '♬'][times - 1]);
-          if (times === 3) Secrets.toast('Getting warmed up…');
-        } else {
-          var song = [392, 392, 440, 392, 523.3, 493.9, 0, 392, 392, 440, 392, 587.3, 523.3];
-          song.forEach(function (f, i) { if (f) tone(f, i * 0.2, 0.28, 'square', null, 0.07); });
-          for (var k = 0; k < 6; k++) setTimeout(function () { floatNote(el, '♪'); }, k * 300);
-          Secrets.find('jam');
-          times = 0;
-        }
-      };
-    })(),
     build: (function () {
       var building = false;
       return function (el) {
