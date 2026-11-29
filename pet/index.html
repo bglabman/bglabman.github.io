@@ -1,0 +1,203 @@
+---
+layout: default
+title: Your Glabimal
+description: Adopt a Glabimal. Feed it. Play with it. Try not to forget about it.
+sitemap: false
+class: pet-page
+---
+<p class="kicker">Adoption center</p>
+<h1 class="pet-title">Your Glabimal</h1>
+
+<section class="adopt" hidden>
+  <p class="lede">Pick one. They’re all free. They all have problems. You will love them anyway.</p>
+  <div class="adopt-grid" role="radiogroup" aria-label="Choose a Glabimal"></div>
+  <form class="adopt-form">
+    <label for="pet-name">Name it (optional)</label>
+    <div class="cert-row">
+      <input id="pet-name" maxlength="20" autocomplete="off" placeholder="It already has a name, but sure">
+      <button class="store-btn" type="submit" disabled>Adopt</button>
+    </div>
+  </form>
+</section>
+
+<section class="pen" hidden>
+  <div class="pen-stage">
+    <span class="pen-bubble" aria-live="polite"></span>
+    <img class="pen-pet" alt="" width="108" height="108">
+  </div>
+  <p class="pen-name"></p>
+  <div class="bars">
+    <div class="bar"><span>Hunger</span><span class="bar-track"><span class="bar-fill" data-stat="hunger"></span></span></div>
+    <div class="bar"><span>Fun</span><span class="bar-track"><span class="bar-fill" data-stat="fun"></span></span></div>
+    <div class="bar"><span>Energy</span><span class="bar-track"><span class="bar-fill" data-stat="energy"></span></span></div>
+  </div>
+  <div class="pen-actions">
+    <button class="store-btn" type="button" data-act="feed">🍙 Feed</button>
+    <button class="store-btn" type="button" data-act="play">🎾 Play</button>
+    <button class="store-btn" type="button" data-act="pet">✋ Pet</button>
+    <button class="store-btn" type="button" data-act="nap">💤 Nap</button>
+  </div>
+  <p class="muted pen-note">Your Glabimal lives in this browser. It gets hungry, bored and tired while you’re away, just like a real one.</p>
+  <p><button class="clicky release" type="button">Release it into the wild</button></p>
+</section>
+
+<script>
+(function () {
+  var PETS = {
+    wee: 'Wee', fropo: 'Fropo', zippy: 'Zippy', grungle: 'Grungle', flae: 'Flae',
+    chomploot: 'Chomploot', babuska: 'Babuska', cheezo: 'Cheezo', george: 'George'
+  };
+  var LINES = {
+    feed: ['nom', '*crunch*', 'more?', 'that was a good one'],
+    play: ['wheee', 'again!', 'I win', 'you let me win'],
+    pet: ['♥', 'hehe', '*happy noises*', 'you’re my favorite', 'again'],
+    hungry: ['I’m hungry', 'food?', 'feed me, please', 'is it snack time'],
+    bored: ['I’m bored', 'play with me', 'do something fun'],
+    tired: ['so… sleepy', 'nap time?', '*yawn*']
+  };
+  var KEY = 'bg-pet';
+  var adopt = document.querySelector('.adopt'), pen = document.querySelector('.pen');
+  var img = document.querySelector('.pen-pet'), bubble = document.querySelector('.pen-bubble');
+  var pet = load(), picked = null, busy = null, bubbleT;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)); } catch (e) { return null; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(pet)); } catch (e) {} }
+  function clamp(v) { return Math.max(0, Math.min(100, v)); }
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  function catchUp() {
+    var mins = Math.min((Date.now() - pet.t) / 60000, 60 * 24 * 7);
+    if (pet.asleep) { pet.energy = clamp(pet.energy + mins * 6); pet.hunger = clamp(pet.hunger - mins * 1); }
+    else { pet.hunger = clamp(pet.hunger - mins * 2); pet.fun = clamp(pet.fun - mins * 3); pet.energy = clamp(pet.energy - mins * 1); }
+    pet.t = Date.now();
+    save();
+  }
+
+  function say(text) {
+    bubble.textContent = text;
+    bubble.classList.add('show');
+    clearTimeout(bubbleT); bubbleT = setTimeout(function () { bubble.classList.remove('show'); }, 2200);
+  }
+
+  function frame() {
+    var f = 1;
+    if (busy) f = busy;
+    else if (pet.asleep) f = 8;
+    else if (pet.hunger < 25 || pet.fun < 25 || pet.energy < 20) f = 4;
+    img.src = '/assets/glab/' + pet.who + '_' + f + '.png';
+  }
+
+  function draw() {
+    document.querySelectorAll('.bar-fill').forEach(function (b) {
+      var v = pet[b.dataset.stat];
+      b.style.width = v + '%';
+      b.classList.toggle('low', v < 25);
+    });
+    document.querySelector('.pen-name').textContent = pet.name + (pet.asleep ? ' (asleep)' : '');
+    document.querySelector('[data-act="nap"]').textContent = pet.asleep ? '☀️ Wake up' : '💤 Nap';
+    frame();
+    if (pet.hunger >= 90 && pet.fun >= 90 && pet.energy >= 90) Secrets.find('bff');
+  }
+
+  function act(f, ms) {
+    busy = f; frame();
+    img.classList.remove('bounce'); void img.offsetWidth; img.classList.add('bounce');
+    setTimeout(function () { busy = null; frame(); }, ms || 900);
+  }
+
+  function showPen() {
+    adopt.hidden = true; pen.hidden = false;
+    document.querySelector('.pet-title').textContent = pet.name;
+    draw();
+  }
+
+  function showAdopt() {
+    pen.hidden = true; adopt.hidden = false;
+    document.querySelector('.pet-title').textContent = 'Adopt a Glabimal';
+    var grid = document.querySelector('.adopt-grid');
+    grid.innerHTML = '';
+    Object.keys(PETS).forEach(function (id) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'adopt-pick'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
+      b.innerHTML = '<img alt="" width="108" height="108"><span></span>';
+      b.querySelector('img').src = '/assets/glab/' + id + '_1.png';
+      b.querySelector('span').textContent = PETS[id];
+      b.addEventListener('click', function () {
+        picked = id;
+        grid.querySelectorAll('.adopt-pick').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); x.querySelector('img').src = '/assets/glab/' + (x === b ? id + '_2' : x.querySelector('span').textContent.toLowerCase() + '_1') + '.png'; });
+        document.querySelector('.adopt-form button').disabled = false;
+      });
+      grid.appendChild(b);
+    });
+  }
+
+  document.querySelector('.adopt-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!picked) return;
+    var name = document.getElementById('pet-name').value.trim() || PETS[picked];
+    pet = { who: picked, name: name, hunger: 70, fun: 70, energy: 80, asleep: false, feeds: 0, t: Date.now() };
+    save();
+    Secrets.find('adopt');
+    showPen();
+    say('hi! I’m ' + name + '. I live here now.');
+    act(9, 1400);
+  });
+
+  document.querySelectorAll('[data-act]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      catchUp();
+      var a = b.dataset.act;
+      if (a === 'nap') {
+        pet.asleep = !pet.asleep;
+        say(pet.asleep ? 'zzz' : '…five more minutes');
+      } else if (pet.asleep) {
+        say('zzz… go away… zzz');
+        Secrets.find('dnd');
+      } else if (a === 'feed') {
+        pet.feeds = (pet.feeds || 0) + 1;
+        if (pet.feeds >= 5) Secrets.find('snacks');
+        if (pet.hunger >= 95) { say('I’m so full. I will never eat again. (I will eat again.)'); Secrets.find('overfed'); act(4); }
+        else { pet.hunger = clamp(pet.hunger + 25); say(pick(LINES.feed)); act(2); }
+      } else if (a === 'play') {
+        if (pet.energy < 15) { say(pick(LINES.tired)); act(4); }
+        else { pet.fun = clamp(pet.fun + 25); pet.energy = clamp(pet.energy - 10); pet.hunger = clamp(pet.hunger - 5); say(pick(LINES.play)); act(3); }
+      } else if (a === 'pet') {
+        pet.fun = clamp(pet.fun + 6); say(pick(LINES.pet)); act(2, 700);
+      }
+      save(); draw();
+    });
+  });
+
+  document.querySelector('.release').addEventListener('click', function () {
+    if (!confirm('Release ' + pet.name + ' into the wild? (The wild is the Glabimals app. It’ll be fine.)')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    Secrets.find('release');
+    Secrets.toast(pet.name + ' waddled off into the sunset. It looked back once.');
+    pet = null;
+    showAdopt();
+  });
+
+  if (pet && PETS[pet.who]) {
+    var away = (Date.now() - pet.t) / 60000;
+    catchUp();
+    showPen();
+    if (pet.hunger < 15 || pet.fun < 15) { say('WHERE HAVE YOU BEEN'); Secrets.find('neglect'); }
+    else if (away > 60) say('you came back!');
+    else if (pet.hunger < 25) say(pick(LINES.hungry));
+    else if (pet.fun < 25) say(pick(LINES.bored));
+  } else {
+    pet = null;
+    showAdopt();
+  }
+
+  setInterval(function () {
+    if (!pet || document.hidden) return;
+    catchUp(); draw();
+    if (!busy && !pet.asleep && Math.random() < .15) {
+      if (pet.hunger < 30) say(pick(LINES.hungry));
+      else if (pet.fun < 30) say(pick(LINES.bored));
+      else if (pet.energy < 25) say(pick(LINES.tired));
+    }
+  }, 10000);
+})();
+</script>

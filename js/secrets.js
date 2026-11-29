@@ -67,6 +67,24 @@
     exit:       { name: 'Don’t Go',            where: 'Everywhere', hint: 'Head for the exit (move your mouse up off the page, toward the tabs).' },
     weekend:    { name: 'Weekend Warrior',     where: 'Everywhere', hint: 'Visit on a Saturday or a Sunday.' },
     stare:      { name: 'Staring Contest',     where: 'Everywhere', hint: 'Stare at the logo. Don’t move your mouse.' },
+    pizza:      { name: 'Pizza Party',         where: 'Everywhere', hint: 'Type the best food. (It’s pizza.)' },
+    thanks:     { name: 'Good Manners',        where: 'Everywhere', hint: 'Say thank you. Type it, no spaces needed.' },
+    sorry:      { name: 'Apology Accepted',    where: 'Everywhere', hint: 'Apologize. Type it.' },
+    lol:        { name: 'LOL',                 where: 'Everywhere', hint: 'Laugh out loud. In three letters.' },
+    credits:    { name: 'Roll Credits',        where: 'Everywhere', hint: 'Type what rolls at the end of a movie.' },
+    hacker:     { name: 'I’m In',              where: 'Everywhere', hint: 'Type what movie characters are when they wear hoodies and say “I’m in.”' },
+    party:      { name: 'Party Animal',        where: 'Everywhere', hint: 'Type the reason to have balloons.' },
+    voice:      { name: 'Voice Command',       where: 'Everywhere', hint: 'You can change the theme without the cord. Just type which one you want.' },
+    smash:      { name: 'Keyboard Smash',      where: 'Everywhere', hint: 'asdfjkl;asdfjkl; (Mash a lot of keys at once.)' },
+    context:    { name: 'Right-Clicker',       where: 'Everywhere', hint: 'Open the right-click menu.' },
+    // The pet
+    adopt:      { name: 'Adopted',             where: 'The Pet',    hint: 'Type adopt. Anywhere.' },
+    snacks:     { name: 'Snack Dispenser',     where: 'The Pet',    hint: 'Press Feed five times. Whether it wants it or not.' },
+    overfed:    { name: 'Too Many Snacks',     where: 'The Pet',    hint: 'Feed your Glabimal when it’s already full.' },
+    dnd:        { name: 'Do Not Disturb',      where: 'The Pet',    hint: 'Try to play with your Glabimal while it’s napping.' },
+    bff:        { name: 'Best Friends',        where: 'The Pet',    hint: 'Get hunger, fun and energy all above 90.' },
+    neglect:    { name: 'Where Have You Been', where: 'The Pet',    hint: 'Adopt a Glabimal. Then forget about it for a while.' },
+    release:    { name: 'Born Free',           where: 'The Pet',    hint: 'Release your Glabimal into the wild.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
     // Home
     logo:       { name: 'Not Load-Bearing',    where: 'Home',       hint: 'The logo on the home page is held on with tape.' },
@@ -134,6 +152,15 @@
     shh:        { name: 'Shh',                 where: 'Secrets',    hint: 'Secrets should be quiet. Tell the heading.' },
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
     selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says plenty of things shouldn’t be clickable. Including that sentence?' },
+    pat:        { name: 'Pat Policy',          where: 'Glabimals',  hint: 'The Glabimals page tells you to give them a pat. Read the fine print.' },
+    sideways:   { name: 'Sideways',            where: 'Glabimals',  hint: 'The places strip says to scroll sideways. Argue with it.' },
+    prize:      { name: 'Prize Counter',       where: 'Games',      hint: 'Every arcade has a prize counter. Ask the heading.' },
+    insatiable: { name: 'Insatiable',          where: 'Games',      hint: 'Want more? Want more than that?' },
+    technically:{ name: 'Technically',         where: 'Resume',     hint: 'It’s a resume. Technically. Press on that.' },
+    memory:     { name: 'Memory Lane',         where: 'Changelog',  hint: 'The changelog is “as best I can remember.” Jog its memory.' },
+    locksmith:  { name: 'Locksmith',           where: 'Secrets',    hint: 'The Vault mention on the Secrets page says it’s locked. Is it?' },
+    status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Change it.' },
+    trespass:   { name: 'Trespasser',          where: 'The Vault',  hint: 'The Vault says it’s a restricted area. Negotiate.' },
     changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
     slither:    { name: 'Sssssecret',          where: 'Changelog',  hint: 'Version 1.2 added a snake. Where is it now?' },
     lostpost:   { name: 'The Lost Post',       where: 'Changelog',  hint: 'The blog had zero posts. Allegedly.' },
@@ -274,6 +301,7 @@
   var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
   var pos = 0;
   var vimCount = 0;
+  var smashKeys = [];
   function showShortcuts() {
     var d = document.querySelector('.shortcuts');
     if (!d) {
@@ -451,6 +479,44 @@
   WORDS.invert = function () { root.classList.toggle('inverted'); find('invert'); };
   WORDS.rain = function () { rain(['💧', '|', '❘'], 70, 'raindrop', 3000); toast('🌧 Beach day cancelled.'); find('rain'); };
   WORDS.konami = function () { toast('That’s… not how the code works. But I respect the confidence.'); find('literal'); };
+  WORDS.pizza = function () { rain(['🍕'], 30, 'snowflake pizza', 5000); toast('🍕 Pizza party. Babuska is upset you didn’t ask her.'); find('pizza'); };
+  WORDS.thanks = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
+  WORDS.sorry = function () { toast('It’s okay. I forgive you. (What did you do?)'); find('sorry'); };
+  WORDS.lol = function () {
+    if (!calm()) page().animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 500, iterations: 2 });
+    toast('😂 Glad one of us is having fun.');
+    find('lol');
+  };
+  WORDS.party = function () { sparkle(); setTimeout(sparkle, 350); setTimeout(sparkle, 700); toast('🎉 PARTY. (Type “dance” for the afterparty.)'); find('party'); };
+  function setTheme(t) { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} find('voice'); }
+  WORDS.dark = function () { setTheme('dark'); toast('🌙 As you wish.'); };
+  WORDS.light = function () { setTheme('light'); toast('☀️ As you wish.'); };
+  WORDS.adopt = function () { toast('🏠 Heading to the adoption center…'); setTimeout(function () { location.href = '/pet/'; }, 700); };
+  WORDS.credits = function () {
+    if (!document.body || document.querySelector('.credits-roll')) return;
+    var c = document.createElement('div');
+    c.className = 'credits-roll';
+    c.innerHTML = '<div class="credits-inner">' +
+      '<h2>bglabman.github.io</h2><p class="muted">A website in one act</p>' +
+      '<h3>Starring</h3><p>Wee · Fropo · Zippy · Grungle · Flae<br>Chomploot · Babuska · Cheezo · George</p>' +
+      '<h3>Written, directed and over-engineered by</h3><p>Ben Glabman</p>' +
+      '<h3>Catering</h3><p>Babuska (soup)</p><h3>Stunt bush</h3><p>George</p><h3>Light cord</h3><p>Itself</p>' +
+      '<h3>Special thanks</h3><p>You, for clicking on everything</p>' +
+      '<p class="muted">No Glabimals were harmed in the making of this website.<br>Several were petted excessively.</p>' +
+      '<p class="muted">(click anywhere to skip)</p></div>';
+    document.body.appendChild(c);
+    function end() { c.remove(); }
+    c.addEventListener('click', end);
+    setTimeout(end, 16000);
+    find('credits');
+  };
+  WORDS.hacker = function () {
+    if (!Secrets.terminal || !Secrets.termPrint) { toast('I’m in.'); find('hacker'); return; }
+    Secrets.terminal(true);
+    var lines = ['Bypassing firewall…', 'Decrypting mainframe…', 'Reticulating splines…', 'Downloading more RAM…', 'Enhancing…', '<b>ACCESS GRANTED.</b>', 'You now have full access to: a personal website. Use this power wisely.'];
+    lines.forEach(function (l, i) { setTimeout(function () { Secrets.termPrint(l); }, 350 * (i + 1)); });
+    find('hacker');
+  };
   WORDS.abracadabra = function () {
     var names = Object.keys(GLABS);
     popGlab(names[Math.floor(Math.random() * names.length)], '✨ ta-da ✨', 9);
@@ -486,6 +552,13 @@
     if (e.key === 'Escape' && root.classList.contains('retro')) { setRetro(false); return; }
     var etag = (e.target && e.target.tagName) || '';
     var typing = /INPUT|TEXTAREA|SELECT/.test(etag);
+    if (!typing && e.key.length === 1) {
+      var tnow = Date.now();
+      smashKeys = smashKeys.filter(function (k) { return tnow - k.t < 1500; });
+      smashKeys.push({ k: e.key.toLowerCase(), t: tnow });
+      var distinct = {}; smashKeys.forEach(function (k) { distinct[k.k] = 1; });
+      if (Object.keys(distinct).length >= 12) { smashKeys = []; if (find('smash')) setTimeout(function () { toast('asdfjkl; (Are you okay?)'); }, 500); }
+    }
     if (!typing && document.querySelector('.site-footer')) {
       if (e.key === '?') { showShortcuts(); }
       if ((e.key === 'j' || e.key === 'k') && !e.metaKey && !e.ctrlKey) {
@@ -587,6 +660,10 @@
       }
     }
     lastX = e.clientX;
+  });
+
+  document.addEventListener('contextmenu', function () {
+    if (find('context')) setTimeout(function () { toast('Right-clicking? Looking for something? (It’s probably a secret.)'); }, 300);
   });
 
   var exited = false;

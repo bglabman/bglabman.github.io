@@ -8,7 +8,7 @@
   var PAGES = {
     'home': '/', '~': '/', '/': '/', 'about': '/about/', 'glabimals': '/glabimals/', 'games': '/games/', 'arcade': '/games/',
     'cv': '/cv/', 'resume': '/cv/', 'changelog': '/changelog/', 'secrets': '/secrets.html', 'vault': '/vault/',
-    'fireflies': '/glabimals/fireflies/'
+    'fireflies': '/glabimals/fireflies/', 'pet': '/pet/', 'adopt': '/pet/'
   };
   var PETS = {
     wee: 'blub.', fropo: 'Fropo has accepted your pat.', zippy: 'Zippy was gone before you finished.',
@@ -208,6 +208,7 @@
   }
 
   window.Secrets.terminal = toggle;
+  window.Secrets.termPrint = function (html) { if (!el) build(); print(html); };
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== '`' && e.key !== '~') return;

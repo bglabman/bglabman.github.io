@@ -18,7 +18,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
 
 <section class="g-section">
   <h2 class="section-title meet-title"><span>Meet a few of them</span></h2>
-  <p class="muted">They’re all like this. Give them a pat.</p>
+  <p class="muted">They’re all like this. <button class="clicky" type="button" data-secret="pat" data-cycle="[&quot;Give them a pat. Gently.&quot;, &quot;Not Flae. Flae is hot.&quot;, &quot;Not Chomploot. Chomploot bites.&quot;, &quot;Okay, pat Fropo. Fropo is fine with it.&quot;]">Give them a pat.</button></p>
   <div class="pet-grid">
     {% for entry in site.data.pets %}{% assign p = entry[0] %}{% assign pet = entry[1] %}
     <button class="pet" type="button" data-pet="{{ p }}" aria-label="Pet {{ pet.name }}. {{ pet.tags }}. {{ pet.blurb | escape }}">
@@ -33,7 +33,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
 <section class="g-section">
   <h2 class="section-title">35+ places</h2>
   <a class="stray-firefly" href="/glabimals/fireflies/" aria-label="A firefly. Follow it?" title="?"><span></span></a>
-  <p class="muted">A few of them. Scroll sideways.</p>
+  <p class="muted">A few of them. <button class="clicky" type="button" data-secret="sideways" data-cycle="[&quot;Sideways. Like a crab.&quot;, &quot;No, the other sideways.&quot;, &quot;Either sideways is fine, honestly.&quot;]">Scroll sideways.</button></p>
   <div class="places" tabindex="0" role="region" aria-label="Places in Glabimals (scrolls sideways)">
     <img src="/assets/glabimals/places/forest_play.jpg" alt="The Forest: catch fireflies at night. One of them is a queen." loading="lazy" decoding="async" width="540" height="675">
     <img src="/assets/glabimals/places/casino_play.jpg" alt="The Casino: the toad is the house. The house always wins." loading="lazy" decoding="async" width="540" height="675">

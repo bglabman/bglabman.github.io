@@ -746,6 +746,42 @@ html.inverted { filter: invert(1) hue-rotate(180deg); }
 .shortcuts dd { margin: 0; color: var(--muted); }
 .shortcuts kbd { display: inline-block; min-width: 1.6em; padding: .1em .45em; border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--surface); font: 600 .85rem ui-monospace, monospace; text-align: center; }
 
+/* Credits roll */
+.credits-roll { position: fixed; inset: 0; z-index: 86; background: #050407; color: #eeeae3; overflow: hidden; cursor: pointer; text-align: center; }
+.credits-inner { position: absolute; left: 50%; width: min(560px, 90vw); transform: translate(-50%, 100vh); animation: credits 16s linear forwards; }
+.credits-inner h2 { font-size: 2.4rem; margin-bottom: .2rem; }
+.credits-inner h3 { font: 600 .8rem var(--sans); letter-spacing: .18em; text-transform: uppercase; color: #ffb547; margin: 2.2rem 0 .4rem; }
+.credits-inner p { font-size: 1.2rem; margin: 0; }
+.credits-inner .muted { color: #8f88a8; margin-top: 2rem; font-size: 1rem; }
+@keyframes credits { to { transform: translate(-50%, -110%); } }
+.rainer.pizza { color: inherit; text-shadow: none; }
+
+/* The pet */
+.adopt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: .75rem; margin: 1.5rem 0; }
+.adopt-pick { all: unset; cursor: pointer; display: grid; justify-items: center; gap: .25rem; padding: .6rem .3rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1), border-color .2s; }
+.adopt-pick img { width: 72px; height: auto; image-rendering: pixelated; }
+.adopt-pick span { font: 600 .9rem var(--sans); }
+.adopt-pick:hover { transform: translateY(-3px); }
+.adopt-pick[aria-checked="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.adopt-pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.adopt-form label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.adopt-form button:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+.pen-stage { position: relative; display: grid; place-items: center; height: 240px; margin: 1rem 0; border-radius: 24px; background: radial-gradient(ellipse at 50% 85%, var(--accent-soft), transparent 60%), var(--surface); }
+.pen-pet { width: 180px; height: auto; image-rendering: pixelated; }
+.pen-pet.bounce { animation: hop-pet .6s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes hop-pet { 40% { transform: translateY(-22px) scale(1.04, .96); } }
+.pen-bubble { position: absolute; top: 14px; left: 50%; transform: translateX(-50%) scale(.8); background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: .4rem .8rem; font: 500 .9rem var(--sans); box-shadow: var(--shadow); opacity: 0; transition: opacity .2s, transform .2s; max-width: 85%; text-align: center; }
+.pen-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+.pen-name { text-align: center; font: 600 1.4rem var(--serif); margin: 0 0 1rem; }
+.bars { display: grid; gap: .6rem; max-width: 26rem; margin: 0 auto 1.25rem; }
+.bar { display: grid; grid-template-columns: 4.5rem 1fr; align-items: center; gap: .75rem; font: 500 .9rem var(--sans); }
+.bar-track { height: 12px; border-radius: 99px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.bar-fill { display: block; height: 100%; border-radius: 99px; background: var(--accent); transition: width .6s ease; }
+.bar-fill.low { background: #d64545; animation: blink 1s steps(2) infinite; }
+.pen-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.pen-note { text-align: center; font-size: .9rem; margin-top: 1.5rem; }
+.release { color: var(--muted); text-decoration: underline; font-size: .9rem; }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */
