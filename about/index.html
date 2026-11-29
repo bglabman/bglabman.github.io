@@ -8,13 +8,9 @@ class: about
 <p class="lede">The official story. <button class="clicky fact" type="button">Mostly true.</button></p>
 
 <div class="prose">
-  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, California</button>, and I’m a graduate of the <button class="clicky word" type="button" data-gag="quack">University of Oregon</button>.</p>
-
-  <p>These days I spend my time surfing (competitively, <a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman">here’s proof</a>), <button class="clicky word" type="button" data-gag="jam">making music</button>, <button class="clicky word" type="button" data-gag="book">reading</button>, <button class="clicky word" type="button" data-gag="plane">traveling</button>, and building <a href="/glabimals/">Glabimals</a>, a phone game about tiny pets with large problems.</p>
+  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, CA</button>, I <button class="clicky word" type="button" data-gag="jam">make music</button>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="glab-caps" href="/glabimals/">GLABIMALS</a>.</p>
 
   <p>I made the first version of this website in college, <button class="clicky" type="button" data-secret="oldtimes" data-cycle="[&quot;back when phones still had headphone jacks.&quot;, &quot;back when “the cloud” was just weather.&quot;, &quot;back when this was the best website on the internet. (It wasn’t.)&quot;]">back in 2014.</button> It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
-
-  <p><button class="clicky" type="button" data-secret="ama" data-cycle="[&quot;Seriously. Any questions.&quot;, &quot;Not that question.&quot;, &quot;Okay, that question is fine.&quot;, &quot;Yes, the duck is real.&quot;]">If you have any questions, don’t hesitate to reach out.</button></p>
 </div>
 
 <h2 class="section-title"><button class="clicky elsewhere" type="button">Elsewhere</button></h2>
@@ -26,8 +22,6 @@ class: about
 </ul>
 
 <p class="dont"><a href="/no.html" class="runaway">(Don’t click here)</a></p>
-
-<div class="book-pop" role="status" hidden></div>
 
 <script>
 (function () {
@@ -81,12 +75,6 @@ class: about
       Secrets.toast('🌊 It’s 72° and sunny. It is always 72° and sunny.');
       Secrets.find('local');
     },
-    quack: function (el) {
-      var d = fly('<span class="duck">🦆</span><span class="quack">quack</span>', 'duck-walk', 6000);
-      tone(520, 0, 0.18, 'sawtooth', 300, 0.12);
-      tone(500, 0.25, 0.18, 'sawtooth', 280, 0.12);
-      Secrets.find('quack');
-    },
     jam: (function () {
       var scale = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3];
       var times = 0;
@@ -105,30 +93,29 @@ class: about
         }
       };
     })(),
-    book: (function () {
-      var pages = [
-        'Currently reading: this sentence.',
-        'Still reading it. It’s a good sentence.',
-        'Finished. Great ending. Didn’t see it coming.'
-      ];
-      var p = 0;
+    build: (function () {
+      var building = false;
       return function (el) {
-        var pop = document.querySelector('.book-pop');
-        pop.textContent = '📖 ' + pages[p];
-        pop.hidden = false;
-        var r = el.getBoundingClientRect();
-        pop.style.left = Math.min(r.left, window.innerWidth - 300) + 'px';
-        pop.style.top = (r.bottom + window.scrollY + 8) + 'px';
-        clearTimeout(pop._t); pop._t = setTimeout(function () { pop.hidden = true; }, 2600);
-        if (p === pages.length - 1) Secrets.find('book');
-        p = (p + 1) % pages.length;
+        if (building) return;
+        building = true;
+        var things = ['a website', 'a phone game', 'a light cord', 'a vault', 'this sentence', 'a terminal nobody asked for'];
+        var bar = document.createElement('span');
+        bar.className = 'build-bar';
+        bar.innerHTML = '<span class="build-fill"></span><span class="build-label">Building stuff…</span>';
+        (el.closest('p') || el).after(bar);
+        var fill = bar.querySelector('.build-fill'), label = bar.querySelector('.build-label'), pct = 0;
+        var iv = setInterval(function () {
+          pct = Math.min(100, pct + 7 + Math.random() * 12);
+          fill.style.width = pct + '%';
+          label.textContent = pct < 100 ? 'Building stuff… ' + Math.floor(pct) + '%' : '🔨 Built: ' + things[Math.floor(Math.random() * things.length)] + '.';
+          if (pct >= 100) {
+            clearInterval(iv);
+            Secrets.find('build');
+            setTimeout(function () { bar.remove(); building = false; }, 2200);
+          }
+        }, 160);
       };
-    })(),
-    plane: function (el) {
-      var spots = ['WISH YOU WERE HERE', 'BACK SOON', 'GONE SURFING', 'DID I LEAVE THE OVEN ON'];
-      fly('<span class="banner">' + spots[Math.floor(Math.random() * spots.length)] + '</span><span class="plane">✈️</span>', 'plane-fly', 7000);
-      Secrets.find('plane');
-    }
+    })()
   };
 
   document.querySelectorAll('[data-gag]').forEach(function (el) {
@@ -150,8 +137,46 @@ class: about
   fact.addEventListener('click', function () {
     f = (f + 1) % claims.length;
     fact.textContent = claims[f];
-    if (f === claims.length - 1) Secrets.find('factcheck');
+    if (f === claims.length - 1) { Secrets.find('factcheck'); duckOverload(); }
   });
+
+  // The duck part is true. Very true. Too true.
+  function duckOverload() {
+    if (document.querySelector('.duck-storm')) return;
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var storm = document.createElement('div');
+    storm.className = 'duck-storm';
+    storm.setAttribute('aria-label', 'An overwhelming number of ducks. Click to make them leave.');
+    storm.innerHTML = '<p class="duck-verdict">THE DUCK PART<br>IS TRUE</p>';
+    document.body.appendChild(storm);
+    var n = 0, max = calm ? 60 : 320;
+    var spawn = setInterval(function () {
+      for (var k = 0; k < 8 && n < max; k++, n++) {
+        var d = document.createElement('span');
+        d.className = 'storm-duck';
+        d.textContent = Math.random() < .1 ? '🐤' : '🦆';
+        d.style.left = (Math.random() * 104 - 2) + 'vw';
+        d.style.top = (Math.random() * 104 - 2) + 'vh';
+        d.style.fontSize = (18 + Math.random() * 70) + 'px';
+        d.style.setProperty('--r', (Math.random() * 60 - 30) + 'deg');
+        d.style.animationDelay = (Math.random() * .3) + 's';
+        if (Math.random() < .5) d.style.transform = 'scaleX(-1)';
+        storm.appendChild(d);
+      }
+      if (n % 24 === 0 && n < 200) tone(420 + Math.random() * 260, 0, 0.14, 'sawtooth', 240, 0.05);
+      if (n >= 80) storm.classList.add('verdict');
+      if (n >= max) clearInterval(spawn);
+    }, 45);
+    function leave() {
+      clearInterval(spawn);
+      storm.classList.add('leaving');
+      setTimeout(function () { storm.remove(); }, 1100);
+    }
+    storm.addEventListener('click', leave);
+    setTimeout(leave, 9000);
+    Secrets.find('quack');
+    Secrets.toast('🦆🦆🦆 QUACK. (Click anywhere to make them leave.)');
+  }
 
   // The link that doesn't want to be clicked.
   var run = document.querySelector('.runaway');

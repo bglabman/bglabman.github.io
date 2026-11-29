@@ -782,6 +782,21 @@ html.inverted { filter: invert(1) hue-rotate(180deg); }
 .pen-note { text-align: center; font-size: .9rem; margin-top: 1.5rem; }
 .release { color: var(--muted); text-decoration: underline; font-size: .9rem; }
 
+/* About: build stuff, GLABIMALS, and the duck overload */
+.glab-caps { font-weight: 700; letter-spacing: .06em; }
+.build-bar { position: relative; display: block; height: 30px; margin: .6rem 0 0; border-radius: 99px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.build-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, var(--accent-soft) 12px 24px); transition: width .16s linear; }
+.build-label { position: relative; display: block; padding: 0 .9rem; font: 600 .85rem/30px var(--sans); color: var(--ink); }
+.duck-storm { position: fixed; inset: 0; z-index: 90; overflow: hidden; cursor: pointer; }
+.storm-duck { position: absolute; line-height: 1; pointer-events: none; animation: duck-in .35s cubic-bezier(.3, 1.8, .5, 1) backwards, duck-bob .5s ease-in-out .35s infinite alternate; }
+@keyframes duck-in { from { transform: scale(0) rotate(var(--r)); } }
+@keyframes duck-bob { to { translate: 0 -8px; rotate: var(--r); } }
+.duck-verdict { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; text-align: center; margin: 0; font: 800 clamp(2.4rem, 11vw, 7rem)/.95 var(--serif); color: #ffd23f; -webkit-text-stroke: 3px #1d1b19; text-shadow: 0 8px 0 #1d1b19; opacity: 0; transform: scale(.6); transition: opacity .3s, transform .4s cubic-bezier(.3, 1.8, .5, 1); pointer-events: none; }
+.duck-storm.verdict .duck-verdict { opacity: 1; transform: scale(1); }
+.duck-storm.leaving .storm-duck { animation: duck-out 1s ease-in forwards; }
+.duck-storm.leaving .duck-verdict { opacity: 0; }
+@keyframes duck-out { to { translate: 0 -120vh; } }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */

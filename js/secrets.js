@@ -97,14 +97,12 @@
     waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where did Ben grow up, again?' },
-    quack:      { name: 'Go Ducks',            where: 'About',      hint: 'University of Oregon has a mascot.' },
+    quack:      { name: 'Go Ducks',            where: 'About',      hint: 'Fact-check the About page until it admits the duck part is true.' },
+    build:      { name: 'Under Construction',  where: 'About',      hint: 'Ben builds stuff. Watch him do it.' },
     jam:        { name: 'Jam Session',         where: 'About',      hint: 'Ben makes music. Ask nicely, several times.' },
-    plane:      { name: 'Frequent Flyer',      where: 'About',      hint: 'Ben likes to travel.' },
-    book:       { name: 'Bookworm',            where: 'About',      hint: 'Ben likes to read. Read what he likes to read.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
     wander:     { name: 'Wanderlust',          where: 'About',      hint: 'Where exactly is “Elsewhere”?' },
-    ama:        { name: 'Ask Me Anything',     where: 'About',      hint: 'Ben said not to hesitate to reach out. Don’t hesitate.' },
     oldtimes:   { name: 'Back in My Day',      where: 'About',      hint: 'This site was made a long time ago. How long, exactly?' },
     // Glabimals
     pets:       { name: 'Petted Them All',     where: 'Glabimals',  hint: 'Every Glabimal deserves a pat.' },
