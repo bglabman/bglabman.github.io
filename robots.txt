@@ -1,0 +1,8 @@
+---
+layout: null
+permalink: /robots.txt
+---
+User-agent: *
+Disallow: /no.html
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

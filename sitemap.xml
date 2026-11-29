@@ -1,0 +1,18 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign skip = "/404.html,/no.html,/sitemap.xml,/robots.txt,/site.webmanifest" | split: "," %}
+{%- for p in site.html_pages %}
+  {%- unless skip contains p.url or p.sitemap == false %}
+  <url><loc>{{ p.url | replace: 'index.html', '' | absolute_url }}</loc></url>
+  {%- endunless %}
+{%- endfor %}
+{%- for f in site.static_files %}
+  {%- if f.extname == '.html' %}
+  <url><loc>{{ f.path | absolute_url }}</loc></url>
+  {%- endif %}
+{%- endfor %}
+</urlset>
