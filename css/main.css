@@ -11,6 +11,7 @@
   --accent: #c2410c;
   --accent-soft: #fde7d9;
   --accent-on-ink: #ffb547; /* accent that reads on an --ink background (toasts) */
+  --pop: #f2b84b;
   --shadow: 0 10px 30px rgba(29, 27, 25, .12);
 
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
@@ -30,6 +31,8 @@
     --accent: #ffb547;
     --accent-soft: #3a2b1a;
     --accent-on-ink: #a8370a;
+  --pop: #ffb547;
+    --pop: #ffb547;
     --shadow: 0 10px 30px rgba(0, 0, 0, .45);
     color-scheme: dark;
   }
@@ -119,14 +122,35 @@ p { margin: 0 0 1.1em; }
 }
 
 .logo {
-  display: inline-flex;
-  font: 700 1.6rem/1 var(--serif);
-  font-variation-settings: "SOFT" 100, "WONK" 1;
+  position: relative;
+  display: inline-block;
+  width: 9.5rem;
+  height: 2.75rem;
   text-decoration: none;
-  letter-spacing: -.04em;
+  color: var(--ink);
 }
-.logo span { display: inline-block; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
-.logo span:last-child { color: var(--accent); }
+.logo:hover { color: var(--ink); }
+.logo-stage { position: absolute; inset: 0; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+.lv { position: absolute; left: 0; top: 50%; display: inline-flex; align-items: center; gap: 0; white-space: nowrap; opacity: 0; transform: translateY(-30%); transition: opacity .45s ease, transform .45s cubic-bezier(.3, 1.4, .5, 1); pointer-events: none; font: 700 1.75rem/1 var(--serif); letter-spacing: -.03em; color: var(--ink); }
+.lv.on { opacity: 1; transform: translateY(-50%); }
+.lv img { width: 2.1rem; height: auto; image-rendering: pixelated; }
+.lv5 { gap: .4rem; }
+.lv2 { font-size: 1.35rem; letter-spacing: -.02em; }
+.lv3 b { color: var(--pop); -webkit-text-stroke: 1px var(--accent); }
+.lv4 i { font-style: normal; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--accent); color: var(--pop); font-size: 1.4rem; }
+.lv6 { font: 700 1.05rem/1 ui-monospace, Menlo, monospace; letter-spacing: .25em; padding: .4rem .3rem .4rem .6rem; color: var(--accent); background: var(--pop); border-radius: 4px; box-shadow: 3px 3px 0 var(--accent); }
+.lv7 { font: 600 1.35rem/1 var(--sans); letter-spacing: -.04em; }
+.lv7 em { font-style: normal; color: var(--accent); }
+.lv8 { font-style: italic; font-size: 2rem; color: var(--accent); }
+.lv8 svg { position: absolute; left: -.2rem; bottom: -.55rem; width: 4.2rem; height: .75rem; }
+.lv8 path { stroke: var(--pop); stroke-width: 4; fill: none; stroke-linecap: round; }
+.lv9 { flex-direction: column; align-items: flex-start; gap: 0; }
+.lv9 svg { width: 3.1rem; height: .6rem; }
+.lv9 path { stroke: var(--accent); stroke-width: 2.5; fill: none; stroke-linecap: round; }
+.lv10 img { width: 2.7rem; }
+.lv11 mark { background: linear-gradient(transparent 58%, var(--pop) 58%); color: inherit; padding: 0 .15rem; }
+.lv12 { color: var(--accent); font-weight: 900; }
+.lv12 .crook { display: inline-block; transform: rotate(-14deg) translateY(-2px); color: var(--ink); }
 .logo.falling { animation: logo-fall 1.4s cubic-bezier(.5, 0, .9, .4) forwards; pointer-events: none; }
 @keyframes logo-fall {
   20% { transform: rotate(-25deg); }
@@ -405,7 +429,7 @@ body.surfing .page { animation: surf 2.6s ease-in-out; }
 .archive hr { border: 0; border-top: 1px solid #d5d5d5; }
 
 /* Completionist: the logo turns gold */
-html.completionist .logo span { color: #d4a017 !important; text-shadow: 0 0 12px rgba(212, 160, 23, .5); }
+html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, .9)) drop-shadow(0 0 14px rgba(212, 160, 23, .5)); }
 
 /* ==========================================================================
    About
@@ -662,7 +686,8 @@ html.tier-1 .cord-knob::after { content: ""; position: absolute; left: 50%; top:
 .sparkle-burst { position: fixed; left: 50%; bottom: 3.5rem; z-index: 61; pointer-events: none; }
 .sparkle-burst i { position: absolute; width: 8px; height: 8px; border-radius: 2px; background: hsl(var(--h), 90%, 60%); animation: burst 1.3s cubic-bezier(.2, .8, .4, 1) forwards; }
 @keyframes burst { to { transform: translate(var(--dx), var(--dy)) rotate(540deg); opacity: 0; } }
-html.tier-3:not(.completionist) .logo span { background: linear-gradient(90deg, var(--ink), var(--accent), #ff6b8b, var(--ink)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 3s linear infinite; }
+html.tier-3:not(.completionist) .logo-stage { animation: logo-glow 2.4s ease-in-out infinite; }
+@keyframes logo-glow { 50% { filter: drop-shadow(0 0 6px var(--pop)); } }
 
 /* Real Glabimal sprites in odd places */
 .quiz-sprite { width: 72px; height: auto; vertical-align: middle; image-rendering: pixelated; animation: cheer 1s ease-in-out infinite; }
@@ -784,6 +809,7 @@ html.inverted { filter: invert(1) hue-rotate(180deg); }
 
 /* About: build stuff, GLABIMALS, and the duck overload */
 .glab-caps { font-weight: 700; letter-spacing: .06em; }
+.jam-note { margin-left: .15em; color: var(--accent); font-size: 1.1em; }
 .build-bar { position: relative; display: block; height: 30px; margin: .6rem 0 0; border-radius: 99px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
 .build-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: repeating-linear-gradient(-45deg, var(--accent) 0 12px, var(--accent-soft) 12px 24px); transition: width .16s linear; }
 .build-label { position: relative; display: block; padding: 0 .9rem; font: 600 .85rem/30px var(--sans); color: var(--ink); }

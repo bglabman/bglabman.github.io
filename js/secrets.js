@@ -243,7 +243,7 @@
   }
 
   // The site gets fancier the more you find.
-  var MILESTONES = { 5: 'the light cord got a tassel', 15: 'your secrets now come with confetti', 25: 'the logo learned to shimmer', 50: 'your secret counter got a crown', 75: 'the Glabimals know your name now (well, they wave)' };
+  var MILESTONES = { 5: 'the light cord got a tassel', 15: 'your secrets now come with confetti', 25: 'the logo learned to glow', 50: 'your secret counter got a crown', 75: 'the Glabimals know your name now (well, they wave)' };
   function tiers() {
     var n = count();
     root.classList.toggle('tier-1', n >= 5);
@@ -822,16 +822,33 @@
   /* ---------- The logo is not load-bearing (home page only) ---------- */
 
   var logo = document.querySelector('[data-logo]');
+  if (logo) {
+    var glabs = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
+    logo.querySelectorAll('img[data-glab]').forEach(function (im) { im.src = '/assets/glab/' + glabs[Math.floor(Math.random() * glabs.length)] + '_1.png'; });
+    var lvs = logo.querySelectorAll('.lv'), cur = 0, hovering = false;
+    try { cur = (Number(sessionStorage.getItem('bg-logo')) || 0) % lvs.length; } catch (e) {}
+    if (calm()) cur = Math.floor(Math.random() * lvs.length);
+    function showLogo(i) {
+      lvs.forEach(function (v, k) { v.classList.toggle('on', k === i); });
+      try { sessionStorage.setItem('bg-logo', i); } catch (e) {}
+    }
+    showLogo(cur);
+    logo.addEventListener('pointerenter', function () { hovering = true; });
+    logo.addEventListener('pointerleave', function () { hovering = false; });
+    if (!calm()) setInterval(function () {
+      if (hovering || document.hidden) return;
+      cur = (cur + 1) % lvs.length;
+      showLogo(cur);
+    }, 3200);
+  }
   var onHome = location.pathname === '/' || location.pathname === '/index.html';
   if (logo && onHome) {
-    var hits = 0;
+    var hits = 0, stage = logo.querySelector('.logo-stage');
     logo.addEventListener('click', function (e) {
       e.preventDefault();
       hits++;
-      var letters = logo.querySelectorAll('span');
       if (hits < 5) {
-        letters[0].style.transform = 'rotate(' + (hits % 2 ? -12 : 10) * hits + 'deg)';
-        letters[1].style.transform = 'translateY(' + hits * 2 + 'px) rotate(' + (hits % 2 ? 15 : -8) * hits + 'deg)';
+        stage.style.transform = 'rotate(' + (hits % 2 ? -1 : 1) * hits * 6 + 'deg) translateY(' + hits * 2 + 'px)';
       } else {
         logo.classList.add('falling');
         find('logo');

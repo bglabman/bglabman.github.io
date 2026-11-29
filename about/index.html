@@ -8,7 +8,7 @@ class: about
 <p class="lede">The official story. <button class="clicky fact" type="button">Mostly true.</button></p>
 
 <div class="prose">
-  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, CA</button>, I <button class="clicky word" type="button" data-gag="jam">make music</button>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="glab-caps" href="/glabimals/">GLABIMALS</a>.</p>
+  <p>I grew up in <button class="clicky word" type="button" data-gag="local">Newport Beach, CA</button>, I <a href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a><button class="clicky jam-note" type="button" data-gag="jam" aria-label="Play a little tune">♪</button>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="glab-caps" href="/glabimals/">GLABIMALS</a>.</p>
 
   <p>I made the first version of this website in college, <button class="clicky" type="button" data-secret="oldtimes" data-cycle="[&quot;back when phones still had headphone jacks.&quot;, &quot;back when “the cloud” was just weather.&quot;, &quot;back when this was the best website on the internet. (It wasn’t.)&quot;]">back in 2014.</button> It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
 </div>
@@ -16,8 +16,7 @@ class: about
 <h2 class="section-title"><button class="clicky elsewhere" type="button">Elsewhere</button></h2>
 <ul class="link-list">
   <li><a href="https://www.linkedin.com/in/benglabman/"><span>LinkedIn</span><span class="link-note">The professional one</span></a></li>
-  <li><a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman"><span>World Surf League</span><span class="link-note">The wet one</span></a></li>
-  <li><a href="https://soundcloud.com/benglabman"><span>SoundCloud</span><span class="link-note">The loud one</span></a></li>
+  <li><a href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c"><span>Spotify</span><span class="link-note">The loud one</span></a></li>
   <li><a href="https://apps.apple.com/us/app/glabimals/id6803317686"><span>Glabimals on the App Store</span><span class="link-note">The one with pets</span></a></li>
 </ul>
 
@@ -147,7 +146,7 @@ class: about
     var storm = document.createElement('div');
     storm.className = 'duck-storm';
     storm.setAttribute('aria-label', 'An overwhelming number of ducks. Click to make them leave.');
-    storm.innerHTML = '<p class="duck-verdict">THE DUCK PART<br>IS TRUE</p>';
+    storm.innerHTML = '<p class="duck-verdict">SCO<br>DUCKS</p>';
     document.body.appendChild(storm);
     var n = 0, max = calm ? 60 : 320;
     var spawn = setInterval(function () {
