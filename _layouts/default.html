@@ -35,7 +35,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap">
+  {%- capture fonts %}https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Inter:wght@400;500;600&display=swap{% endcapture %}
+  <!-- Fonts load without blocking the first paint; the system fallbacks are fine for a moment. -->
+  <link rel="stylesheet" href="{{ fonts }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ fonts }}"></noscript>
   <link rel="stylesheet" href="/css/main.css">
   <script src="/js/secrets.js"></script>
   <script src="/js/terminal.js" defer></script>
@@ -66,7 +69,7 @@
     <a href="mailto:benglabman@gmail.com?subject=Hello%20from%20your%20website">benglabman@gmail.com</a>
     <a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a>
     <a href="/changelog/">Changelog</a>
-    <span class="copyright"><button class="clicky term-open" type="button" aria-label="Open the terminal" onclick="Secrets.terminal && Secrets.terminal(true)">©</button> <button class="clicky archive-year" type="button" title="a simpler time">2014</button>–{{ 'now' | date: '%Y' }}</span>
+    <span class="copyright"><button class="clicky term-open" type="button" aria-label="Open the terminal" onclick="Secrets.terminal && Secrets.terminal(true)">©</button> <button class="clicky archive-year" type="button" title="a simpler time" aria-label="2014, a simpler time">2014</button>–{{ 'now' | date: '%Y' }}</span>
     <a class="secret-count" href="/secrets.html" hidden></a>
   </footer>
   <div class="bottom"><button class="clicky bottom-dot" type="button" aria-label="A dot">·</button></div>

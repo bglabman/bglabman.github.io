@@ -5,11 +5,11 @@ description: Ben Glabman's corner of the internet. Surfing, music, pixel pets, s
 class: home
 ---
 <section class="hero">
-  <h1><button class="clicky wave" type="button" aria-label="Wave">Hi,</button> I’m <button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Period">.</button></h1>
+  <h1><button class="clicky wave" type="button">Hi,</button> I’m <button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Full stop">.</button></h1>
 
   <p class="lede">I grew up surfing in Newport Beach, I make music, and I build small, strange things on the internet. Most recently that’s <a href="/glabimals/">a game about pixel pets with problems</a>. Almost everything on this site is clickable, including plenty that shouldn’t be.</p>
 
-  <p class="welcome"><button class="clicky" type="button" id="welcome">Welcome to my website.</button></p>
+  <p class="welcome" aria-live="polite"><button class="clicky" type="button" id="welcome">Welcome to my website.</button></p>
 </section>
 
 <ul class="doors">
@@ -26,6 +26,7 @@ class: home
   // "Hi," waves back.
   var wave = document.querySelector('.hero .wave');
   wave.addEventListener('click', function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     wave.animate([
       { transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-8deg)' },
       { transform: 'rotate(14deg)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(0)' }
