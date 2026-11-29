@@ -41,6 +41,12 @@
     // Games
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
+    // Arcade
+    longboi:    { name: 'Long Boi',            where: 'Arcade',     hint: 'Get the snake into double digits. It’s not bragging if it’s true.' },
+    demolition: { name: 'Demolition Permit',   where: 'Arcade',     hint: 'In Breakout, clear an entire row of bricks. The whole row.' },
+    theory:     { name: 'Opening Theory',      where: 'Arcade',     hint: 'Make ten moves against the chess engine. Good moves are optional.' },
+    whirlpool:  { name: 'Whirlpool',           where: 'Arcade',     hint: 'Hold down on the fluid and don’t let go. Five Mississippi.' },
+    millionaire:{ name: 'Paper Millionaire',   where: 'Arcade',     hint: 'Make a million in the Idle Game. Taxes not included.' },
     // Resume
     hiring:     { name: 'Not Currently Hiring',where: 'Resume',     hint: 'Download the resume.' },
     skills:     { name: 'Skill Issue',         where: 'Resume',     hint: 'Skills can be improved with practice.' },

@@ -12,7 +12,7 @@ Built with Jekyll on GitHub Pages. No build step beyond what Pages does.
 | `css/main.css` | All site styles, light and dark |
 | `js/secrets.js` | The secrets engine: registry, counter, toasts, sitewide gags |
 | `index.html`, `about/`, `glabimals/`, `games/`, `cv/`, `changelog/`, `secrets.html`, `no.html`, `404.html` | Pages |
-| `chess.html`, `snake.html`, `breakout.html`, `fluid.html`, `idle.html` | Standalone games (use `style.css` + `css/game-chrome.css`) |
+| `chess.html`, `snake.html`, `breakout.html`, `fluid.html`, `idle.html` | Standalone games (use `css/main.css` + `css/game-chrome.css`) |
 | `assets/glabimals/` | Web-sized Glabimals cards, places and TV posters |
 | `glabimals-media/` | Full-size Glabimals social media (reels and posts) |
 
