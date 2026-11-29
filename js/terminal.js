@@ -7,7 +7,8 @@
 
   var PAGES = {
     'home': '/', '~': '/', '/': '/', 'about': '/about/', 'glabimals': '/glabimals/', 'games': '/games/', 'arcade': '/games/',
-    'cv': '/cv/', 'resume': '/cv/', 'changelog': '/changelog/', 'secrets': '/secrets.html', 'vault': '/vault/'
+    'cv': '/cv/', 'resume': '/cv/', 'changelog': '/changelog/', 'secrets': '/secrets.html', 'vault': '/vault/',
+    'fireflies': '/glabimals/fireflies/'
   };
   var PETS = {
     wee: 'blub.', fropo: 'Fropo has accepted your pat.', zippy: 'Zippy was gone before you finished.',
