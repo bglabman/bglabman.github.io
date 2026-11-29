@@ -5,3 +5,4 @@ markdown: kramdown
 permalink: /blog/:year/:month/:day/:title
 exclude:
   - README.md
+glabimals_app_store: https://apps.apple.com/us/app/glabimals/id6803317686
