@@ -28,7 +28,7 @@ Secrets.find('lost');
     if (taps < 5) { cap.textContent = ['*chomp* (hey!)', '*chomp chomp* (give it back)', '*CHOMP* (drop it)', '*…*'][taps - 1]; return; }
     spat = true;
     img.src = '/assets/glab/chomploot_5.png';
-    var pages = [['/about/', 'the About page'], ['/glabimals/', 'the Glabimals page'], ['/games/', 'the Arcade'], ['/changelog/', 'the Changelog'], ['/vault/', 'the Vault']];
+    var pages = [['/about/', 'the About page'], ['/glabimals/', 'the Glabimals page'], ['/games/', 'the Arcade'], ['/vault/', 'the Vault']];
     var pick = pages[Math.floor(Math.random() * pages.length)];
     cap.innerHTML = '*ptooey!* Chomploot spat out <a href="' + pick[0] + '">' + pick[1] + '</a>. Not the one you wanted, but still.';
     Secrets.find('ptooey');

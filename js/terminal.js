@@ -7,7 +7,7 @@
 
   var PAGES = {
     'home': '/', '~': '/', '/': '/', 'about': '/about/', 'glabimals': '/glabimals/', 'games': '/games/', 'arcade': '/games/',
-    'cv': '/cv/', 'resume': '/cv/', 'changelog': '/changelog/', 'secrets': '/secrets.html', 'vault': '/vault/',
+    'cv': '/cv/', 'resume': '/cv/', 'secrets': '/secrets.html', 'vault': '/vault/',
     'fireflies': '/glabimals/fireflies/', 'pet': '/pet/', 'adopt': '/pet/'
   };
   var PETS = {
@@ -69,7 +69,7 @@
       ].join('<br>'));
     },
     ls: function () {
-      print('about/  glabimals/  games/  cv/  changelog/  secrets.html  <span class="term-dim">vault/</span><br>about.txt  todo.txt  resume.pdf  secrets.txt');
+      print('about/  glabimals/  games/  cv/  secrets.html  <span class="term-dim">vault/</span><br>about.txt  todo.txt  resume.pdf  secrets.txt');
     },
     cd: function (a) {
       var k = (a[0] || '~').replace(/\/$/, '').replace(/^\//, '') || '/';

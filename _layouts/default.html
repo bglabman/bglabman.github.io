@@ -23,15 +23,14 @@
   <meta name="twitter:title" content="{{ page.title | default: site.name | escape }}">
   <meta name="twitter:description" content="{{ page_desc | escape }}">
   <meta name="twitter:image" content="{{ og_image }}">
-  <meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#17141d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1B1F16">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <script>
     // Set the theme before paint so there's no flash.
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'; } catch (e) { document.documentElement.dataset.theme = 'dark'; }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,12 +55,10 @@
       <span class="lv lv2">Ben Glabman</span>
       <span class="lv lv3">ben<b>.</b></span>
       <span class="lv lv4"><i>B</i></span>
-      <span class="lv lv5"><img data-glab alt="" width="108" height="108">ben</span>
       <span class="lv lv6">BEN</span>
       <span class="lv lv7">ben<em>glabman</em></span>
       <span class="lv lv8">Ben<svg viewBox="0 0 70 12" aria-hidden="true"><path d="M2 8 C 20 2, 40 12, 68 4"/></svg></span>
       <span class="lv lv9">ben<svg viewBox="0 0 54 10" aria-hidden="true"><path d="M1 6 Q 7.5 0 14 6 T 27 6 T 40 6 T 53 6"/></svg></span>
-      <span class="lv lv10"><img data-glab alt="" width="108" height="108"></span>
       <span class="lv lv11"><mark>ben</mark></span>
       <span class="lv lv12">b<span class="crook">e</span>n</span>
     </span></a>
@@ -81,7 +78,6 @@
   <footer class="site-footer">
     <a href="mailto:benglabman@gmail.com?subject=Hello%20from%20your%20website">benglabman@gmail.com</a>
     <a href="https://www.linkedin.com/in/benglabman/">LinkedIn</a>
-    <a href="/changelog/">Changelog</a>
     <span class="copyright"><button class="clicky term-open" type="button" aria-label="Open the terminal" onclick="Secrets.terminal && Secrets.terminal(true)">©</button> <button class="clicky archive-year" type="button" title="a simpler time" aria-label="2014, a simpler time">2014</button>–{{ 'now' | date: '%Y' }}</span>
     <a class="secret-count" href="/secrets.html" hidden></a>
   </footer>

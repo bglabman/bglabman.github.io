@@ -7,7 +7,8 @@ class: home
 <section class="hero">
   <h1><button class="clicky wave" type="button">Hi,</button> I’m <button class="clicky name" type="button">Ben</button><button class="clicky dot" type="button" aria-label="Full stop">.</button></h1>
 
-  <p class="lede">I grew up surfing in Newport Beach, I make music, and I build small, strange things on the internet. Most recently that’s <a href="/glabimals/">a game about pixel pets with problems</a>. Almost everything on this site is clickable, <button class="clicky" type="button" data-secret="selfaware" data-cycle="[&quot;including this sentence.&quot;, &quot;yes, this one.&quot;, &quot;okay, you can stop now.&quot;, &quot;fine, keep going. It’s your afternoon.&quot;]">including plenty that shouldn’t be.</button></p>
+  <p class="lede">I grew up in Newport Beach, CA, I <a href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a>, and I build stuff. Most recently: <a class="glab-caps" href="/glabimals/">GLABIMALS</a>.</p>
+  <p class="lede">Almost everything on this site is clickable, <button class="clicky" type="button" data-secret="selfaware" data-cycle="[&quot;yes, this one.&quot;, &quot;okay, you can stop now.&quot;, &quot;fine, keep going. It’s your afternoon.&quot;]">including this sentence.</button></p>
 
   <p class="welcome" aria-live="polite"><button class="clicky" type="button" id="welcome">Welcome to my website.</button></p>
 </section>
@@ -40,7 +41,7 @@ class: home
   });
 
   // Who is Ben, really?
-  var names = ['Ben', 'Benjamin', 'Benny', 'B. D. Glabman', 'Big B', 'Benji', 'the guy who made this', 'running out of names', 'Ben With Benefits', 'Benjamin Unbuttoned', 'Daddy', 'Benny G', 'Mr. Glabman', 'Your Favorite', 'Ben There, Undone That', 'Tall, Dark & Benjamin', 'Objectively Handsome', 'Ben'];
+  var names = ['Ben', 'Benjamin', 'Benny', 'B. D. Glabman', 'Big B', 'Benji', 'Ben With Benefits', 'Benjamin Unbuttoned', 'Daddy', 'Benny G', 'Mr. Glabman', 'Your Favorite', 'Ben There, Undone That', 'Tall, Dark & Benjamin', 'Objectively Handsome', 'the guy who made this', 'running out of names', 'Ben'];
   var nameEl = document.querySelector('.hero .name');
   var n = 0;
   nameEl.addEventListener('click', function () {

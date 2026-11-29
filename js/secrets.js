@@ -149,20 +149,15 @@
     nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     shh:        { name: 'Shh',                 where: 'Secrets',    hint: 'Secrets should be quiet. Tell the heading.' },
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
-    selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says plenty of things shouldn’t be clickable. Including that sentence?' },
+    selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says everything is clickable, including that sentence. Check.' },
     pat:        { name: 'Pat Policy',          where: 'Glabimals',  hint: 'The Glabimals page tells you to give them a pat. Read the fine print.' },
     sideways:   { name: 'Sideways',            where: 'Glabimals',  hint: 'The places strip says to scroll sideways. Argue with it.' },
     prize:      { name: 'Prize Counter',       where: 'Games',      hint: 'Every arcade has a prize counter. Ask the heading.' },
     insatiable: { name: 'Insatiable',          where: 'Games',      hint: 'Want more? Want more than that?' },
     technically:{ name: 'Technically',         where: 'Resume',     hint: 'It’s a resume. Technically. Press on that.' },
-    memory:     { name: 'Memory Lane',         where: 'Changelog',  hint: 'The changelog is “as best I can remember.” Jog its memory.' },
     locksmith:  { name: 'Locksmith',           where: 'Secrets',    hint: 'The Vault mention on the Secrets page says it’s locked. Is it?' },
     status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Change it.' },
     trespass:   { name: 'Trespasser',          where: 'The Vault',  hint: 'The Vault says it’s a restricted area. Negotiate.' },
-    changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
-    slither:    { name: 'Sssssecret',          where: 'Changelog',  hint: 'Version 1.2 added a snake. Where is it now?' },
-    lostpost:   { name: 'The Lost Post',       where: 'Changelog',  hint: 'The blog had zero posts. Allegedly.' },
-    monk:       { name: 'Monk Check',          where: 'Changelog',  hint: 'How is the monk doing these days?' },
     vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
     lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' },
     polished:   { name: 'Polished',            where: 'The Vault',  hint: 'Open the Vault. Then give the trophy a rub. (It’s gold-plated. Don’t tell anyone.)' },
@@ -707,7 +702,7 @@
       var day = new Date().getDay();
       if ((day === 0 || day === 6) && find('weekend')) setTimeout(function () { toast('Browsing personal websites on a weekend. Respect.'); }, 700);
     } catch (e) {}
-    var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/changelog/', '/secrets.html', '/vault/'];
+    var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/secrets.html', '/vault/'];
     try {
       var path = location.pathname.replace(/index\.html$/, '');
       var toured = JSON.parse(localStorage.getItem('bg-tour')) || [];
@@ -767,7 +762,7 @@
 
   function currentTheme() {
     if (root.dataset.theme) return root.dataset.theme;
-    return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
   function startBlackout() {
     blackout = document.createElement('div');
@@ -823,8 +818,6 @@
 
   var logo = document.querySelector('[data-logo]');
   if (logo) {
-    var glabs = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
-    logo.querySelectorAll('img[data-glab]').forEach(function (im) { im.src = '/assets/glab/' + glabs[Math.floor(Math.random() * glabs.length)] + '_1.png'; });
     var lvs = logo.querySelectorAll('.lv'), cur = 0, hovering = false;
     try { cur = (Number(sessionStorage.getItem('bg-logo')) || 0) % lvs.length; } catch (e) {}
     if (calm()) cur = Math.floor(Math.random() * lvs.length);
@@ -849,12 +842,79 @@
       hits++;
       if (hits < 5) {
         stage.style.transform = 'rotate(' + (hits % 2 ? -1 : 1) * hits * 6 + 'deg) translateY(' + hits * 2 + 'px)';
-      } else {
-        logo.classList.add('falling');
+      } else if (hits === 5) {
+        shatterLogo(logo);
         find('logo');
-        setTimeout(function () { toast('You broke the logo. It’ll be back when you reload.'); }, 900);
+        setTimeout(function () { toast('You broke the logo. All of them. It’ll be back when you reload.'); }, 1100);
       }
     });
+  }
+
+  /* Every logo breaks into its letters and pieces, and they all fall. */
+  function shatterLogo(logo) {
+    var stage = logo.querySelector('.logo-stage');
+    if (calm()) { logo.style.visibility = 'hidden'; return; }
+    var pieces = [];
+    logo.querySelectorAll('.lv').forEach(function (v) {
+      v.querySelectorAll('.lv4 i, svg').forEach(function (el) { pieces.push(el); });
+      v.querySelectorAll('mark').forEach(function (m) {
+        var r = m.getBoundingClientRect(), bar = document.createElement('span');
+        bar.className = 'shard-bar';
+        bar.style.cssText = 'position:fixed;left:' + r.left + 'px;top:' + (r.top + r.height * .58) + 'px;width:' + r.width + 'px;height:' + (r.height * .42) + 'px;background:' + getComputedStyle(document.documentElement).getPropertyValue('--pop');
+        document.body.appendChild(bar);
+        pieces.push(bar);
+      });
+      var walk = document.createTreeWalker(v, NodeFilter.SHOW_TEXT), texts = [];
+      while (walk.nextNode()) if (!walk.currentNode.parentNode.closest('.lv4 i') && walk.currentNode.textContent.trim()) texts.push(walk.currentNode);
+      texts.forEach(function (t) {
+        var frag = document.createDocumentFragment();
+        t.textContent.split('').forEach(function (ch) {
+          var sp = document.createElement('span');
+          sp.textContent = ch;
+          frag.appendChild(sp);
+          if (ch.trim()) pieces.push(sp);
+        });
+        t.parentNode.replaceChild(frag, t);
+      });
+    });
+    var floor = innerHeight;
+    pieces.forEach(function (el, i) {
+      var r = el.getBoundingClientRect();
+      var clone;
+      if (el.classList && el.classList.contains('shard-bar')) clone = el;
+      else {
+        clone = el.cloneNode(true);
+        var cs = getComputedStyle(el);
+        ['font', 'color', 'letterSpacing', 'background', 'borderRadius', 'display', 'placeItems', 'webkitTextStroke', 'textShadow', 'boxShadow', 'padding', 'fontStyle'].forEach(function (k) { try { clone.style[k] = cs[k]; } catch (e) {} });
+        if (el.tagName.toLowerCase() === 'svg') {
+          var src = el.querySelectorAll('path'), dst = clone.querySelectorAll('path');
+          src.forEach(function (pth, k) { var ps = getComputedStyle(pth); dst[k].setAttribute('stroke', ps.stroke); dst[k].setAttribute('stroke-width', ps.strokeWidth); dst[k].setAttribute('fill', 'none'); dst[k].setAttribute('stroke-linecap', 'round'); });
+        }
+        clone.style.position = 'fixed';
+        clone.style.left = r.left + 'px';
+        clone.style.top = r.top + 'px';
+        clone.style.width = r.width + 'px';
+        clone.style.height = r.height + 'px';
+        clone.style.margin = '0';
+        clone.style.opacity = '1';
+        clone.style.lineHeight = r.height + 'px';
+        document.body.appendChild(clone);
+      }
+      clone.classList.add('shard');
+      var drop = floor - r.bottom - Math.random() * 6;
+      var dx = (Math.random() * 2 - 1) * 160, rot = (Math.random() * 2 - 1) * 540;
+      var anim = clone.animate([
+        { transform: 'translate(0,0) rotate(0)' },
+        { transform: 'translate(' + dx * .4 + 'px,-' + (20 + Math.random() * 50) + 'px) rotate(' + rot * .2 + 'deg)', offset: .18 },
+        { transform: 'translate(' + dx + 'px,' + drop + 'px) rotate(' + rot + 'deg)', offset: .78 },
+        { transform: 'translate(' + dx * 1.05 + 'px,' + (drop - 14) + 'px) rotate(' + rot * 1.02 + 'deg)', offset: .88 },
+        { transform: 'translate(' + dx * 1.08 + 'px,' + drop + 'px) rotate(' + rot * 1.03 + 'deg)' }
+      ], { duration: 1300 + Math.random() * 700, delay: i * 18 + Math.random() * 120, easing: 'cubic-bezier(.45,.05,.55,.95)', fill: 'forwards' });
+      anim.finished.then(function () {
+        setTimeout(function () { clone.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' }).finished.then(function () { clone.remove(); }); }, 2600);
+      });
+    });
+    logo.style.visibility = 'hidden';
   }
 
   /* ---------- Footer: the archive, and the bottom of the page ---------- */
