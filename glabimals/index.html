@@ -128,6 +128,10 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
       petted[id] = true;
       if (Object.keys(petted).length === Object.keys(PETS).length) Secrets.find('pets');
       if (id === 'chomploot' && ++chomps === 3) chompTitle();
+      if (id === 'george' && n === 9) {
+        Secrets.popGlab('george', '✨ George has achieved enlightenment ✨', 9);
+        Secrets.find('george');
+      }
     });
   });
 
@@ -228,6 +232,7 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
   sound.addEventListener('click', function () {
     video.muted = !video.muted;
     sound.setAttribute('aria-pressed', String(!video.muted));
+    if (!video.muted) Secrets.find('audio');
     sound.firstChild.textContent = video.muted ? '🔇' : '🔊';
     if (video.paused) play();
   });

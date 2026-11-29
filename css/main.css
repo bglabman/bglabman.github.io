@@ -682,6 +682,27 @@ html.tier-3:not(.completionist) .logo span { background: linear-gradient(90deg, 
 .trophies button.t-name { font: 600 1.15rem var(--serif); color: var(--muted); letter-spacing: .2em; text-align: left; }
 .trophies button.t-name:hover { color: var(--accent); }
 
+/* Dance party */
+.dance-floor { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: flex; justify-content: center; gap: clamp(0px, 1vw, 10px); pointer-events: none; animation: glab-up .5s cubic-bezier(.3, 1.6, .5, 1); }
+.dance-floor img { width: clamp(34px, 9vw, 80px); height: auto; image-rendering: pixelated; animation: boogie .6s ease-in-out infinite alternate; }
+.dance-floor.leaving { animation: glab-down .6s ease-in forwards; }
+@keyframes boogie { from { transform: translateY(0) rotate(-8deg); } to { transform: translateY(-14px) rotate(8deg); } }
+body.dancing .page > * { animation: boogie .6s ease-in-out infinite alternate; }
+
+/* Disco */
+html.disco body { animation: disco 1s linear infinite; }
+@keyframes disco { from { filter: hue-rotate(0deg) saturate(1.6); } to { filter: hue-rotate(360deg) saturate(1.6); } }
+
+/* Matrix */
+.term-say { margin: .25rem 0 0; color: #d6ffd9; white-space: pre; }
+.matrix-rain { position: fixed; inset: 0; z-index: 79; pointer-events: none; background: #000; }
+
+/* Slithering snake (changelog) */
+.slither { position: fixed; bottom: 10px; left: -80px; z-index: 45; font-size: 40px; pointer-events: none; animation: slither-x 6s linear forwards; }
+.slither span { display: inline-block; animation: slither-y .5s ease-in-out infinite alternate; transform: scaleX(-1); }
+@keyframes slither-x { to { transform: translateX(calc(100vw + 160px)); } }
+@keyframes slither-y { from { transform: scaleX(-1) translateY(-6px) rotate(-6deg); } to { transform: scaleX(-1) translateY(6px) rotate(6deg); } }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */

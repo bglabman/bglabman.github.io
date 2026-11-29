@@ -25,7 +25,13 @@ class: home
 (function () {
   // "Hi," waves back.
   var wave = document.querySelector('.hero .wave');
+  var waves = 0;
   wave.addEventListener('click', function () {
+    if (++waves === 10) {
+      var names = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
+      Secrets.popGlab(names[Math.floor(Math.random() * names.length)], 'hi!! 👋', 9);
+      Secrets.find('waveback');
+    }
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     wave.animate([
       { transform: 'rotate(0)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-8deg)' },

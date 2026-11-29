@@ -13,7 +13,7 @@ class: resume
 
 <section class="cv-section">
   <h2>Objective</h2>
-  <p>To be read by you, specifically, right now. <span class="muted">(Achieved.)</span></p>
+  <p>To be read by you, specifically, right now. <button class="clicky muted achieved" type="button">(Achieved.)</button></p>
 </section>
 
 <section class="cv-section">
@@ -95,6 +95,14 @@ class: resume
         Secrets.find('skills');
       }
     });
+  });
+
+  var ach = document.querySelector('.achieved'), a = 0;
+  var levels = ['(Achieved.)', '(Over-achieved.)', '(Wildly over-achieved.)', '(We get it.)', '(Achievement unlocked.)'];
+  ach.addEventListener('click', function () {
+    a = Math.min(a + 1, levels.length - 1);
+    ach.textContent = levels[a];
+    if (a === levels.length - 1) Secrets.find('overachiever');
   });
 
   addEventListener('beforeprint', function () { Secrets.find('print'); });

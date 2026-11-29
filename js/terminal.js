@@ -130,6 +130,36 @@
     },
     glab: function () { print('Glab is not a command. It is a <b>lifestyle</b>.'); },
     coffee: function () { print('Error 418: I’m a teapot.'); },
+    glabsay: function (a) {
+      var names = Object.keys(PETS), who = names[Math.floor(Math.random() * names.length)];
+      if (a[0] && PETS[a[0].toLowerCase()]) who = a.shift().toLowerCase();
+      var text = a.join(' ') || 'say something, then.';
+      var line = new Array(Math.min(text.length, 48) + 3).join('-');
+      print('<pre class="term-say"> ' + line + '\n&lt; ' + esc(text) + ' &gt;\n ' + line + '\n   \\\n    \\</pre><img class="term-sprite" src="/assets/glab/' + who + '_2.png" alt="' + who + '" width="72" height="72">');
+      Secrets.find('glabsay');
+    },
+    matrix: function () {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) { print('Wake up, Neo. (Reduced motion is on, so the rain stays off.)'); Secrets.find('matrix'); return; }
+      toggle(false);
+      var c = document.createElement('canvas');
+      c.className = 'matrix-rain';
+      c.width = innerWidth; c.height = innerHeight;
+      document.body.appendChild(c);
+      var g = c.getContext('2d'), size = 16, cols = Math.ceil(c.width / size), drops = [];
+      for (var i = 0; i < cols; i++) drops[i] = Math.random() * -40;
+      var chars = 'GLABIMALS01アイウエオカキクケコ♥';
+      var iv = setInterval(function () {
+        g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, 0, c.width, c.height);
+        g.fillStyle = '#6dff7a'; g.font = size + 'px monospace';
+        for (var i = 0; i < cols; i++) {
+          g.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, drops[i] * size);
+          if (drops[i] * size > c.height && Math.random() > .975) drops[i] = 0;
+          drops[i]++;
+        }
+      }, 45);
+      setTimeout(function () { clearInterval(iv); c.remove(); Secrets.toast('There is no spoon. There is, however, a Glabimal.'); }, 4500);
+      Secrets.find('matrix');
+    },
     sl: function () {
       var train = [
         '      ====        ________                ___________',

@@ -27,6 +27,13 @@
     selectall:  { name: 'Select All',          where: 'Everywhere', hint: 'The keyboard shortcut for “all of it, please.”' },
     copycat:    { name: 'Copycat',             where: 'Everywhere', hint: 'Copy something. Anything.' },
     offline:    { name: 'Unplugged',           where: 'Everywhere', hint: 'Lose your internet connection while you’re here.' },
+    tabs:       { name: 'Tab Hoarder',         where: 'Everywhere', hint: 'Open this website in three tabs at once.' },
+    shrink:     { name: 'Shrink Ray',          where: 'Everywhere', hint: 'On a computer, squish the browser window as narrow as it goes.' },
+    dance:      { name: 'Dance Party',         where: 'Everywhere', hint: 'Type the thing you do at a party when the music is good.' },
+    rage:       { name: 'Rage Clicker',        where: 'Everywhere', hint: 'Click an empty part of the page. Angrily. Many times.' },
+    disco:      { name: 'Disco Inferno',       where: 'Everywhere', hint: 'Don’t pull the light cord. Hold it.' },
+    glabsay:    { name: 'Ventriloquist',       where: 'Everywhere', hint: 'In the terminal, make a Glabimal say something (glabsay).' },
+    matrix:     { name: 'Red Pill',            where: 'Everywhere', hint: 'In the terminal, ask to see the matrix.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
     // Home
     logo:       { name: 'Not Load-Bearing',    where: 'Home',       hint: 'The logo on the home page is held on with tape.' },
@@ -36,6 +43,7 @@
     idle:       { name: 'Patience',            where: 'Home',       hint: 'Do absolutely nothing on the home page.' },
     peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Look down.' },
     wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Poke the little one until it falls asleep. Then keep poking.' },
+    waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where did Ben grow up, again?' },
     quack:      { name: 'Go Ducks',            where: 'About',      hint: 'University of Oregon has a mascot.' },
@@ -44,6 +52,7 @@
     book:       { name: 'Bookworm',            where: 'About',      hint: 'Ben likes to read. Read what he likes to read.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
+    wander:     { name: 'Wanderlust',          where: 'About',      hint: 'Where exactly is “Elsewhere”?' },
     // Glabimals
     pets:       { name: 'Petted Them All',     where: 'Glabimals',  hint: 'Every Glabimal deserves a pat.' },
     chomp:      { name: 'Very Confusing',      where: 'Glabimals',  hint: 'Chomploot is a treasure chest. Treasure chests can be opened.' },
@@ -51,6 +60,8 @@
     quiz:       { name: 'Know Thyself',        where: 'Glabimals',  hint: 'Which Glabimal are you today?' },
     places:     { name: 'Went Everywhere',     where: 'Glabimals',  hint: 'Scroll the places all the way to the end.' },
     static:     { name: 'Test Pattern',        where: 'Glabimals',  hint: 'Glab TV has a channel below channel one.' },
+    george:     { name: 'Enlightenment',       where: 'Glabimals',  hint: 'Pet George. Keep petting George.' },
+    audio:      { name: 'Audiophile',          where: 'Glabimals',  hint: 'Glab TV has a sound button.' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s near the places.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
@@ -69,10 +80,13 @@
     hiring:     { name: 'Not Currently Hiring',where: 'Resume',     hint: 'Download the resume.' },
     skills:     { name: 'Skill Issue',         where: 'Resume',     hint: 'Skills can be improved with practice.' },
     print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
+    overachiever: { name: 'Overachiever',      where: 'Resume',     hint: 'The objective was achieved. Achieve it harder.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
+    ptooey:     { name: 'Ptooey',              where: 'Nowhere',    hint: 'Make Chomploot give back what it ate.' },
     nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     changelog:  { name: 'Patch Notes',         where: 'Changelog',  hint: 'Every changelog has a version nobody talks about.' },
+    slither:    { name: 'Sssssecret',          where: 'Changelog',  hint: 'Version 1.2 added a snake. Where is it now?' },
     vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
     lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' }
   };
@@ -230,19 +244,20 @@
   };
   var called = [];
   try { called = JSON.parse(localStorage.getItem('bg-called')) || []; } catch (e) {}
-  function popGlab(name) {
+  function popGlab(name, text, fr) {
     if (!document.body) return;
     var old = document.querySelector('.glab-pop'); if (old) old.remove();
     var el = document.createElement('div');
     el.className = 'glab-pop';
     el.innerHTML = '<span class="glab-pop-bubble"></span><img alt="" width="108" height="108">';
-    el.querySelector('img').src = '/assets/glab/' + name + '_2.png';
+    el.querySelector('img').src = '/assets/glab/' + name + '_' + (fr || 2) + '.png';
     el.querySelector('img').alt = name;
-    el.querySelector('.glab-pop-bubble').textContent = GLABS[name];
+    el.querySelector('.glab-pop-bubble').textContent = text || GLABS[name];
     el.style.left = (10 + Math.random() * 70) + '%';
     document.body.appendChild(el);
     setTimeout(function () { el.classList.add('leaving'); }, 2400);
     setTimeout(function () { el.remove(); }, 3100);
+    if (text) return;
     find('namecall');
     if (called.indexOf(name) === -1) {
       called.push(name);
@@ -252,6 +267,32 @@
     else if (called.length > 1 && !has('rollcall')) toast('Roll call: ' + called.length + '/9');
   }
   Object.keys(GLABS).forEach(function (n) { WORDS[n] = function () { popGlab(n); }; });
+  window.Secrets.popGlab = popGlab;
+
+  /* Type "dance". */
+  WORDS.dance = function () {
+    if (!document.body || document.querySelector('.dance-floor')) return;
+    var floor = document.createElement('div');
+    floor.className = 'dance-floor';
+    Object.keys(GLABS).forEach(function (n, i) {
+      var img = document.createElement('img');
+      img.src = '/assets/glab/' + n + '_1.png'; img.alt = ''; img.width = 108; img.height = 108;
+      img.style.animationDelay = (i * 0.08) + 's';
+      floor.appendChild(img);
+    });
+    document.body.appendChild(floor);
+    document.body.classList.add('dancing');
+    var t = 0, imgs = floor.querySelectorAll('img'), names = Object.keys(GLABS);
+    var iv = setInterval(function () {
+      t++;
+      imgs.forEach(function (img, i) { img.src = '/assets/glab/' + names[i] + '_' + (t % 2 ? 3 : 2) + '.png'; });
+    }, 300);
+    setTimeout(function () {
+      clearInterval(iv); floor.classList.add('leaving'); document.body.classList.remove('dancing');
+      setTimeout(function () { floor.remove(); }, 600);
+    }, 4200);
+    find('dance');
+  };
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && root.classList.contains('retro')) { setRetro(false); return; }
@@ -295,6 +336,38 @@
       if (find('night')) setTimeout(function () { toast('It’s late. The Glabimals are asleep. Shouldn’t you be?'); }, 700);
     }, 1500);
   }
+
+  /* ---------- Three tabs, a tiny window, and some anger ---------- */
+
+  try {
+    var me = Math.random().toString(36).slice(2), others = {};
+    var bc = new BroadcastChannel('bg-tabs');
+    bc.onmessage = function (e) {
+      if (!e.data || e.data.id === me) return;
+      others[e.data.id] = true;
+      if (e.data.type === 'hello') bc.postMessage({ type: 'here', id: me });
+      if (Object.keys(others).length >= 2 && find('tabs')) setTimeout(function () { toast('Three tabs of this website? I’m flattered.'); }, 600);
+    };
+    bc.postMessage({ type: 'hello', id: me });
+  } catch (e) {}
+
+  var widest = innerWidth;
+  addEventListener('resize', function () {
+    widest = Math.max(widest, innerWidth);
+    if (widest >= 900 && innerWidth <= 420 && find('shrink')) setTimeout(function () { toast('Honey, I shrunk the website.'); }, 500);
+  });
+
+  var rageClicks = [];
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a, button, input, label, select, textarea, canvas, video, .term, dialog')) return;
+    var now = Date.now();
+    rageClicks = rageClicks.filter(function (t) { return now - t < 2500; });
+    rageClicks.push(now);
+    if (rageClicks.length >= 8) {
+      rageClicks = [];
+      if (find('rage')) setTimeout(function () { toast('Everything okay? Do you want to talk about it?'); }, 600);
+    }
+  });
 
   /* ---------- Leave the tab, come back ---------- */
 
@@ -352,7 +425,19 @@
   }
 
   if (cord) {
+    var holdTimer, swallow = false;
+    cord.addEventListener('pointerdown', function () {
+      holdTimer = setTimeout(function () {
+        swallow = true;
+        root.classList.add('disco');
+        toast('🪩 <b>Disco mode.</b> You held the cord. What did you think would happen?');
+        find('disco');
+        setTimeout(function () { root.classList.remove('disco'); }, 5000);
+      }, 1500);
+    });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { cord.addEventListener(ev, function () { clearTimeout(holdTimer); }); });
     cord.addEventListener('click', function () {
+      if (swallow) { swallow = false; return; }
       cord.classList.remove('pulled'); void cord.offsetWidth; cord.classList.add('pulled');
       if (blackout) { endBlackout(); return; }
       var now = Date.now();

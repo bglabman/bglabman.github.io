@@ -13,9 +13,25 @@ class: lost
 <script>
 Secrets.find('lost');
 (function () {
-  var img = document.querySelector('.chewing'), open = false;
-  ['chomploot_1', 'chomploot_3'].forEach(function (n) { new Image().src = '/assets/glab/' + n + '.png'; });
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  setInterval(function () { open = !open; img.src = '/assets/glab/chomploot_' + (open ? 3 : 1) + '.png'; }, 280);
+  var img = document.querySelector('.chewing'), cap = document.querySelector('.lost-art figcaption'), open = false, spat = false, taps = 0;
+  ['chomploot_1', 'chomploot_3', 'chomploot_5'].forEach(function (n) { new Image().src = '/assets/glab/' + n + '.png'; });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(function () { if (spat) return; open = !open; img.src = '/assets/glab/chomploot_' + (open ? 3 : 1) + '.png'; }, 280);
+  }
+  img.style.cursor = 'pointer';
+  img.tabIndex = 0;
+  img.setAttribute('role', 'button');
+  img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
+  img.addEventListener('click', function () {
+    if (spat) return;
+    taps++;
+    if (taps < 5) { cap.textContent = ['*chomp* (hey!)', '*chomp chomp* (give it back)', '*CHOMP* (drop it)', '*…*'][taps - 1]; return; }
+    spat = true;
+    img.src = '/assets/glab/chomploot_5.png';
+    var pages = [['/about/', 'the About page'], ['/glabimals/', 'the Glabimals page'], ['/games/', 'the Arcade'], ['/changelog/', 'the Changelog'], ['/vault/', 'the Vault']];
+    var pick = pages[Math.floor(Math.random() * pages.length)];
+    cap.innerHTML = '*ptooey!* Chomploot spat out <a href="' + pick[0] + '">' + pick[1] + '</a>. Not the one you wanted, but still.';
+    Secrets.find('ptooey');
+  });
 })();
 </script>

@@ -9,6 +9,15 @@ class: changelog
 
 <ol class="versions">
   <li>
+    <p class="ver">v2.2 <span class="muted">· {{ 'now' | date: '%Y' }}</span></p>
+    <ul>
+      <li>Another 14 secrets. We’re past the point of reason now.</li>
+      <li>The Glabimals learned to dance. Nobody taught them. It just happened.</li>
+      <li>The light cord does something new if you’re patient with it.</li>
+      <li>Chomploot can now be convinced to give things back. Sometimes.</li>
+    </ul>
+  </li>
+  <li>
     <p class="ver">v2.1 <span class="muted">· {{ 'now' | date: '%Y' }}</span></p>
     <ul>
       <li>Added 14 more secrets, because 44 was clearly not enough.</li>
@@ -35,7 +44,7 @@ class: changelog
   </li>
   <li>
     <p class="ver">v1.2 <span class="muted">· 2019</span></p>
-    <ul><li>Added Snake. Signed it “Ben Glabman 2019 ©” like a painting.</li></ul>
+    <ul><li>Added <button class="clicky snake-word" type="button">Snake</button>. Signed it “Ben Glabman 2019 ©” like a painting.</li></ul>
   </li>
   <li>
     <p class="ver">v1.1</p>
@@ -59,6 +68,15 @@ class: changelog
 (function () {
   var t = document.querySelector('.secret-total');
   if (t) t.textContent = Secrets.total();
+  document.querySelector('.snake-word').addEventListener('click', function () {
+    if (document.querySelector('.slither')) return;
+    var sn = document.createElement('div');
+    sn.className = 'slither';
+    sn.innerHTML = '<span>🐍</span>';
+    document.body.appendChild(sn);
+    setTimeout(function () { sn.remove(); }, 6000);
+    Secrets.find('slither');
+  });
   var n = 0, v1 = document.getElementById('v1');
   v1.addEventListener('click', function () {
     if (++n === 3) {

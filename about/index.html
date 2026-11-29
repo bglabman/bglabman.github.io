@@ -17,7 +17,7 @@ class: about
   <p>If you have any questions, don’t hesitate to reach out.</p>
 </div>
 
-<h2 class="section-title">Elsewhere</h2>
+<h2 class="section-title"><button class="clicky elsewhere" type="button">Elsewhere</button></h2>
 <ul class="link-list">
   <li><a href="https://www.linkedin.com/in/benglabman/"><span>LinkedIn</span><span class="link-note">The professional one</span></a></li>
   <li><a href="https://www.worldsurfleague.com/athletes/15152/ben-glabman"><span>World Surf League</span><span class="link-note">The wet one</span></a></li>
@@ -133,6 +133,15 @@ class: about
 
   document.querySelectorAll('[data-gag]').forEach(function (el) {
     el.addEventListener('click', function () { gags[el.dataset.gag](el); });
+  });
+
+  // Where is Elsewhere?
+  var ew = document.querySelector('.elsewhere'), e = 0;
+  var places = ['Elsewhere', 'Somewhere else', 'Anywhere but here', 'Over there', 'Here, actually'];
+  ew.addEventListener('click', function () {
+    e = (e + 1) % places.length;
+    ew.textContent = places[e];
+    if (e === places.length - 1) Secrets.find('wander');
   });
 
   // Fact check.
