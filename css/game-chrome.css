@@ -105,3 +105,4 @@ body.arcade-page { display: block; overflow-x: hidden; }
 /* Things that only make sense with fingers. */
 @media not all and (pointer: coarse) { .touch-only { display: none !important; } }
 @media (pointer: coarse) { .keys-only { display: none !important; } }
+.arcade-btn:disabled { opacity: .5; cursor: not-allowed; transform: none; border-color: var(--line); }
