@@ -116,14 +116,42 @@
     save();
     toast('Secret found: <b>' + REGISTRY[id].name + '</b> · ' + count() + '/' + total());
     renderCount(true);
+    var m = MILESTONES[count()];
+    if (m) setTimeout(function () { toast('🔓 Unlocked: <b>' + m + '</b>'); }, 1200);
+    tiers();
+    if (root.classList.contains('tier-2')) sparkle();
     if (count() === total()) {
-      setTimeout(function () { toast('That’s all of them. I’m genuinely impressed. <b>Go outside.</b>'); }, 1500);
-      root.classList.add('completionist');
+      setTimeout(function () { toast('That’s all of them. I’m genuinely impressed. <b>Go outside.</b>'); }, 2600);
     }
     return true;
   }
 
-  function reset() { found = []; save(); renderCount(); }
+  // The site gets fancier the more you find.
+  var MILESTONES = { 5: 'the light cord got a tassel', 15: 'your secrets now come with confetti', 25: 'the logo learned to shimmer' };
+  function tiers() {
+    var n = count();
+    root.classList.toggle('tier-1', n >= 5);
+    root.classList.toggle('tier-2', n >= 15);
+    root.classList.toggle('tier-3', n >= 25);
+    root.classList.toggle('completionist', n === total());
+  }
+  function sparkle() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !document.body) return;
+    var s = document.createElement('div');
+    s.className = 'sparkle-burst';
+    for (var i = 0; i < 24; i++) {
+      var b = document.createElement('i');
+      b.style.setProperty('--dx', (Math.random() * 2 - 1) * 180 + 'px');
+      b.style.setProperty('--dy', (-Math.random() * 220 - 40) + 'px');
+      b.style.setProperty('--h', Math.floor(Math.random() * 360));
+      b.style.animationDelay = Math.random() * .15 + 's';
+      s.appendChild(b);
+    }
+    document.body.appendChild(s);
+    setTimeout(function () { s.remove(); }, 1600);
+  }
+
+  function reset() { found = []; save(); renderCount(); tiers(); }
 
   function hint() {
     var left = Object.keys(REGISTRY).filter(function (id) { return !has(id); });
@@ -134,7 +162,7 @@
 
   window.Secrets = { find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
 
-  if (count() === total()) root.classList.add('completionist');
+  tiers();
 
   function setRetro(on) {
     root.classList.toggle('retro', on);
