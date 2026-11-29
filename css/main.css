@@ -703,6 +703,25 @@ html.disco body { animation: disco 1s linear infinite; }
 @keyframes slither-x { to { transform: translateX(calc(100vw + 160px)); } }
 @keyframes slither-y { from { transform: scaleX(-1) translateY(-6px) rotate(-6deg); } to { transform: scaleX(-1) translateY(6px) rotate(6deg); } }
 
+/* Typed-word effects */
+.page.askew { transform: rotate(-1.5deg); transition: transform .4s ease; }
+.page.mirrored { transform: scaleX(-1); }
+html.comic body, html.comic h1, html.comic h2, html.comic h3, html.comic .lede { font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive !important; }
+.rainer { position: fixed; top: -40px; z-index: 56; pointer-events: none; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards; }
+.rainer.snowflake { color: #9fd3ff; text-shadow: 0 0 4px rgba(255,255,255,.8); }
+.rainer.heart { top: auto; bottom: -40px; color: #ff6b8b; animation-name: rise; }
+@keyframes fall { to { transform: translateY(calc(100vh + 80px)) rotate(240deg); } }
+@keyframes rise { to { transform: translateY(calc(-100vh - 80px)) scale(1.4); opacity: .2; } }
+.ghost { position: fixed; top: 30%; left: -80px; z-index: 57; font-size: 64px; pointer-events: none; animation: ghost 4s ease-in-out forwards; }
+@keyframes ghost { 0% { transform: translateX(0) translateY(0); opacity: 0; } 15% { opacity: .9; } 50% { transform: translateX(55vw) translateY(-40px); } 85% { opacity: .9; } 100% { transform: translateX(calc(100vw + 160px)) translateY(20px); opacity: 0; } }
+.nap { position: fixed; inset: 0; z-index: 85; background: rgba(8, 6, 14, .92); color: #cfc8e6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; font: italic 2rem var(--serif); }
+.nap span { display: inline-block; animation: float-up 2.4s ease-in-out infinite; opacity: .8; }
+.nap span:nth-child(2) { animation-delay: .5s; font-size: 2.6rem; }
+.nap span:nth-child(3) { animation-delay: 1s; font-size: 3.2rem; }
+.nap p { font: 500 .9rem var(--sans); margin-top: 2rem; color: #8f88a8; }
+.loot-item { font-size: 5rem; position: relative; }
+.tv-brand.clicky { margin-left: auto; }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */
