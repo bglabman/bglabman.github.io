@@ -452,6 +452,10 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 
 .g-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .g-hero h1 { font-size: clamp(3rem, 10vw, 6rem); }
+.g-hero .claw-head { margin-top: .75em; }
+.g-hero .claw-machine { padding-right: 0; }
+.g-hero .claw-rig { --chute: .5; right: -.5em; }
+.g-hero .prize-tray { margin: 0; }
 .g-hero-art { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .g-hero-art:hover { transform: rotate(-1deg) scale(1.02); }
 
@@ -509,9 +513,9 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .cl { display: inline-block; transform-origin: 50% 0; transition: color .2s; }
 .claw-machine:hover .cl { color: var(--accent); }
 .cl.won { visibility: hidden; }
-.claw-rig { position: absolute; left: 0; right: 0; top: -.55em; height: 0; pointer-events: none; }
+.claw-rig { --chute: 1; position: absolute; left: 0; right: 0; top: -.55em; height: 0; pointer-events: none; }
 .claw-rail { position: absolute; left: -.1em; right: 0; top: 0; height: .06em; min-height: 3px; border-radius: 99px; background: var(--line); }
-.claw-rail::after { content: ""; position: absolute; right: 0; top: 0; width: 1em; height: .9em; border: .05em solid var(--line); border-top: 0; border-radius: 0 0 .2em .2em; opacity: .8; }
+.claw-rail::after { content: ""; position: absolute; right: 0; top: 0; width: calc(var(--chute) * 1em); height: calc(var(--chute) * .9em); border: .05em solid var(--line); border-top: 0; border-radius: 0 0 .2em .2em; opacity: .8; }
 .claw { --rest: 0; position: absolute; left: 0; top: 0; width: 0; display: flex; flex-direction: column; align-items: center; }
 .claw-cable { width: .04em; min-width: 2px; height: .22em; background: var(--muted); }
 .claw-head-unit { position: relative; width: .42em; height: .2em; border-radius: .08em .08em .03em .03em; background: var(--accent); box-shadow: inset 0 -.04em 0 rgba(0,0,0,.25); }
