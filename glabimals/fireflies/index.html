@@ -1,626 +1,172 @@
 ---
 layout: default
 title: Firefly Night
-description: It’s dark in the Forest. You have a jar and 45 seconds. One of the fireflies is a queen.
+description: The Forest from Glabimals, after dark. Catch the fireflies, never the red one. Five nights, six rare fireflies.
 class: wide fireflies
 image: /assets/og/glabimals.png
 sitemap: false
 ---
 <style>
-  .ff { --night: #0c0d1f; --glow: #e3ff6e; --gold: #ffd24a; color: #efeadf; }
-  .ff-top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .75rem; }
-  .ff-top .kicker { margin: 0; }
-  .ff-top a { font-size: .95rem; color: var(--muted); }
-  .ff-stage { position: relative; width: min(100%, calc(72vh * 16 / 9)); margin: 0 auto; border-radius: 14px; overflow: hidden; background: var(--night); box-shadow: var(--shadow), 0 0 0 4px #1c1a33; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  .ff-canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; cursor: crosshair; }
-  .ff-canvas:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; border-radius: 14px; }
-  .ff-hud { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; padding: .6rem .75rem; pointer-events: none; font: 700 clamp(.8rem, 2.4vw, 1rem)/1.1 ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; letter-spacing: .04em; text-shadow: 0 2px 0 #000; }
-  .ff-hud > span { background: rgba(8, 8, 20, .6); padding: .35rem .55rem; border-radius: 6px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08); }
-  .ff-time.hurry { color: #ff8a5c; }
-  .ff-streak { color: var(--gold); }
-  .ff-streak:empty { display: none; }
-  .ff-say { position: absolute; left: 50%; bottom: .75rem; transform: translateX(-50%); width: max-content; max-width: calc(100% - 1.5rem); text-align: center; pointer-events: none; font: 600 clamp(.8rem, 2.4vw, .95rem)/1.3 var(--sans); background: rgba(8, 8, 20, .72); padding: .4rem .75rem; border-radius: 8px; opacity: 0; transition: opacity .3s; }
-  .ff-say.show { opacity: 1; }
-  .ff-floats { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .ff-float { position: absolute; transform: translate(-50%, -50%); font: 800 clamp(.75rem, 2.2vw, .95rem)/1 ui-monospace, Menlo, Consolas, monospace; color: var(--glow); text-shadow: 0 2px 0 #000; white-space: nowrap; animation: ff-rise .9s ease-out forwards; }
-  .ff-float.gold { color: var(--gold); font-size: clamp(1rem, 3vw, 1.3rem); }
-  .ff-float.miss { color: #9a97b8; font-weight: 600; }
-  @keyframes ff-rise { from { opacity: 1; translate: 0 0; } to { opacity: 0; translate: 0 -2.2em; } }
-
-  .ff-panel { position: absolute; inset: 0; display: grid; place-items: center; padding: 1rem; background: radial-gradient(ellipse at 50% 40%, rgba(12, 13, 31, .55), rgba(6, 6, 16, .88)); overflow-y: auto; }
-  .ff-card { max-width: 30rem; text-align: center; }
-  .ff-card .kicker { color: var(--glow); margin-bottom: .5rem; }
-  .ff-card h1, .ff-card h2 { color: #fff7d6; font-size: clamp(1.9rem, 6vw, 3.2rem); margin-bottom: .35em; text-shadow: 0 0 24px rgba(227, 255, 110, .35); }
-  .ff-card h2:focus { outline: none; }
-  .ff-card p { font-size: clamp(.92rem, 2.4vw, 1.05rem); line-height: 1.5; margin-bottom: .8em; color: #d9d4ea; }
-  .ff-card .ff-small { font-size: .85rem; color: #a7a3c2; }
-  .ff-btns { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: 1rem; }
-  .ff .store-btn { background: var(--glow); color: #14142a; }
-  .ff .store-btn:hover { background: #fff; color: #14142a; }
-  .ff .store-btn.ghost { background: transparent; color: #efeadf; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
-  .ff .store-btn.ghost:hover { background: rgba(255, 255, 255, .12); color: #fff; }
-  .ff-rank { font: 600 clamp(1.3rem, 4vw, 1.8rem)/1.1 var(--serif); color: var(--gold) !important; margin-bottom: .3em !important; }
-  .ff-score { font: 800 clamp(2.4rem, 9vw, 4rem)/1 ui-monospace, Menlo, Consolas, monospace; color: var(--glow) !important; margin: .1em 0 .2em !important; text-shadow: 0 0 18px rgba(227, 255, 110, .45); }
-  .ff-score small { display: block; margin-top: .4em; font-size: max(.3em, .72rem); color: #a7a3c2; letter-spacing: .08em; }
-  .ff-release { margin-top: 1rem; }
-  .ff-top-right { display: flex; gap: 1rem; align-items: baseline; }
-  .ff-sound { all: unset; cursor: pointer; font: 500 .95rem/1 var(--sans); color: var(--muted); }
-  .ff-sound:hover { color: var(--accent); }
-  .ff-sound:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-  .ff-below { text-align: center; margin-top: 1rem; font-size: .95rem; }
-  @media (max-width: 520px) {
-    .ff-stage { width: 100%; border-radius: 10px; }
-    .ff-card h1, .ff-card h2 { font-size: 1.7rem; }
-    .ff-card p { margin-bottom: .55em; }
-    .ff-end .kicker, .ff-release { display: none; }
-    .ff-btns { margin-top: .6rem; }
-  }
+.page.fireflies{padding-top:1rem;padding-bottom:1rem}
+.ff-t{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 1rem}
+.ff-t p{margin:0}
+#ffc{display:block;margin:.5rem auto;width:min(100%,calc((100vh - 12rem)*.5625));width:min(100%,calc((100svh - 12rem)*.5625));aspect-ratio:9/16;border-radius:12px;background:#080f1f;touch-action:none;user-select:none;-webkit-user-select:none}
 </style>
-
-<div class="ff">
-  <div class="ff-top">
-    <p class="kicker">Glabimals · The Forest · After dark</p>
-    <div class="ff-top-right">
-      <button class="ff-sound" type="button" aria-pressed="true">🔊 Blips</button>
-      <a href="/glabimals/">← Back to the daytime</a>
-    </div>
-  </div>
-
-  <div class="ff-stage">
-    <canvas class="ff-canvas" width="192" height="108" tabindex="-1" aria-label="A dark forest full of fireflies. Click or tap a firefly to catch it. With a keyboard, use the arrow keys to move the net and Space to swing."></canvas>
-    <div class="ff-floats" aria-hidden="true"></div>
-    <div class="ff-hud" aria-hidden="true">
-      <span class="ff-jar">JAR 0</span>
-      <span class="ff-streak"></span>
-      <span class="ff-time">0:45</span>
-    </div>
-    <p class="ff-say" aria-live="polite"></p>
-
-    <section class="ff-panel ff-start" aria-labelledby="ff-title">
-      <div class="ff-card">
-        <p class="kicker">A Glabimals side quest</p>
-        <h1 id="ff-title">Firefly Night</h1>
-        <p>It’s dark. The fireflies are out. You have one jar and 45 seconds.</p>
-        <p>Rumor has it one of them is a <b>queen</b>. She is bigger, she is golden, and she will not go quietly.</p>
-        <p class="ff-small">Click or tap to catch. Quick catches build a streak. Arrow keys and Space work too.</p>
-        <p class="ff-small ff-best-line" hidden></p>
-        <div class="ff-btns"><button class="store-btn ff-go" type="button">Open the jar</button></div>
-      </div>
-    </section>
-
-    <section class="ff-panel ff-end" aria-labelledby="ff-end-title" hidden>
-      <div class="ff-card">
-        <p class="kicker">Time’s up. Lids on.</p>
-        <h2 id="ff-end-title" tabindex="-1">You are a…</h2>
-        <p class="ff-rank"></p>
-        <p class="ff-score"></p>
-        <p class="ff-blurb"></p>
-        <p class="ff-small ff-queen-line"></p>
-        <p class="ff-small ff-best-end"></p>
-        <div class="ff-btns">
-          <button class="store-btn ff-again" type="button">Again. Faster.</button>
-          <a class="store-btn ghost" href="{{ site.glabimals_app_store }}">Catch them in the real game <span aria-hidden="true">↗</span></a>
-        </div>
-        <p class="ff-small ff-release">All fireflies were released at the end of the round. They said thanks. One of them said something rude.</p>
-      </div>
-    </section>
-  </div>
-
-  <p class="ff-below muted">The real Forest is in <a href="{{ site.glabimals_app_store }}">Glabimals</a>, along with 35+ other places and a bush named George.</p>
-</div>
-
+<div class="ff-t"><p class="kicker">Glabimals · The Forest · After dark</p><a href="/glabimals/">← Back to the daytime</a></div>
+<canvas id="ffc" width="720" height="1280" aria-label="The Forest at night. Tap or drag to catch fireflies, never the red ones."></canvas>
+<p class="muted" style="text-align:center">The whole Forest is in <a href="{{ site.glabimals_app_store }}">Glabimals on the App Store</a>.</p>
 <script>
-(function () {
-  'use strict';
-
-  /* ---------- Setup ---------- */
-  var ROUND = 45, JAR_GOAL = 50, QUEEN_POINTS = 25, BEST_KEY = 'bg-fireflies-best', SOUND_KEY = 'bg-fireflies-sound';
-  var params = new URLSearchParams(location.search);
-  var FORCE_QUEEN = params.get('queen') === '1';
-
-  var stage = document.querySelector('.ff-stage');
-  var canvas = document.querySelector('.ff-canvas');
-  var ctx = canvas.getContext('2d');
-  var floats = document.querySelector('.ff-floats');
-  var hudJar = document.querySelector('.ff-jar');
-  var hudTime = document.querySelector('.ff-time');
-  var hudStreak = document.querySelector('.ff-streak');
-  var say = document.querySelector('.ff-say');
-  var startPanel = document.querySelector('.ff-start');
-  var endPanel = document.querySelector('.ff-end');
-  var soundBtn = document.querySelector('.ff-sound');
-
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var W = 192, H = 108, bg;
-
-  function store(k, v) {
-    try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; }
-  }
-  var best = parseInt(store(BEST_KEY), 10) || 0;
-
-  // Someone followed the stray firefly here. Good instincts.
-  Secrets.find('firefly');
-
-  // Wide screens get a wide forest, phones get a tall one.
-  function size() {
-    var w = stage.clientWidth || 360;
-    var tall = w < 600 && window.innerHeight > window.innerWidth;
-    W = tall ? 150 : 192;
-    H = tall ? 186 : 108;
-    canvas.width = W; canvas.height = H;
-    ctx.imageSmoothingEnabled = false;
-    bg = paintBackground();
-  }
-
-  /* ---------- Tiny seeded random, so the forest doesn't rearrange itself ---------- */
-  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
-  function rand(a, b) { return a + Math.random() * (b - a); }
-  function px(c, x, y, w, h, color) { c.fillStyle = color; c.fillRect(Math.round(x), Math.round(y), w || 1, h || 1); }
-  // A chunky pixel circle of light: one row at a time, like it's 1991.
-  function glow(x, y, r, alpha, color) {
-    ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.globalCompositeOperation = 'lighter';
-    for (var dy = -r; dy <= r; dy++) {
-      var hw = Math.round(Math.sqrt(r * r - dy * dy + r * .6));
-      ctx.fillRect(Math.round(x) - hw, Math.round(y) + dy, hw * 2 + 1, 1);
-    }
-    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-  }
-
-  var stars = [];
-  function paintBackground() {
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d'), r = rng(42);
-    // Sky in chunky bands, like a cheap sunset that gave up.
-    var bands = ['#090a1c', '#0c0e24', '#10122c', '#141735', '#18193b', '#1c1c40'];
-    var bh = Math.ceil(H * 0.75 / bands.length);
-    bands.forEach(function (col, i) { px(g, 0, i * bh, W, bh + 1, col); });
-    // Dither between bands.
-    for (var i = 1; i < bands.length; i++) for (var x = (i % 2); x < W; x += 2) px(g, x, i * bh - 1, 1, 1, bands[i]);
-    // Stars.
-    stars = [];
-    for (var s = 0; s < W * H / 140; s++) {
-      var sx = r() * W | 0, sy = r() * H * 0.6 | 0;
-      stars.push({ x: sx, y: sy, p: r() * 6.28, b: r() > .85 });
-      px(g, sx, sy, 1, 1, r() > .7 ? '#8d8fc4' : '#4b4d82');
-    }
-    // Moon, with a bite out of it (Chomploot was here).
-    var mx = Math.round(W * 0.8), my = Math.round(H * 0.16), mr = Math.max(6, Math.round(Math.min(W, H) * 0.07));
-    for (var yy = -mr; yy <= mr; yy++) for (var xx = -mr; xx <= mr; xx++) {
-      if (xx * xx + yy * yy <= mr * mr && (xx - mr * .7) * (xx - mr * .7) + (yy + mr * .3) * (yy + mr * .3) > (mr * .45) * (mr * .45)) px(g, mx + xx, my + yy, 1, 1, '#f4eebd');
-    }
-    px(g, mx - 2, my + 1, 2, 1, '#d9d29e'); px(g, mx + 1, my - 3, 1, 1, '#d9d29e');
-    // Tree lines: far, then near.
-    function trees(base, hMin, hMax, col, step) {
-      var x = -4;
-      while (x < W + 4) {
-        var th = hMin + r() * (hMax - hMin), tw = step + (r() * step | 0);
-        for (var k = 0; k < th; k++) {
-          var half = Math.max(1, Math.round((k / th) * tw / 2));
-          px(g, x + tw / 2 - half, base - th + k, half * 2, 1, col);
-        }
-        px(g, x + tw / 2 - 1, base - 2, 2, H - base + 2, col);
-        x += tw - 2 - (r() * 3 | 0);
-      }
-      px(g, 0, base, W, H - base, col);
-    }
-    trees(Math.round(H * 0.78), H * 0.22, H * 0.4, '#11132a', 9);
-    trees(Math.round(H * 0.86), H * 0.18, H * 0.34, '#0a0b1b', 13);
-    // Grass with tufts.
-    var gy = Math.round(H * 0.9);
-    px(g, 0, gy, W, H - gy, '#070814');
-    for (var t = 0; t < W; t += 2) if (r() > .45) px(g, t, gy - 1 - (r() * 3 | 0), 1, 3, '#0d1224');
-    // A small mushroom, because there's always a small mushroom.
-    var mux = Math.round(W * 0.12);
-    px(g, mux, gy - 4, 1, 4, '#2a2a44'); px(g, mux - 2, gy - 6, 5, 2, '#5b2238'); px(g, mux - 1, gy - 6, 1, 1, '#a0526a');
-    return c;
-  }
-
-  /* ---------- The jar ---------- */
-  var jar = { x: 0, y: 0, w: 0, h: 0, motes: [] };
-  function placeJar() {
-    jar.w = Math.round(Math.max(14, W * 0.085)); jar.h = Math.round(jar.w * 1.35);
-    jar.x = W - jar.w - 6; jar.y = H - jar.h - 3;
-  }
-  function drawJar(t) {
-    var x = jar.x, y = jar.y, w = jar.w, h = jar.h;
-    var fill = Math.min(1, score / 90), lit = Math.round((h - 5) * fill);
-    if (lit > 0) {
-      glow(x + w / 2, y + h - lit / 2 - 1, Math.round(Math.max(w, lit) / 2 + 3), .1 + .04 * Math.sin(t * 3), '#e3ff6e');
-      ctx.globalAlpha = .35;
-      px(ctx, x + 1, y + h - lit - 1, w - 2, lit, '#b8e04a');
-      ctx.globalAlpha = 1;
-    }
-    // Glass.
-    ctx.globalAlpha = .55;
-    px(ctx, x, y + 3, 1, h - 3, '#a9c4e0'); px(ctx, x + w - 1, y + 3, 1, h - 3, '#a9c4e0');
-    px(ctx, x + 1, y + h - 1, w - 2, 1, '#a9c4e0'); px(ctx, x + 1, y + 2, 1, 1, '#a9c4e0'); px(ctx, x + w - 2, y + 2, 1, 1, '#a9c4e0');
-    px(ctx, x + 2, y + 5, 1, Math.max(2, h - 10), '#ffffff');
-    ctx.globalAlpha = 1;
-    // Lid.
-    px(ctx, x + 1, y, w - 2, 2, '#8a6b3e'); px(ctx, x + 2, y, w - 4, 1, '#b48d54');
-    // Little guys inside.
-    jar.motes.forEach(function (m) {
-      var on = reduce.matches ? 1 : (Math.sin(t * m.s + m.p) > -.3 ? 1 : .25);
-      ctx.globalAlpha = on;
-      px(ctx, x + 2 + m.x * (w - 4), y + 4 + m.y * (h - 6), 1, 1, m.q ? '#ffd24a' : '#e3ff6e');
-    });
-    ctx.globalAlpha = 1;
-  }
-
-  /* ---------- Fireflies ---------- */
-  var flies = [], queen = null, trail = [], bursts = [];
-
-  function spawnFly(fromEdge) {
-    var f = {
-      x: fromEdge ? (Math.random() < .5 ? -4 : W + 4) : rand(10, W - 10),
-      y: rand(H * 0.12, H * 0.82),
-      a: rand(0, 6.28), spd: rand(10, 20), turn: rand(.6, 1.6),
-      blink: rand(1.8, 3.6), phase: rand(0, 6), wob: rand(0, 6.28)
-    };
-    if (fromEdge) f.a = f.x < 0 ? rand(-.6, .6) : Math.PI + rand(-.6, .6);
-    flies.push(f);
-  }
-  function litness(f, t) {
-    if (reduce.matches) return .55 + .45 * Math.sin((t + f.phase) * 1.2);
-    var c = ((t + f.phase) % f.blink) / f.blink;
-    return c < .62 ? 1 : c < .7 ? .4 : .08;
-  }
-  function wander(f, dt, t, speedMul) {
-    f.a += Math.sin(t * f.turn + f.wob) * dt * 1.6;
-    var s = f.spd * speedMul;
-    f.x += Math.cos(f.a) * s * dt;
-    f.y += Math.sin(f.a) * s * dt * .7;
-    // Stay in the forest, mostly.
-    var top = H * .08, bot = H * .86;
-    if (f.y < top) { f.y = top; f.a = Math.abs(f.a); }
-    if (f.y > bot) { f.y = bot; f.a = -Math.abs(f.a); }
-    if (f.x < 4 && Math.cos(f.a) < 0) f.a = Math.PI - f.a;
-    if (f.x > W - 4 && Math.cos(f.a) > 0) f.a = Math.PI - f.a;
-  }
-  function drawFly(f, t) {
-    var l = litness(f, t), x = Math.round(f.x), y = Math.round(f.y);
-    if (l > .3) {
-      glow(x, y, 4, .2 * l, '#e3ff6e');
-      glow(x, y, 2, .5 * l, '#e3ff6e');
-    }
-    px(ctx, x - 1, y - 1, 2, 1, '#2b2a3f');                               // body
-    var flap = reduce.matches ? 0 : (Math.sin(t * 30 + f.wob) > 0 ? 1 : 0);
-    px(ctx, x - 1 + flap, y - 2, 1, 1, '#5d5a7a');                         // wing
-    px(ctx, x, y, 1, 1, l > .3 ? '#fbffd0' : '#3a3d2a');                   // butt (scientific term)
-  }
-
-  function spawnQueen() {
-    queen = { x: Math.random() < .5 ? -6 : W + 6, y: rand(H * .25, H * .6), a: 0, spd: 22, dash: 0, dashA: 0, cool: 0, juke: 1.2, tired: 1, life: 11, leaving: false, wob: rand(0, 6) };
-    queen.a = queen.x < 0 ? 0 : Math.PI;
-    queenSeen = true;
-    tell('👑 The Queen has entered the forest. Act natural.', 2600);
-    blipSeq([880, 1175], .07, 'triangle');
-  }
-  function dodge(fromX, fromY, strength) {
-    if (!queen || queen.cool > 0 || queen.leaving) return false;
-    var a = Math.atan2(queen.y - fromY, queen.x - fromX) + rand(-.7, .7);
-    queen.dashA = a; queen.dash = .32 * queen.tired * strength; queen.cool = .75;
-    queen.tired = Math.max(.45, queen.tired * .88);   // royalty gets winded too
-    queenDodges++;
-    return true;
-  }
-  function updateQueen(dt, t) {
-    var q = queen;
-    q.life -= dt; q.cool -= dt; q.juke -= dt;
-    if (q.life <= 0 && !q.leaving) {
-      q.leaving = true;
-      q.a = q.x < W / 2 ? Math.PI : 0;
-      tell('The Queen has left. She had a thing.', 2400);
-    }
-    if (q.dash > 0) {
-      q.dash -= dt;
-      var ds = (reduce.matches ? 85 : 135);
-      q.x += Math.cos(q.dashA) * ds * dt; q.y += Math.sin(q.dashA) * ds * dt;
-      q.a = q.dashA;
-    } else {
-      if (!q.leaving) q.a += Math.sin(t * 1.3 + q.wob) * dt * 2;
-      q.x += Math.cos(q.a) * q.spd * dt; q.y += Math.sin(q.a) * q.spd * dt * .6;
-      if (q.juke <= 0 && !q.leaving) { q.juke = rand(1, 1.8); q.a += rand(-1.5, 1.5); }
-    }
-    if (!q.leaving) {
-      if (q.x < 8) { q.x = 8; q.a = Math.PI - q.a; q.dashA = Math.PI - q.dashA; }
-      if (q.x > W - 8) { q.x = W - 8; q.a = Math.PI - q.a; q.dashA = Math.PI - q.dashA; }
-    }
-    if (q.y < H * .1) { q.y = H * .1; q.a = Math.abs(q.a); q.dashA = Math.abs(q.dashA); }
-    if (q.y > H * .8) { q.y = H * .8; q.a = -Math.abs(q.a); q.dashA = -Math.abs(q.dashA); }
-    // Mouse users: she can feel you coming.
-    if (pointer.on && !q.leaving && Math.hypot(pointer.x - q.x, pointer.y - q.y) < 22) dodge(pointer.x, pointer.y, 1);
-    if (q.leaving && (q.x < -12 || q.x > W + 12)) queen = null;
-    if (!reduce.matches && Math.random() < dt * 14) trail.push({ x: q.x + rand(-4, 4), y: q.y + rand(-3, 4), life: .6 });
-  }
-  function drawQueen(t) {
-    var q = queen, x = Math.round(q.x), y = Math.round(q.y);
-    var pulse = reduce.matches ? 1 : .8 + .2 * Math.sin(t * 6);
-    glow(x, y, 8, .12 * pulse, '#ffd24a');
-    glow(x, y, 5, .2 * pulse, '#ffd24a');
-    glow(x, y + 1, 3, .45 * pulse, '#ffe27a');
-    var flap = reduce.matches ? 0 : (Math.sin(t * 26) > 0 ? 1 : 0);
-    px(ctx, x - 4, y - 3 - flap, 3, 2, '#c9c4e8'); px(ctx, x + 2, y - 3 - flap, 3, 2, '#c9c4e8');   // wings
-    px(ctx, x - 2, y - 2, 4, 3, '#5a3d12');                                                       // body
-    px(ctx, x - 2, y + 1, 4, 3, '#fff2a8'); px(ctx, x - 1, y + 2, 2, 1, '#ffffff');               // royal glow-butt
-    // Crown: base, three points, one ruby.
-    px(ctx, x - 3, y - 4, 6, 1, '#ffd24a');
-    px(ctx, x - 3, y - 6, 1, 2, '#ffd24a'); px(ctx, x - 1, y - 7, 2, 3, '#ffd24a'); px(ctx, x + 2, y - 6, 1, 2, '#ffd24a');
-    px(ctx, x - 1, y - 5, 1, 1, '#e0304e');
-    px(ctx, x - 1, y - 1, 1, 1, '#ffffff');                                                       // a haughty eye
-  }
-
-  /* ---------- Round state ---------- */
-  var state = 'idle', timeLeft = ROUND, score = 0, caught = 0, streak = 0, lastCatch = -9, clock = 0;
-  var queenAt = -1, queenSeen = false, queenCaught = false, queenDodges = 0, whiffs = 0, jarAnnounced = false;
-  var pointer = { x: 0, y: 0, on: false };
-  var net = { x: 0, y: 0, show: false, swing: 0 };
-  var keys = {};
-
-  function reset() {
-    size(); placeJar();
-    flies = []; trail = []; bursts = []; queen = null; jar.motes = [];
-    for (var i = 0; i < 7; i++) spawnFly(false);
-  }
-
-  function start() {
-    unlockAudio();
-    reset();
-    state = 'play'; timeLeft = ROUND; score = 0; caught = 0; streak = 0; lastCatch = -9;
-    queenSeen = false; queenCaught = false; queenDodges = 0; whiffs = 0; jarAnnounced = false;
-    queenAt = FORCE_QUEEN ? ROUND - 2 : (Math.random() < .4 ? rand(10, 32) : -1);
-    net.x = W / 2; net.y = H / 2;
-    startPanel.hidden = true; endPanel.hidden = true;
-    canvas.tabIndex = 0; canvas.focus({ preventScroll: true });
-    hud();
-    tell(pick(['Go go go.', 'Quietly now.', 'They can smell fear. Probably.']), 1500);
-  }
-
-  function end() {
-    state = 'over';
-    canvas.tabIndex = -1;
-    var newBest = score > best;
-    if (newBest) { best = score; store(BEST_KEY, String(best)); }
-    var r = rank(score);
-    endPanel.querySelector('.ff-rank').textContent = r[0];
-    endPanel.querySelector('.ff-score').innerHTML = score + ' <small>' + (score === 1 ? 'POINT' : 'POINTS') + ' · ' + caught + ' CAUGHT</small>';
-    endPanel.querySelector('.ff-blurb').textContent = r[1];
-    endPanel.querySelector('.ff-queen-line').textContent =
-      queenCaught ? '👑 You caught the Queen. She has asked to speak to your manager.' :
-      queenSeen ? '👑 The Queen dodged you ' + queenDodges + ' time' + (queenDodges === 1 ? '' : 's') + '. She’s telling everyone.' :
-      'The Queen didn’t show up this time. She does that.';
-    endPanel.querySelector('.ff-best-end').textContent = newBest && score > 0 ? 'New best! The jar will remember this.' : 'Your best: ' + best + '.';
-    endPanel.hidden = false;
-    endPanel.querySelector('h2').focus({ preventScroll: true });
-    hudStreak.textContent = '';
-    blipSeq([784, 659, 523, 392], .09, 'square');
-  }
-
-  var RANKS = [
-    [100, 'Royal Jar Keeper', 'The jar is so bright the moon asked you to turn it down. The fireflies have started paying taxes to you.'],
-    [75, 'Lantern Baron', 'You could read a book by this jar. You should, actually. Ben likes books.'],
-    [50, 'Senior Bug Wrangler', 'A genuinely full jar. Structurally full. The lid is making a noise.'],
-    [30, 'Professional Glow-Getter', 'Good jar. Solid jar. The kind of jar you show your friends, who say “oh, nice jar.”'],
-    [10, 'Assistant to the Regional Jar Manager', 'The jar is glowing faintly, like a nightlight that’s trying its best.'],
-    [1, 'Firefly Intern', 'You caught a few. The fireflies have filed a report describing you as “mostly harmless.”'],
-    [0, 'Firefly Intern', 'Zero. You have a jar of air. It’s very clean air, to be fair.']
-  ];
-  function rank(s) { for (var i = 0; i < RANKS.length; i++) if (s >= RANKS[i][0]) return RANKS[i].slice(1); }
-
-  function hud() {
-    hudJar.textContent = 'JAR ' + score;
-    var s = Math.max(0, Math.ceil(timeLeft));
-    hudTime.textContent = '0:' + String(s).padStart(2, '0');
-    hudTime.classList.toggle('hurry', state === 'play' && s <= 10);
-    hudStreak.textContent = streak >= 3 ? 'STREAK ×' + mult() : '';
-  }
-  function mult() { return streak >= 15 ? 3 : streak >= 5 ? 2 : 1; }
-
-  var sayTimer;
-  function tell(text, ms) {
-    say.textContent = text; say.classList.add('show');
-    clearTimeout(sayTimer); sayTimer = setTimeout(function () { say.classList.remove('show'); }, ms || 1800);
-  }
-  function floatText(x, y, text, cls) {
-    var el = document.createElement('span');
-    el.className = 'ff-float' + (cls ? ' ' + cls : '');
-    el.textContent = text;
-    el.style.left = (x / W * 100) + '%'; el.style.top = (y / H * 100) + '%';
-    floats.appendChild(el);
-    setTimeout(function () { el.remove(); }, 950);
-  }
-  function pick(a) { return a[Math.random() * a.length | 0]; }
-
-  /* ---------- Catching ---------- */
-  function addScore(n) {
-    score += n;
-    if (score >= JAR_GOAL && !jarAnnounced) {
-      jarAnnounced = true;
-      tell('The jar is full. Like, structurally. Keep going anyway.', 2400);
-      Secrets.find('jar');
-    }
-  }
-  function swing(x, y) {
-    if (state !== 'play') return;
-    net.swing = .18;
-    // The Queen first. She insists.
-    if (queen && !queen.leaving) {
-      var dq = Math.hypot(x - queen.x, y - queen.y);
-      if (dq < 9) return catchQueen();
-      if (dq < 26 && dodge(x, y, 1.3)) {
-        floatText(queen.x, queen.y - 8, pick(['how dare you', 'denied', 'not today', 'peasant']), 'miss');
-        blip(330, .06, 'triangle');
-      }
-    }
-    var bestI = -1, bestD = 11;
-    for (var i = 0; i < flies.length; i++) {
-      var d = Math.hypot(x - flies[i].x, y - flies[i].y);
-      if (d < bestD) { bestD = d; bestI = i; }
-    }
-    if (bestI < 0) {
-      streak = 0; whiffs++; hud();
-      if (whiffs % 3 === 1) floatText(x, y, pick(['whiff', 'that was air', 'nope', 'the air is free', 'swing and a miss']), 'miss');
-      blip(150, .05, 'triangle');
-      return;
-    }
-    var f = flies.splice(bestI, 1)[0];
-    streak = clock - lastCatch < 1.2 ? streak + 1 : 1;
-    lastCatch = clock;
-    var pts = mult();
-    addScore(pts); caught++;
-    floatText(f.x, f.y - 5, '+' + pts + (streak === 5 ? ' ×2!' : streak === 15 ? ' ×3!!' : ''));
-    toJar(f.x, f.y, false);
-    blip(520 * Math.pow(1.06, Math.min(streak, 12)), .07, 'square');
-    setTimeout(function () { if (state === 'play') spawnFly(true); }, rand(500, 1400));
-    hud();
-  }
-  function catchQueen() {
-    var q = queen; queen = null; queenCaught = true;
-    addScore(QUEEN_POINTS); caught++;
-    floatText(q.x, q.y - 8, '+' + QUEEN_POINTS + ' 👑', 'gold');
-    toJar(q.x, q.y, true);
-    for (var i = 0; i < 24; i++) bursts.push({ x: q.x, y: q.y, vx: rand(-40, 40), vy: rand(-45, 25), life: rand(.4, .9) });
-    tell('You caught the Queen. She is furious. She is also in a jar.', 2800);
-    blipSeq([523, 659, 784, 1047, 1319], .08, 'square');
-    Secrets.find('queen');
-    hud();
-  }
-  function toJar(x, y, isQueen) {
-    trail.push({ x: x, y: y, life: 1, fly: true, q: isQueen, sx: x, sy: y, t: 0 });
-    for (var i = 0; i < 6; i++) bursts.push({ x: x, y: y, vx: rand(-25, 25), vy: rand(-25, 15), life: rand(.2, .45), c: isQueen ? '#ffd24a' : '#e3ff6e' });
-  }
-
-  /* ---------- Loop ---------- */
-  var last = performance.now();
-  function frame(now) {
-    var dt = Math.min(.05, (now - last) / 1000); last = now;
-    clock += dt;
-    var t = clock;
-    var calm = reduce.matches ? .55 : 1;
-
-    if (state === 'play') {
-      timeLeft -= dt;
-      if (queenAt > 0 && timeLeft <= queenAt && !queenSeen) spawnQueen();
-      if (streak && clock - lastCatch > 1.2) { streak = 0; }
-      if (timeLeft <= 0) { timeLeft = 0; hud(); end(); }
-      else if (Math.ceil(timeLeft) !== Math.ceil(timeLeft + dt)) hud();
-      // Keyboard net.
-      var kx = (keys.ArrowRight || keys.d ? 1 : 0) - (keys.ArrowLeft || keys.a ? 1 : 0);
-      var ky = (keys.ArrowDown || keys.s ? 1 : 0) - (keys.ArrowUp || keys.w ? 1 : 0);
-      if (kx || ky) { net.show = true; net.x = Math.max(2, Math.min(W - 2, net.x + kx * 75 * dt)); net.y = Math.max(2, Math.min(H - 2, net.y + ky * 75 * dt)); }
-    }
-    net.swing = Math.max(0, net.swing - dt);
-
-    flies.forEach(function (f) { wander(f, dt, t, calm); });
-    if (queen) updateQueen(dt, t);
-
-    // Draw.
-    ctx.drawImage(bg, 0, 0);
-    if (!reduce.matches) stars.forEach(function (s) { if (s.b && Math.sin(t * 2 + s.p) > .7) px(ctx, s.x, s.y, 1, 1, '#e9e8ff'); });
-    flies.forEach(function (f) { drawFly(f, t); });
-    trail = trail.filter(function (p) {
-      if (p.fly) {
-        p.t += dt * 1.8;
-        var k = Math.min(1, p.t), tx = jar.x + jar.w / 2, ty = jar.y + jar.h / 2;
-        p.x = p.sx + (tx - p.sx) * k; p.y = p.sy + (ty - p.sy) * k - Math.sin(k * Math.PI) * 18;
-        px(ctx, p.x, p.y, 2, 2, p.q ? '#ffd24a' : '#f2ff9e');
-        if (k >= 1) { if (jar.motes.length < 40) jar.motes.push({ x: Math.random(), y: .3 + Math.random() * .7, s: rand(2, 5), p: rand(0, 6), q: p.q }); return false; }
-        return true;
-      }
-      p.life -= dt;
-      ctx.globalAlpha = Math.max(0, p.life); px(ctx, p.x, p.y, 1, 1, '#ffe27a'); ctx.globalAlpha = 1;
-      return p.life > 0;
-    });
-    if (queen) drawQueen(t);
-    bursts = bursts.filter(function (b) {
-      b.life -= dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += 60 * dt;
-      ctx.globalAlpha = Math.max(0, Math.min(1, b.life * 2)); px(ctx, b.x, b.y, 1, 1, b.c || '#ffd24a'); ctx.globalAlpha = 1;
-      return b.life > 0;
-    });
-    drawJar(t);
-    if (state === 'play' && net.show) drawNet();
-    requestAnimationFrame(frame);
-  }
-  function drawNet() {
-    var r = net.swing > 0 ? 4 : 6;
-    ctx.globalAlpha = .9;
-    for (var i = 0; i < 16; i++) { var a = i / 16 * 6.283; px(ctx, net.x + Math.cos(a) * r, net.y + Math.sin(a) * r, 1, 1, '#ffffff'); }
-    px(ctx, net.x, net.y, 1, 1, '#ffffff');
-    ctx.globalAlpha = 1;
-  }
-
-  /* ---------- Input ---------- */
-  function toWorld(e) {
-    var r = canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H };
-  }
-  canvas.addEventListener('pointerdown', function (e) {
-    e.preventDefault();
-    unlockAudio();
-    var p = toWorld(e);
-    net.show = false;
-    swing(p.x, p.y);
-  });
-  canvas.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
-    var p = toWorld(e); pointer.x = p.x; pointer.y = p.y; pointer.on = true;
-  });
-  canvas.addEventListener('pointerleave', function () { pointer.on = false; });
-
-  canvas.addEventListener('keydown', function (e) {
-    var k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'w', 'a', 's', 'd'].indexOf(k) !== -1) { keys[k] = true; e.preventDefault(); }
-    if ((k === ' ' || k === 'Enter') && state === 'play') { e.preventDefault(); net.show = true; if (!e.repeat) swing(net.x, net.y); }
-  });
-  canvas.addEventListener('keyup', function (e) { keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = false; });
-  canvas.addEventListener('blur', function () { keys = {}; });
-
-  document.querySelector('.ff-go').addEventListener('click', start);
-  document.querySelector('.ff-again').addEventListener('click', start);
-
-  // Don't let the clock run while nobody's watching. That would be rude.
-  document.addEventListener('visibilitychange', function () { last = performance.now(); });
-
-  /* ---------- Blips ---------- */
-  var actx = null, soundOn = store(SOUND_KEY) !== 'off';
-  function paintSound() { soundBtn.textContent = soundOn ? '🔊 Blips' : '🔇 Blips'; soundBtn.setAttribute('aria-pressed', String(soundOn)); }
-  paintSound();
-  soundBtn.addEventListener('click', function () { soundOn = !soundOn; store(SOUND_KEY, soundOn ? 'on' : 'off'); paintSound(); unlockAudio(); blip(660, .05, 'square'); });
-  function unlockAudio() {
-    if (actx || !soundOn) return;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    try { actx = new AC(); } catch (e) { actx = null; }
-  }
-  function blip(freq, dur, type, delay) {
-    if (!actx || !soundOn) return;
-    try {
-      var t0 = actx.currentTime + (delay || 0), o = actx.createOscillator(), g = actx.createGain();
-      o.type = type || 'square'; o.frequency.setValueAtTime(freq, t0);
-      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(.06, t0 + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
-      o.connect(g); g.connect(actx.destination); o.start(t0); o.stop(t0 + dur + .02);
-    } catch (e) {}
-  }
-  function blipSeq(notes, step, type) { notes.forEach(function (n, i) { blip(n, step * 1.2, type, i * step); }); }
-
-  /* ---------- Go ---------- */
-  if (best) {
-    var bl = document.querySelector('.ff-best-line');
-    bl.textContent = 'Your best: ' + best + '. The jar remembers.';
-    bl.hidden = false;
-  }
-  var resizeT;
-  window.addEventListener('resize', function () {
-    clearTimeout(resizeT);
-    resizeT = setTimeout(function () {
-      var oldW = W, oldH = H; size(); placeJar();
-      if (W !== oldW) flies.forEach(function (f) { f.x = f.x / oldW * W; f.y = f.y / oldH * H; });
-      if (queen) { queen.x = queen.x / oldW * W; queen.y = queen.y / oldH * H; }
-    }, 150);
-  });
-  reset();
-  // Expose a little window for tests and the curious. Read-only, mostly.
-  window.FireflyNight = { state: function () { return { state: state, score: score, timeLeft: timeLeft, W: W, H: H, queen: queen && { x: queen.x, y: queen.y, leaving: queen.leaving }, flies: flies.map(function (f) { return { x: f.x, y: f.y }; }) }; } };
-  requestAnimationFrame(frame);
+(()=>{
+const{sin,cos,max,min,round,floor,abs,hypot,atan2,random:R,PI}=Math,W=360,H=640,TAU=PI*2,cv=document.getElementById('ffc'),X=cv.getContext('2d'),
+rr=(a,b)=>a+R()*(b-a),cl=(v,a=0,b=1)=>v<a?a:v>b?b:v,L=(a,b,t)=>a+(b-a)*t,pk=a=>a[R()*a.length|0],
+ds=(x,y,a,b)=>hypot(x-a,y-b),sec=i=>window.Secrets&&Secrets.find(i),
+st=(k,v)=>{try{if(v==null)return JSON.parse(localStorage['ff-'+k]);localStorage['ff-'+k]=JSON.stringify(v)}catch(e){}},
+hx=s=>s.big?[0,2,4].map(i=>parseInt(s.substr(i,2),16)):s,
+C=(c,a=1)=>`rgba(${hx(c).map(v=>v|0)},${a})`,
+mx=(a,b,t)=>(a=hx(a),b=hx(b),a.map((v,i)=>v+(b[i]-v)*t)),
+ci=(x,y,r,c)=>{X.fillStyle=c;X.beginPath();X.arc(x,y,max(r,0),0,TAU);X.fill()},
+re=(x,y,w,h,c)=>{X.fillStyle=c;X.fillRect(x,y,w,h)},
+fo=z=>X.font=`bold ${z}px ui-monospace,Menlo,monospace`,
+tx=(s,x,y,z,c,a='center')=>{fo(z);X.textAlign=a;X.fillStyle=c;X.fillText(s,x,y)},
+wr=(s,w,z)=>{fo(z);let o=[],l='';for(const p of s.split(' ')){const q=l?l+' '+p:p;X.measureText(q).width>w&&l?(o.push(l),l=p):l=q}return o.concat(l)},
+ln=(A,x,y,z,c,h,a)=>A.forEach((s,i)=>tx(s,x,y+i*h,z,c,a)),
+rt=(s,f)=>max(f,min(1+s.length/11,7.5)),
+RM=matchMedia('(prefers-reduced-motion: reduce)'),
+img=s=>Object.assign(new Image,{src:s}),WI=[...'123456789'].map(i=>img(`/assets/glab/wee_${i}.png`)),QI=img('/glabimals/fireflies/queen.png'),
+T={glow:[60,18,1,1,'e6ff66','8ce61a'],wisp:[24,48,.9,.95,'8ce0ff','408cf2'],gold:[6,66,.72,.95,'8ce0ff','408cf2'],bolt:[18,52,.85,1.05,'f2261f','bf0d0d'],
+moonmoth:[0,13,2.2,1.45,'f7faff','b8ccff'],seedling:[0,21,2,1.3,'dbff9e','6bdb57'],queen:[0,15,2.2,1.6,'ffb8f0','db3db8'],lantern:[0,11,2.4,1.7,'ffeba8','ffa82e'],hush:[0,12,2.2,1.4,'ccfff0','33c7b8'],dew:[0,0,0,0,'8cfae0','40bfb2']},
+N=[['still',26,'STILL NIGHT','Nothing moves but the lights.','b8dbb2',1,1,1,1,0,1,0,0,'hush'],
+['moonless',20,'MOONLESS','The moon never came up.','9ea8db',.88,1.12,.95,1,.55,0,0,0,'moonmoth'],
+['windy',20,'WIND OFF THE HILL','Everything is leaning.','bdebdb',1,1.05,1.1,1,.1,1,26,0,'seedling'],
+['bloom',18,'FIREFLY BLOOM','Too many of them. Wonderful.','f5e685',.55,.88,1.05,.58,0,1,0,0,'queen'],
+['fog',16,'LOW FOG','You cannot see the far trees.','ccd6cc',.95,1.25,.82,1.05,.22,1,0,1,'lantern']],
+RA={moonmoth:[14,'THE MOONMOTH',"The moon didn't come up, so something else had to."],seedling:[16,'THE SEEDLING','The wind brought it in from somewhere with better weather.'],
+queen:[20,'THE QUEEN','In a bloom this big, one of them is in charge.'],lantern:[14,'THE LANTERN','You saw the glow a long time before you saw the bug.'],
+hush:[26,'THE HUSH','It only comes out when the grove is completely still.'],dew:[0,'THE DEW MOTH','It only finds you when you are already losing.']},
+GO=['This is where I was a puddle. I am still a puddle. But I have SEEN things.','I grew up in this grove. Well. I grew sideways.','I was a raindrop in that tree once. Then I fell. Best day of my life.',"Every light in here knows me. They're pretending they don't.",'Home. I know every puddle in this grove. Some of them are my cousins.','I used to sleep under that leaf. The leaf has moved on.'],
+TE={red:["Don't touch the red ones! They bite.","Don't touch the red one. It's having a bad day.","Don't touch the red ones. I touched one once. I'm still tingly."],
+silver:['A shiny one! Catch it before it goes out.','The shiny one is running out of shiny. Quick!',"A shiny one! Shiny ones don't wait. I've asked."],
+glow:['Too close! Get it out of my glow!',"It's in my glow! That's MY glow! Tap it!","Too close! Nobody's allowed in my glow. Tap it!"]},
+MOON=(c=>{const g=c.getContext('2d');c.width=c.height=42;g.fillStyle='#c9cdb4';g.arc(20,20,18,0,TAU);g.fill();g.fillStyle='#f5fadb';g.beginPath();g.arc(20,20,15.7,0,TAU);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(28,17,15,0,TAU);g.fill();return c})(document.createElement('canvas')),
+HG=[54,127,127,62,28,8],PF={idle:0,grin:2,cheer:5,hurt:4,down:8},PR={idle:0,grin:1,cheer:2,hurt:3,down:4};
+let S=0,sc,hp,co,bc,F,P,K,nv,dp,ms,mk,mkd,ru,rsp,rsd,cg,sw,ow,dA,dC,rd,rA,rC,ct,cd,sp,hf,hq,shT,shM,sx=0,sy=0,flT,flC,clk,hint,po,poT,fr,fid,bk,bph,by,bu,tId,tUp,tNx,lc,nb,bb,nd,ql,qs,qv,wind,fog,nadd,mu,first,rTh,skip,found,taught,stars,held;
+const ramp=(a,b)=>{let t=cl((sc-8)/20);return L(a,b,t*t*(3-2*t))},opk=()=>1-cl((sc-8)/6),
+mp=()=>{const t=L(H*.52,64,nv);return ms<5e-4?[W*.72,t]:[L(W*.72,W*.16,ms),L(t,H*.6,ms*ms)]},
+spk=(x,y,c,n,u=40)=>{while(n--){const a=R()*TAU,s=rr(35,130);K.push({x,y,vx:cos(a)*s,vy:sin(a)*s-u,t:rr(.35,.8),r:rr(1,2.4),c:R()<.72?c:'ffffff'})}},
+pop=(s,x,y,c)=>{const t=rt(s,1.6);P.push({s,x,y,c,t,m:t})},
+shk=m=>{if(!RM.matches){shM=max(shM,m);shT=.24}},flash=(c,a)=>{if(!RM.matches){if(a>=flT)flC=c;flT=max(flT,a)}},
+card=(a,b,c)=>{cd=[a,b,c];ct=3.4},say=(s,h)=>bu={s,a:0,h:rt(s,h)},
+pose=(p,h=0)=>{if(po!='down'&&!(poT>0&&PR[p]<PR[po])){po=p;poT=h;fr=PF[p]}},
+know=k=>{if(found.includes(k))return 0;found.push(k);st('rares',found);found[5]&&sec('rares');return 1},
+learnt=k=>{taught.push(k);st('taught',taught)},
+lesson=k=>{say(pk(TE[k]),1.8);tId=k;tUp=0},
+teach=k=>{if(S==1&&!taught.includes(k)&&k!=tId&&k!=tNx)tId&&k!='glow'?tNx=k:lesson(k)},
+spt=av=>{let x,y,i=16;while(i--){x=rr(50,310);y=rr(80,540);if(ds(x,y,180,586)<116||av&&mu&&ds(x,y,...mp())<42)continue;break}return[x,ds(x,y,180,586)<116?470:y]},
+wt=(k,b)=>T[k][0]*(k=='bolt'?b?L(1,.6,opk()):0:1),
+pick=b=>{let r=R()*Object.keys(T).reduce((s,k)=>s+wt(k,b),0);for(const k in T)if(wt(k,b)&&(r-=wt(k,b))<0)return k;return'glow'},
+add=(x,y,v,a,l,k,o)=>F.push({x,y,vx:cos(a)*v,vy:sin(a)*v,l,ml:l,ph:R()*TAU,k,z:0,...o}),
+life=m=>ramp(2,.7)*L(1,1.35,opk())*m*ql,
+fly=(al=1,av)=>{const[x,y]=spt(av),b=al&&sc>0;let k=pick(b);if(b&&ow>=1&&k!='bolt'&&R()<.5)k='bolt';if(k=='bolt'){ow=max(0,ow-1);teach('red')}
+add(x,y,T[k][1]*qv*1.08**dp,R()*TAU,life(T[k][2]),k,{bt:rr(.15,.3)})},
+swarm=()=>{const red=sc>=15&&R()<.4,sh=pk((red?'arc ring line':'arc line clump').split(' '));let n=floor(rr(4,7)),p=[],ra=[0,0],a=R()*TAU,i,c,fit;
+if(sh=='arc'){const r=rr(58,72),s=rr(110,150)*PI/180;for(i=0;i<n;i++){const b=a-s/2+s*i/(n-1);p.push([cos(b)*r,sin(b)*r])}ra=[cos(a)*r*.42,sin(a)*r*.42]}
+else if(sh=='ring'){n=6;const r=rr(46,52);for(i=0;i<6;i++)p.push([cos(a+i*TAU/6)*r,sin(a+i*TAU/6)*r])}
+else if(sh=='line'){a/=2;for(i=0;i<n;i++)p.push([cos(a)*(i-(n-1)/2)*30,sin(a)*(i-(n-1)/2)*30]);red&&(ra=p.splice(n/2|0,1)[0])}
+else for(i=0;p.length<n&&i<80;i++){const q=[rr(-34,34),rr(-30,30)];p.every(o=>ds(...o,...q)>=22)&&p.push(q)}
+const all=red?p.concat([ra]):p,b=sc>0?18*L(1,.6,opk()):0,owed=all.length*b/(90+b)-red;
+for(i=0;i<14&&!fit;i++){c=[rr(90,270),rr(130,500)];fit=all.every(([x,y])=>(x+=c[0],y+=c[1],x>=52&&x<=308&&y>=82&&y<=540&&ds(x,y,180,586)>=116))}
+if(!fit)return 0;a=R()*TAU;for(const[x,y]of p)add(c[0]+x,c[1]+y,14*qv*1.08**dp,a,life(1.3),pick(0));
+if(red){add(c[0]+ra[0],c[1]+ra[1],0,0,max(ramp(2,.7)*.85*ql,1.2),'bolt',{bt:1.1});teach('red')}
+ow+=max(0,owed);return all.length},
+rfly=()=>{const k=pick(0),lf=!(rsd=1-rsd);add(lf?rr(54,96):rr(264,306),rr(372,440),max(T[k][1]*.6,22)*qv,atan2(-.8,lf?1:-1)+rr(-.45,.45),2.6*ql,k)},
+mark=()=>{const[a,b]=mp(),Q=F.filter(f=>!f.c&&!f.mk&&!f.d&&!f.r&&f.k!='bolt'&&f.z<=0&&!(mu&&ds(f.x,f.y,a,b)<42));let f;
+if(Q[0])f=pk(Q);else{fly(0,1);f=F[F.length-1];if(!f)return 0}
+mkd=f.mk=1;f.l=f.ml=6.5*ql;const q=hypot(f.vx,f.vy)<.01?R()*TAU:atan2(f.vy,f.vx);f.vx=cos(q)*16*qv;f.vy=sin(q)*16*qv;teach('silver');return 1},
+heal=(s,x,y,c)=>{hp=min(8,hp+1);hf=hq=1;flash('73ff99',.16);pop(s,x,y,c);spk(x,y,c,14,70);spk(180,574,'f54c61',8,90);pose('cheer',.8)},
+hurt=c=>{co=0;hp=max(0,hp-1);lc=c;pose('hurt',.6);shk(7.5);flash('ff3833',.26);hq=1;spk(180,576,'f54c61',10,60);hp||die()},
+scored=()=>{sc>49&&sec('jar');if(nb||bb<5||sc<=bb)return;nb=1;pop('NEW BEST!',60,84,'ffdb4c');spk(60,80,'ffdb4c',10);pose('cheer',.8)},
+grab=(px,py)=>{let b=33,f;for(const g of F){const d=ds(g.x,g.y,px,py);if(!g.c&&d<32+(g.mk||g.d||g.r?10:0)&&d<b){b=d;f=g}}if(!f)return;f.c=f.fl=1;
+const{x,y}=f,t=T[f.k];
+if(f.d){dA=0;dC=26;heal('Dew Moth  +❤',x,y,t[4]);if(know('dew')){rTh='dew';spk(x,y,t[4],22,76);pop('✦ THE DEW MOTH',x,y-26,t[4])}return}
+if(f.r){rA=0;rC=1;sc++;bc=max(bc,++co);pose('cheer',.8);const n=RA[rd],c=t[4];
+if(f.q){sec('queen');found.includes('queen')||(shk(4),pop('THE QUEEN came down!',x,y-46,'ffdbfa'))}rTh=rd;
+if(know(rd)){shk(3.2);flash(c,.2);spk(x,y,c,26,80);pop('✦ '+n[1],x,y,c);pop(n[2],x,y+26,c)}else{spk(x,y,c,14,70);pop(n[1],x,y,c)}return scored()}
+if(f.k=='bolt'){pop('Zap!',x,y,t[4]);spk(x,y,t[4],12);return hurt('bolt')}
+sc++;bc=max(bc,++co);spk(x,y,t[4],6,30);pose('grin',.22);
+if(f.mk){mkd=f.mk=0;shk(2.2);spk(x,y,'f5f7ff',10);ru=4;rsp=.3;cg=1;for(let i=6;i--;)rfly();flash('f5f7ff',.18);pose('cheer',.9)}
+co%20||hp>7||heal(co+' STREAK  +❤',180,538,'9effad');scored()},
+die=()=>{S=2;poT=by=0;pose('down');bu&&(bu.a=max(bu.a,bu.h+.12));tNx='';sc>bb&&st('best',sc);skip=1.1},
+go=()=>{bb=st('best')|0;found=st('rares')||[];taught=st('taught')||[];
+sc=co=bc=clk=nv=dp=ms=mkd=ru=rsp=rsd=cg=ow=dA=dC=rA=rC=flT=shT=shM=hf=hq=poT=fr=bk=bph=by=nb=0;hp=3;sp=.3;sw=5;F=[];P=[];K=[];hint=1;po='idle';fid=2.5;tId=tNx=lc=rTh='';mk=rr(7,11);S=1;
+const w=n=>{let v=n[1],m=!found.includes(n[13]);if(n[0]=='bloom')v=m?bb>19?v*3:v:2;return m?v*2:v};let r=R()*N.reduce((s,n)=>s+w(n),0);
+nd=bb<10?N[0]:N.find(n=>(r-=w(n))<0)||N[0];[,,,,,qs,ql,qv,,nadd,mu,wind,fog,rd]=nd;wind*=R()<.5?1:-1;rd=='queen'&&found.includes(rd)&&(rd=0);
+first=!bb&&!taught.includes('first_night')&&nd[0]=='still';first?card('FIRST NIGHT','Wee wants to show you something.','faebb8'):card(nd[2],nd[3],nd[4]);
+say(pk(GO),1.4);stars=[...Array(55)].map(_=>[rr(8,352),rr(10,352),rr(.8,2.2),R()*TAU,R()<.45?rr(.7,2.4):0])};
+function up(d){clk+=d;
+if(shT>0){shT-=d;const m=shM*max(shT/.24,0);sx=rr(-m,m);sy=rr(-m,m);shT<=0&&(sx=sy=shM=0)}
+flT=max(0,flT-d*.9);cg=max(0,cg-d*1.4);hq=max(0,hq-d*2.6);skip-=d;
+K=K.filter(s=>(s.t-=d)>0&&(s.vy+=210*d,s.x+=s.vx*d,s.y+=s.vy*d));P=P.filter(p=>(p.t-=d)>0);
+if(po!='down'){if(poT>0){if((poT-=d)<=0){po='idle';fr=0;fid=rr(1.6,3.6)}}else if((fid-=d)<=0)fr==3?(fr=0,fid=rr(2.2,4.6)):(fr=3,fid=.24);
+if((bk+=d)>=.1){bk%=.1;bph=(bph+.1)%1.6;RM.matches||(by=-round(sin(bph/1.6*TAU)))}}
+bu&&(bu.a+=d)>bu.h+.62&&(bu=0);
+if(!tId){if(tNx&&S==1){const n=tNx;tNx='';taught.includes(n)||lesson(n)}}else if(!bu)tId='';else if((tUp+=d)>=1.8){learnt(tId);tId=''}
+if(S!=1)return;
+ms=L(ms,cl((sc-40)/90),d*.6);const n=sc<40?0:min((sc-40)/10|0,14);
+if(n>dp){dp=n;dp==1&&card('DEEP NIGHT',mu?'The moon is going down. The lights are not.':"It's late. The lights are only getting started.",'c7ccff')}
+if(first&&ct<=1.6){first=0;learnt('first_night')}
+if(sc>4||clk>12)hint=max(0,hint-d*1.2);hf=max(0,hf-d*1.5);nv=L(nv,cl(sc/40+nadd),d*.8);ct=max(0,ct-d);
+if(ru>0){ru-=d;if((rsp-=d)<=0){rsp=.3;rfly()}}else{sw-=d;if((sp-=d)<=0){let u=0;if(sc>3&&sw<=0){u=swarm();sw=rr(6,10)}u||(fly(),u=1);sp=ramp(.9,.28)*L(1,.6,opk())*.88**dp*qs*u+rr(-.05,.15)}}
+ru>0||(mk-=d);if(!mkd&&mk<=0)mk=sc>2&&mark()?rr(18,28)*nd[8]:1;
+dC=max(0,dC-d);if(hp<2&&!dA&&dC<=0){dA=1;add(rr(55,305),rr(110,460),18,R()*TAU,4.5,'dew',{d:1})}
+const A=[];for(const f of F){f.ph+=d*3.5;if(f.c){(f.fl-=d*4)>0&&A.push(f);continue}
+const bo=f.k=='bolt';if(bo&&(f.bt-=d)<=0){if(f.da=!f.da){const a=R()*TAU,s=83.2*qv*1.08**dp;f.vx=cos(a)*s;f.vy=sin(a)*s;f.bt=rr(.15,.3)}else{f.vx=f.vy=0;f.bt=rr(.25,.45)}}
+f.x+=(f.vx+wind)*d;f.y+=f.vy*d;if(f.x<50||f.x>310){f.vx*=-1;f.x=cl(f.x,50,310)}if(f.y<80||f.y>540){f.vy*=-1;f.y=cl(f.y,80,540)}
+if(!(f.mk||f.d||f.r||bo)){const nr=ds(f.x,f.y,180,586)<100;nr&&f.z<=0&&teach('glow');f.z=max(0,f.z+(nr?d:-2*d));if(f.z>=.42*ql){hurt('zone');if(S!=1)return;continue}}
+if((f.l-=d)>0){A.push(f);continue}
+f.r?rA=0:f.d?dA=0:f.mk?(mkd=0,hurt('mark')):bo||(co=0);if(S!=1)return}F=A;
+if(rd&&!rC&&!rA&&sc>=RA[rd][0]){rA=1;const t=T[rd];add(rr(60,300),rr(110,450),t[1],R()*TAU,2*t[2],rd,{r:1,q:rd=='queen'})}}
+const tree=(x,w,h)=>{const t=585-h,y=t+h*.3,c=t+w*1.05;X.fillStyle='#17120d';X.beginPath();X.moveTo(x-w*.525,585);X.lineTo(x+w*.525,585);X.lineTo(x+w*.29,y);X.lineTo(x-w*.29,y);X.fill();
+X.strokeStyle=C('2b2114',.45+nv*.45);X.lineWidth=1.8;X.beginPath();X.moveTo(x+w*.29,y);X.lineTo(x+w*.525,585);X.stroke();
+for(const[o,k,q]of[[[0,.4,-1.5,1.1,1.5,1.1,-.9,-.5,.9,-.5,0,1.9],1.5,'#081a0a'],[[-.6,.2,.7,.5,.1,-.4,-1,.9],1.05,'#0f290f'],[[.5,-.6,1.05,-.05,.2,-.95],.66,C('1f401c',.55+nv*.45)]])for(let i=0;i<o.length;i+=2)ci(x+o[i]*w,c+o[i+1]*w,w*k,q)},
+box=(x,y,w,h,f,s)=>{X.beginPath();X.roundRect?X.roundRect(x,y,w,h,s?10:9):X.rect(x,y,w,h);X.fillStyle=f;X.fill();X.strokeStyle=s||'#5c4c38';X.lineWidth=s?1:2;X.stroke()};
+function draw(){X.setTransform(2,0,0,2,sx*2,sy*2);
+const tp=hx('080f1f').map(v=>v*(1-nv*.45)),bt=hx('0f2414').map(v=>v*(1-nv*.35));for(let i=0;i<24;i++)re(-16,i*25-16,392,26,C(mx(tp,bt,i/23)));re(-16,585,392,71,'#14240f');
+if(mu){const[a,b]=mp();ci(a,b,30,C('f2f7d1',.1+nv*.1));X.globalAlpha=.55+nv*.4;X.drawImage(MOON,round(a-21),round(b-21));X.globalAlpha=1}
+for(const s of stars)ci(s[0],s[1],s[2],C('ffffe6',.7*(.5+nv*.5)*(.35+.65*(s[4]?floor((.5+.5*sin(s[3]+clk*s[4]))*3+.5)/3:1))));
+tree(30,22,200);tree(80,16,160);tree(330,22,200);tree(280,16,160);
+const g=floor(cg*4)/4;if(g)for(const[a,b]of[[30,400],[80,430],[330,400],[280,430]])for(let k=0;k<3;k++)ci(a,b,30+k*12,C('f5fad6',g*.17*(1-k*.3)));
+if(fog)for(let i=0;i<26;i++)re(-16+sin(clk*.35+i*.7)*10,i*26,392,26,C('9eb8ad',.155*cl(1.45-abs(i*26-300)/240,.12,1)));
+let dg=0;for(const f of F)f.c||(dg=max(dg,cl(f.z/(.42*ql))));const zc=mx('bdebcc','fa3d29',dg),br=(.055+dg*.165)*(.85+.15*(.5+.5*sin(clk*(2.2+dg*12))));for(let i=9;i;i--)ci(180,586,100*(1-dg*.06)*i/9,C(zc,L(br,br*.2,i/9)));
+for(const f of F){const{x,y}=f,t=T[f.k],bo=f.k=='bolt';
+if(f.c){const b=f.d?t[5]:bo?t[4]:'ffffcc',a=f.fl;ci(x,y,26*(2-a),C(b,a*.3));ci(x,y,10*a,C(f.d?t[4]:b,a));continue}
+if(f.d){const w=abs(sin(f.ph*2.4)),a=.55+.45*cl(f.l/f.ml);ci(x,y,28*(.92+.1*w),C(t[5],.2*a));ci(x,y,9*(.7+.3*w),C(t[4],a));continue}
+let r=t[3],u,a,c=t[4],w=t[5];const lf=f.l/f.ml;
+if(bo){u=cl(.5+.5*(sin(f.ph*13)*.5+sin(f.ph*27+1.3)*.3+sin(f.ph*7+2.7)*.2));a=L(.58,1,u);u=L(.88,1.12,u)}else{u=.7+.3*sin(f.ph);a=lf*u}
+if(f.mk){c='f5f7ff';w='a8bdf0';r=max(r,1.2);a=max(a,.72)}
+const z=cl(f.z/(.42*ql));if(z&&!bo){c=mx(c,'f2261f',z*.85);w=mx(w,'bf0d0d',z*.85)}
+if(f.q){const q=cl(lf*4);ci(x,y,27,C(w,.1*q));ci(x,y,15,C(c,.1*q))}else{ci(x,y,26*r,C(w,.45*a));ci(x,y,10*u*r,C(c,a))}
+const e=cl(1-f.l/2.2);if(f.mk&&e)for(let i=0;i<16;i+=2){const q=i*TAU/16+clk*1.6,k=L(41,19,e);re(round(x+cos(q)*k-1),round(y+sin(q)*k-1),3,3,C('ff9e47',.35+.55*e))}}
+for(const s of K){const a=cl(s.t/.8),r=max(s.r*(.5+a*.6),1);re(round(s.x-r),round(s.y-r),round(r*2),round(r*2),C(s.c,a))}
+hf&&re(-16,-16,392,672,C('66ff80',.1*hf));flT&&re(-16,-16,392,672,C(flC,flT));
+if(S&&ct){const a=cl(ct/3.4*3.2);tx(cd[0],180,112,20,C(cd[2],a));tx(cd[1],180,132,12,C(cd[2],a*.78))}
+S>1&&skip<0&&tx('Tap to continue',180,420,12,C('b8d1bd',.45+.35*sin(clk*2.6)));
+for(const p of P){const l=cl(p.t/p.m),A=wr(p.s,344,16),w=min(max(...A.map(s=>X.measureText(s).width))+2,344);ln(A,cl(p.x-w/2,8,max(8,352-w))+w/2,p.y-(1-l)*28,16,C(p.c,cl(l*1.5)),18)}
+const m=WI[fr];m.naturalWidth&&X.drawImage(m,158,564+by,44,44);
+for(const f of F)if(f.q&&!f.c&&QI.naturalWidth){X.save();X.translate(f.x,f.y);f.vx<0&&X.scale(-1,1);X.drawImage(QI,-15,-15,30,30);X.restore()}
+if(bu){const A=wr(bu.s,292,13),w=max(...A.map(s=>X.measureText(s).width))+18,h=A.length*16+9,x=cl(180-w/2,6,354-w),k=bu.a-bu.h-.12,y=456-h-cl(k/.5)*15;
+X.globalAlpha=cl(min(bu.a/.12,1-k/.4));box(x,y,w,h,C('fcf7e6',.97));ln(A,x+w/2,y+16,13,'#33291f',16);X.globalAlpha=1}
+X.setTransform(2,0,0,2,0,0);
+tx('Caught  '+sc,12,34,16,nb?'#ffdb4c':'#f0ecf6','left');co>1&&tx('✦'+co+' streak',348,44,13,C('bdffc7',.9),'right');
+for(let i=0;i<max(3,hp);i++){const s=i==hp-1?hq*4:0,w=(14+s)/7,h=(12+s)/6,x=round(332-i*16-s/2),y=round(14-s/2);X.fillStyle=i<hp?'#f54c61':'#4c2933';HG.forEach((b,j)=>{for(let k=0;k<7;k++)b>>k&1&&X.fillRect(x+k*w,y+j*h,w+.2,h+.2)})}
+hint&&S==1&&tx('Tap or drag to catch!',180,70,13,C('ffffff',hint*.6));
+if(S>1){const A=['The grove went dark.',{bolt:'A Lightning Bug zapped Wee.',zone:'A firefly got too close to Wee.',mark:'The silver one got away.'}[lc],nd[2],'Caught: '+sc,bc>19&&'Best streak: '+bc,rTh&&RA[rTh][1],'Rare fireflies: '+found.length+'/6'].filter(Boolean).flatMap(s=>wr(s,284,17));
+box(30,208,300,186,'#1e1927','#4a3f5c');ln(A,180,316-A.length*10.5,17,'#f0ecf6',21)}
+S||tx('Tap to start',180,330,16,C('f0ecf6',.6+.35*sin(clk*2.6)))}
+const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]},
+fit=()=>{const r=cv.getBoundingClientRect();(r.top<0||r.bottom>((window.visualViewport||{}).height||innerHeight))&&cv.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})};
+cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}held=1;S==1?grab(...pt(e)):(fit(),S>1?skip<0&&go():go())};
+cv.onpointermove=e=>held&&S==1&&grab(...pt(e));cv.onpointerup=cv.onpointercancel=()=>held=0;
+go();S=0;bu=0;sec('firefly');let t0;const loop=t=>{up(min((t-(t0||t))/1e3,.05));t0=t;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);
+// Wee would like it noted that he has never once been caught.
 })();
 </script>
