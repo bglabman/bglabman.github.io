@@ -40,7 +40,7 @@
     copycat:    { name: 'Copycat',             where: 'Everywhere', hint: 'Copy something. Anything.' },
     offline:    { name: 'Unplugged',           where: 'Everywhere', hint: 'Lose your internet connection while you’re here.' },
     tabs:       { name: 'Tab Hoarder',         where: 'Everywhere', hint: 'Open this website in three tabs at once.' },
-    shrink:     { name: 'Shrink Ray',          where: 'Everywhere', hint: 'On a computer, squish the browser window as narrow as it goes.' },
+    shrink:     { name: 'Shrink Ray',          where: 'Everywhere', hint: 'Squish the browser window as narrow as it goes. (On a phone: load it sideways, then turn it upright.)' },
     dance:      { name: 'Dance Party',         where: 'Everywhere', hint: 'Type the thing you do at a party when the music is good.' },
     rage:       { name: 'Rage Clicker',        where: 'Everywhere', hint: 'Click an empty part of the page. Angrily. Many times.' },
     disco:      { name: 'Disco Inferno',       where: 'Everywhere', hint: 'Don’t pull the light cord. Hold it.' },
@@ -60,7 +60,7 @@
     magic:      { name: 'Magician',            where: 'Everywhere', hint: 'Type what a magician says right before the rabbit appears.' },
     ekonami:    { name: 'Edoc Imanok',         where: 'Everywhere', hint: 'You know the code. Now do it backwards.' },
     triple:     { name: 'Triple Threat',       where: 'Everywhere', hint: 'Some text deserves more than a double-click.' },
-    regular:    { name: 'Regular',             where: 'Everywhere', hint: 'Come back. A lot. Ten visits should do it.' },
+    regular:    { name: 'Regular',             where: 'Everywhere', hint: 'Come back. A lot. Ten separate visits should do it.' },
     loiter:     { name: 'Loiterer',            where: 'Everywhere', hint: 'Spend ten whole minutes on this website. Total.' },
     grandtour:  { name: 'Grand Tour',          where: 'Everywhere', hint: 'Visit every main page at least once (yes, including the Vault).' },
     rawr:       { name: 'Jurassic',            where: 'Everywhere', hint: 'Type the noise a dinosaur makes.' },
@@ -78,7 +78,7 @@
     shake:      { name: 'Mouse Shaker',        where: 'Everywhere', hint: 'Shake your mouse like it owes you money.' },
     exit:       { name: 'Don’t Go',            where: 'Everywhere', hint: 'Head for the exit (move your mouse up off the page, toward the tabs).' },
     weekend:    { name: 'Weekend Warrior',     where: 'Everywhere', hint: 'Visit on a Saturday or a Sunday.' },
-    stare:      { name: 'Staring Contest',     where: 'Everywhere', hint: 'Stare at the logo. Don’t move your mouse.' },
+    stare:      { name: 'Staring Contest',     where: 'Everywhere', hint: 'Rest your pointer on the logo and stare. (On a phone, hold a finger on it.)' },
     pizza:      { name: 'Pizza Party',         where: 'Everywhere', hint: 'Type the best food. (It’s pizza.)' },
     thanks:     { name: 'Good Manners',        where: 'Everywhere', hint: 'Say thank you. Type it, no spaces needed.' },
     sorry:      { name: 'Apology Accepted',    where: 'Everywhere', hint: 'Apologize. Type it.' },
@@ -94,7 +94,7 @@
     snacks:     { name: 'Snack Dispenser',     where: 'The Pet',    hint: 'Press Feed five times. Whether it wants it or not.' },
     overfed:    { name: 'Too Many Snacks',     where: 'The Pet',    hint: 'Feed your Glabimal when it’s already full.' },
     dnd:        { name: 'Do Not Disturb',      where: 'The Pet',    hint: 'Try to play with your Glabimal while it’s napping.' },
-    bff:        { name: 'Best Friends',        where: 'The Pet',    hint: 'Get hunger, fun and energy all above 90.' },
+    bff:        { name: 'Best Friends',        where: 'The Pet',    hint: 'Get hunger, fun and energy all to 90 or more.' },
     neglect:    { name: 'Where Have You Been', where: 'The Pet',    hint: 'Adopt a Glabimal. Then forget about it for a while.' },
     release:    { name: 'Born Free',           where: 'The Pet',    hint: 'Release your Glabimal into the wild.' },
     ink:        { name: 'Invisible Ink',       where: 'About',      hint: 'Some words on the About page are written in invisible ink. Highlight them.' },
@@ -109,11 +109,11 @@
     waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where does Ben live, again?' },
-    quack:      { name: 'Go Ducks',            where: 'About',      hint: 'Fact-check the About page until it admits the duck part is true.' },
+    quack:      { name: 'Go Ducks',            where: 'About',      hint: 'Ben’s college has a duck for a mascot. Click it. (Or fact-check the About page until it admits the duck part.)' },
     gowaves:    { name: 'Go Waves',            where: 'About',      hint: 'Ben did his master’s somewhere with a view. Click it.' },
     build:      { name: 'Under Construction',  where: 'About',      hint: 'Ben builds stuff. Watch him do it.' },
-    jam:        { name: 'Jam Session',         where: 'About',      hint: 'Hover over the music. Then again. And again.' },
-    jumpout:    { name: 'Jump Out',            where: 'About',      hint: 'Hover over GLABIMALS. Something lives in there.' },
+    jam:        { name: 'Jam Session',         where: 'About',      hint: 'Hover over (or tap) the music. Then again. And again.' },
+    jumpout:    { name: 'Jump Out',            where: 'About',      hint: 'Hover over (or tap) GLABIMALS. Something lives in there.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
     oldtimes:   { name: 'Back in My Day',      where: 'About',      hint: 'This site was made a long time ago. How long, exactly?' },
@@ -121,7 +121,7 @@
     credit:     { name: 'Credit Where Due',    where: 'Glabimals',  hint: 'Who really made this game?' },
     boom:       { name: 'Population Boom',     where: 'Glabimals',  hint: 'There are 60+ more. Are you sure?' },
     clawglab:   { name: 'Claw-some',           where: 'Glabimals',  hint: 'The big Glabimals heading is a claw machine too. Win a letter.' },
-    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Watch the ranch. Just watch them for a while.' },
+    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Rest your pointer on the ranch and just watch them for a while. (On a phone, hold a finger on it.)' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
@@ -268,7 +268,7 @@
   }
 
   // Forgetting has to reach the progress that earns secrets too, or a reset ranch never refills.
-  var PROGRESS = ['bg-ranch', 'bg-items', 'bg-flae-glimmer', 'bg-called', 'bg-tour', 'bg-games', 'bg-time', 'bg-visits', 'bg-vault', 'ff-rares'];
+  var PROGRESS = ['bg-ranch', 'bg-items', 'bg-flae-glimmer', 'bg-called', 'bg-tour', 'bg-games', 'bg-time', 'bg-visits', 'bg-last-visit', 'bg-vault', 'ff-rares'];
   function reset() {
     found = []; save();
     PROGRESS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
@@ -341,7 +341,7 @@
   /* ---------- Keyboard: Konami code and typed words ---------- */
 
   var KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
-  var pos = 0;
+  var keyHist = [];
   var vimCount = 0;
   var smashKeys = [];
   function showShortcuts() {
@@ -365,8 +365,9 @@
     find('shortcuts');
   }
   var RKONAMI = ['a', 'b', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowUp'];
-  var rpos = 0;
-  var typed = '';
+  // A typed word waits a beat (or a space) before it counts, so "book" is never "boo".
+  var typed = '', lastKey = 0, pendW = '', pendT;
+  function sayWord() { clearTimeout(pendT); if (pendW) { var w = pendW; pendW = ''; typed = ''; WORDS[w](); } }
 
   var WORDS = {
     hello: function () { toast('Oh! Hello yourself. 👋'); find('hello'); },
@@ -493,7 +494,7 @@
     toast('🌎 That was a 4.2. Everyone in California barely looked up.');
     find('quake');
   };
-  WORDS.balloon = function () { rain(['🎈', '🎈', '🎈'], 24, 'heart balloon', 6000); find('balloon'); };
+  WORDS.balloon = WORDS.balloons = function () { rain(['🎈', '🎈', '🎈'], 24, 'heart balloon', 6000); find('balloon'); };
   WORDS.fireworks = function () {
     if (!document.body || calm()) { find('fireworks'); return; }
     var c = document.createElement('canvas'); c.className = 'fw'; c.width = innerWidth; c.height = innerHeight;
@@ -610,14 +611,10 @@
     }
 
     var key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-    rpos = key === RKONAMI[rpos] ? rpos + 1 : (key === RKONAMI[0] ? 1 : 0);
-    if (rpos === RKONAMI.length) { rpos = 0; toast('ɘboɔ imɒnoʞ ɘʜT. Nothing happened, but backwards.'); find('ekonami'); }
-    pos = key === KONAMI[pos] ? pos + 1 : (key === KONAMI[0] ? 1 : 0);
-    if (pos === KONAMI.length) {
-      pos = 0;
-      var on = !root.classList.contains('retro');
-      setRetro(on);
-      if (on) find('konami');
+    if (!/^(Shift|CapsLock|Control|Alt|Meta)$/.test(key)) {
+      keyHist = keyHist.concat(key).slice(-10);
+      if (keyHist.join() === RKONAMI.join()) { keyHist = []; toast('ɘboɔ imɒnoʞ ɘʜT. Nothing happened, but backwards.'); find('ekonami'); }
+      if (keyHist.join() === KONAMI.join()) { keyHist = []; setRetro(!root.classList.contains('retro')); find('konami'); }
     }
 
     var tag = (e.target && e.target.tagName) || '';
@@ -626,12 +623,19 @@
       return;
     }
     if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (Date.now() - lastKey > 2000) typed += '|';
+    lastKey = Date.now();
     if (/^[a-z]$/.test(key)) {
-      typed = (typed + key).slice(-12);
+      clearTimeout(pendT); pendW = '';
+      typed = (typed + key).slice(-24);
+      var letters = typed.replace(/\|/g, '');
       for (var w in WORDS) {
-        if (typed.slice(-w.length) === w) { WORDS[w](); typed = ''; break; }
+        if (letters.slice(-w.length) !== w) continue;
+        for (var n = w.length, i = typed.length; n && i--;) if (typed[i] !== '|') n--;
+        if (i > 0 && typed[i - 1] !== '|') continue;
+        pendW = w; pendT = setTimeout(sayWord, 700); break;
       }
-    }
+    } else if (key.length === 1 || key === 'Enter') { sayWord(); typed += '|'; }
   });
 
   /* ---------- Copying, going offline, staying up late ---------- */
@@ -658,17 +662,19 @@
     var bc = new BroadcastChannel('bg-tabs');
     bc.onmessage = function (e) {
       if (!e.data || e.data.id === me) return;
+      if (e.data.type === 'bye') { delete others[e.data.id]; return; }
       others[e.data.id] = true;
       if (e.data.type === 'hello') bc.postMessage({ type: 'here', id: me });
       if (Object.keys(others).length >= 2 && find('tabs')) setTimeout(function () { toast('Three tabs of this website? I’m flattered.'); }, 600);
     };
     bc.postMessage({ type: 'hello', id: me });
+    addEventListener('pagehide', function () { bc.postMessage({ type: 'bye', id: me }); });
   } catch (e) {}
 
   var widest = innerWidth;
   addEventListener('resize', function () {
     widest = Math.max(widest, innerWidth);
-    if (widest >= 900 && innerWidth <= 420 && find('shrink')) setTimeout(function () { toast('Honey, I shrunk the website.'); }, 500);
+    if (widest >= 760 && innerWidth <= 520 && find('shrink')) setTimeout(function () { toast('Honey, I shrunk the website.'); }, 500);
   });
 
   var rageClicks = [];
@@ -743,9 +749,11 @@
     try {
       var visits = Number(localStorage.getItem('bg-visits')) || 0;
       if (!sessionStorage.getItem('bg-counted')) {
-        visits++;
-        localStorage.setItem('bg-visits', visits);
         sessionStorage.setItem('bg-counted', '1');
+        if (Date.now() - (Number(localStorage.getItem('bg-last-visit')) || 0) > 18e5) {
+          localStorage.setItem('bg-visits', ++visits);
+          localStorage.setItem('bg-last-visit', Date.now());
+        }
       }
       if (visits >= 10) find('regular');
       var day = new Date().getDay();
@@ -844,11 +852,11 @@
   });
   /* Hover the music: notes float out. Hover GLABIMALS: one jumps out. */
   var noteHovers = 0;
+  try { noteHovers = Number(sessionStorage.getItem('bg-jam')) || 0; } catch (e) {}
   document.querySelectorAll('[data-hover="notes"]').forEach(function (el) {
     el.addEventListener('pointerenter', function (e) {
-      if (e.pointerType !== 'mouse' || calm()) return;
       var r = el.getBoundingClientRect();
-      for (var i = 0; i < 6; i++) (function (i) {
+      if (!calm()) for (var i = 0; i < 6; i++) (function (i) {
         setTimeout(function () {
           var n = document.createElement('span');
           n.className = 'hover-note';
@@ -861,6 +869,7 @@
           setTimeout(function () { n.remove(); }, 1600);
         }, i * 110);
       })(i);
+      try { sessionStorage.setItem('bg-jam', noteHovers + 1); } catch (e) {}
       if (++noteHovers === 4 && find('jam')) setTimeout(function () { toast('♫ Jam session. Hear the real stuff on Spotify.'); }, 500);
     });
   });
@@ -868,7 +877,7 @@
   document.querySelectorAll('[data-hover="glab"]').forEach(function (el) {
     var busy = false;
     el.addEventListener('pointerenter', function (e) {
-      if (e.pointerType !== 'mouse' || busy) return;
+      if (busy) return;
       busy = true;
       var r = el.getBoundingClientRect();
       var g = document.createElement('img');

@@ -903,6 +903,7 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .glab-runner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .glab-runner.running { animation: run-across 2.6s linear forwards; }
 .glab-runner.caught { animation: none; }
+@media (prefers-reduced-motion: reduce) { .glab-runner.running { animation: none !important; transform: translateX(14px); } }
 @keyframes run-across { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
 
 /* The Glimmerstone, lying in the grass */

@@ -75,6 +75,7 @@ class: about
       fly('<span class="duck">🦆</span><span class="quack">go ducks</span>', 'duck-walk', 6000);
       tone(520, 0, 0.18, 'sawtooth', 300, 0.1);
       tone(500, 0.25, 0.18, 'sawtooth', 280, 0.1);
+      Secrets.find('quack');
     },
     waves: function (el) {
       fly('<svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q 75 0 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z"/></svg>', 'wave-sweep', 3200);
