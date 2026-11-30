@@ -10,15 +10,10 @@ class: about
 <div class="prose">
   <p>I live in <button class="clicky word" type="button" data-gag="local">Orange County, CA</button>, I <a class="word" data-hover="notes" href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c">make music</a>, and I <button class="clicky word" type="button" data-gag="build">build stuff</button>. Most recently: <a class="word glab-caps" data-hover="glab" href="/glabimals/">GLABIMALS</a>.</p>
 
-  <p>I made the first version of this website in college, <button class="clicky" type="button" data-secret="oldtimes" data-cycle="[&quot;back when phones still had headphone jacks.&quot;, &quot;back when “the cloud” was just weather.&quot;, &quot;back when this was the best website on the internet. (It wasn’t.)&quot;]">back in 2014.</button> It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
-</div>
+  <p>I went to the <button class="clicky word" type="button" data-gag="ducks">University of Oregon</button>, then got my master’s at <button class="clicky word" type="button" data-gag="waves">Pepperdine</button>.</p>
 
-<h2 class="section-title"><button class="clicky elsewhere" type="button">Elsewhere</button></h2>
-<ul class="link-list">
-  <li><a href="https://www.linkedin.com/in/benglabman/"><span>LinkedIn</span><span class="link-note">The professional one</span></a></li>
-  <li><a href="https://open.spotify.com/artist/0Ph8jtTuzhnriq0pVAIX3c"><span>Spotify</span><span class="link-note">The loud one</span></a></li>
-  <li><a href="https://apps.apple.com/us/app/glabimals/id6803317686"><span>Glabimals on the App Store</span><span class="link-note">The one with pets</span></a></li>
-</ul>
+  <p>I made the first version of this website in high school, <button class="clicky" type="button" data-secret="oldtimes" data-cycle="[&quot;back when phones still had headphone jacks.&quot;, &quot;back when “the cloud” was just weather.&quot;, &quot;back when this was the best website on the internet. (It wasn’t.)&quot;]">back in 2014.</button> It had a page called “Secrets” that didn’t contain any secrets. This version has <span class="secret-total">a lot</span>. <span class="ink">If you can read this, you’re highlighting text for no reason. I respect that.</span></p>
+</div>
 
 <p class="dont"><a href="/no.html" class="runaway">(Don’t click here)</a></p>
 
@@ -74,6 +69,16 @@ class: about
       Secrets.toast('🌊 It’s 72° and sunny. It is always 72° and sunny.');
       Secrets.find('local');
     },
+    ducks: function (el) {
+      fly('<span class="duck">🦆</span><span class="quack">go ducks</span>', 'duck-walk', 6000);
+      tone(520, 0, 0.18, 'sawtooth', 300, 0.1);
+      tone(500, 0.25, 0.18, 'sawtooth', 280, 0.1);
+    },
+    waves: function (el) {
+      fly('<svg viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 Q 75 0 150 60 T 300 60 T 450 60 T 600 60 T 750 60 T 900 60 T 1050 60 T 1200 60 V120 H0 Z"/></svg>', 'wave-sweep', 3200);
+      Secrets.toast('🌊 Pepperdine: the campus has an ocean view and the mascot is a wave. Tough life.');
+      Secrets.find('gowaves');
+    },
     build: (function () {
       var building = false;
       return function (el) {
@@ -101,15 +106,6 @@ class: about
 
   document.querySelectorAll('[data-gag]').forEach(function (el) {
     el.addEventListener('click', function () { gags[el.dataset.gag](el); });
-  });
-
-  // Where is Elsewhere?
-  var ew = document.querySelector('.elsewhere'), e = 0;
-  var places = ['Elsewhere', 'Somewhere else', 'Anywhere but here', 'Over there', 'Here, actually'];
-  ew.addEventListener('click', function () {
-    e = (e + 1) % places.length;
-    ew.textContent = places[e];
-    if (e === places.length - 1) Secrets.find('wander');
   });
 
   // Fact check.

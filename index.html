@@ -29,7 +29,7 @@ class: home
   var waves = 0;
   wave.addEventListener('click', function () {
     if (++waves === 10) {
-      var names = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
+      var names = ['fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
       Secrets.popGlab(names[Math.floor(Math.random() * names.length)], 'hi!! 👋', 9);
       Secrets.find('waveback');
     }
@@ -105,7 +105,6 @@ class: home
 
   // Something small lives at the bottom of the screen. (Real in-game sprites: _1 idle, _2 happy, _5 surprised, _8 asleep.)
   var LINES = {
-    wee: ['blub!', 'you found me!', '*sploosh*'],
     fropo: ['hello.', 'Fropo remains unbothered.', 'I am a rock. I live here.'],
     zippy: ['bzzt!', 'gotta go fast', 'don’t make it weird'],
     grungle: ['*brooding*', 'what.', 'I smell fine.'],
@@ -115,7 +114,7 @@ class: home
     cheezo: ['fastest glabimal alive', 'for 6 seconds', 'I’m tired now'],
     george: ['*rustle*', '…', 'his name is George. I’m George.']
   };
-  var who = Object.keys(LINES)[Math.floor(Math.random() * 9)];
+  var who = Object.keys(LINES)[Math.floor(Math.random() * Object.keys(LINES).length)];
   var peeker = document.querySelector('.peeker');
   if (!peeker) return;
   var img = peeker.querySelector('img');

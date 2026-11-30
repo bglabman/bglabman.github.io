@@ -98,12 +98,12 @@
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where does Ben live, again?' },
     quack:      { name: 'Go Ducks',            where: 'About',      hint: 'Fact-check the About page until it admits the duck part is true.' },
+    gowaves:    { name: 'Go Waves',            where: 'About',      hint: 'Ben did his master’s somewhere with a view. Click it.' },
     build:      { name: 'Under Construction',  where: 'About',      hint: 'Ben builds stuff. Watch him do it.' },
     jam:        { name: 'Jam Session',         where: 'About',      hint: 'Hover over the music. Then again. And again.' },
     jumpout:    { name: 'Jump Out',            where: 'About',      hint: 'Hover over GLABIMALS. Something lives in there.' },
     rebel:      { name: 'Rule Breaker',        where: 'About',      hint: 'It says don’t click it.' },
     factcheck:  { name: 'Fact Check',          where: 'About',      hint: 'The About page claims to be “mostly true.” Question that.' },
-    wander:     { name: 'Wanderlust',          where: 'About',      hint: 'Where exactly is “Elsewhere”?' },
     oldtimes:   { name: 'Back in My Day',      where: 'About',      hint: 'This site was made a long time ago. How long, exactly?' },
     // Glabimals
     pets:       { name: 'Petted Them All',     where: 'Glabimals',  hint: 'Every Glabimal deserves a pat.' },
@@ -512,7 +512,7 @@
     find('hacker');
   };
   WORDS.abracadabra = function () {
-    var names = Object.keys(GLABS);
+    var names = Object.keys(GLABS).filter(function (n) { return n !== 'wee'; });
     popGlab(names[Math.floor(Math.random() * names.length)], '✨ ta-da ✨', 9);
     find('magic');
   };
@@ -766,7 +766,7 @@
       if (++noteHovers === 4 && find('jam')) setTimeout(function () { toast('♫ Jam session. Hear the real stuff on Spotify.'); }, 500);
     });
   });
-  var GLAB_IDS = ['wee', 'fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
+  var GLAB_IDS = ['fropo', 'zippy', 'grungle', 'flae', 'chomploot', 'babuska', 'cheezo', 'george'];
   document.querySelectorAll('[data-hover="glab"]').forEach(function (el) {
     var busy = false;
     el.addEventListener('pointerenter', function (e) {
