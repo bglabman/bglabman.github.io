@@ -150,7 +150,7 @@
     millionaire:{ name: 'Paper Millionaire',   where: 'Arcade',     hint: 'Make a million in the Idle Game. Taxes not included.' },
     // Resume
     hiring:     { name: 'Not Currently Hiring',where: 'Resume',     hint: 'Download the resume.' },
-    print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
+    print:      { name: 'Hard Copy',           where: 'Everywhere', hint: 'Open the print dialog with Cmd/Ctrl+P. You can cancel it.' },
     refs:       { name: 'References Available',where: 'Resume',     hint: 'References are available upon request. Request them.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
@@ -759,6 +759,12 @@
       if (TOUR.every(function (t) { return toured.indexOf(t) !== -1; })) find('grandtour');
     } catch (e) {}
   }
+
+  /* ---------- Hard Copy: print any page (or just open the dialog) ---------- */
+  addEventListener('beforeprint', function () { find('print'); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && (e.key === 'p' || e.key === 'P')) find('print');
+  });
 
   /* ---------- Leave the tab, come back ---------- */
 
