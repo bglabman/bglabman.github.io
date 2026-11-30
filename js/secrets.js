@@ -128,7 +128,6 @@
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
     whale:      { name: 'Big Spender',         where: 'Games',      hint: 'Insert way, way too many coins.' },
-    house:      { name: 'Portal Surfer',       where: 'Games',      hint: 'There’s a portal at the bottom of the Games page. Ride it to every place it goes.' },
     study:      { name: 'Study Break',         where: 'Games',      hint: 'These games are from the college days. Which days, exactly?' },
     // Arcade
     longboi:    { name: 'Long Boi',            where: 'Arcade',     hint: 'Get the snake into double digits. It’s not bragging if it’s true.' },
@@ -148,7 +147,6 @@
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
     selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says everything is clickable, including that sentence. Check.' },
     prize:      { name: 'Rigged (Mostly)',     where: 'Games',      hint: 'The Games heading is a claw machine. Keep playing. It’s rigged, but not forever.' },
-    insatiable: { name: 'Insatiable',          where: 'Games',      hint: 'Want more? Want more than that?' },
     technically:{ name: 'Technically',         where: 'Resume',     hint: 'It’s a resume. Technically. Press on that.' },
     locksmith:  { name: 'Locksmith',           where: 'Secrets',    hint: 'The Vault mention on the Secrets page says it’s locked. Is it?' },
     status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Change it.' },
