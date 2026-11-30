@@ -781,8 +781,8 @@
         el.classList.remove('running'); void el.offsetWidth; el.classList.add('running');
         clearInterval(stepper);
         stepper = setInterval(function () { img.src = '/assets/glab/' + id + '_' + (f++ % 2 ? 3 : 2) + '.png'; }, 120);
-        setTimeout(function () { clearInterval(stepper); }, 1700);
-        setTimeout(run, 7000 + Math.random() * 6000);
+        setTimeout(function () { clearInterval(stepper); }, 2700);
+        setTimeout(run, 6000 + Math.random() * 4000);
       };
       setTimeout(run, 2500 + Math.random() * 2000);
     }
