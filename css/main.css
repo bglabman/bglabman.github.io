@@ -535,7 +535,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .ranch-ask input:focus { outline: none; border-color: #8a5a32; }
 .ranch .ranch-ask button { position: static; padding: .45em .9em; border-radius: 8px; background: #8a5a32; color: #fdf3dc; font-weight: 700; }
 
-.ranch.night::after { content: ""; position: absolute; inset: 0; z-index: 250; background: radial-gradient(ellipse at 50% 40%, rgba(24, 34, 80, .35), rgba(10, 14, 40, .62)); pointer-events: none; }
+.ranch.night::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: 250; background: radial-gradient(ellipse at 50% 40%, rgba(24, 34, 80, .35), rgba(10, 14, 40, .62)); pointer-events: none; }
 
 
 

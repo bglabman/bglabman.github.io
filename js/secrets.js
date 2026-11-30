@@ -129,12 +129,12 @@
     rares:      { name: 'Rare Form',           where: 'Glabimals',  hint: 'There are six rare fireflies in the Forest. Catch every one. Any nights, any order.' },
     // The ranch at the top of the Glabimals page
     memory:     { name: 'Memory Lane',         where: 'Glabimals',  hint: 'The ranch sign says when it was established. Jog its memory.' },
-    wander:     { name: 'Wanderlust',          where: 'Glabimals',  hint: 'The ranch sign points Elsewhere. Where exactly is “Elsewhere”?' },
+    wander:     { name: 'Wanderlust',          where: 'Glabimals',  hint: 'The ranch sign points Elsewhere. Somebody fast has to live on the ranch to go and look.' },
     changelog:  { name: 'Patch Notes',         where: 'Glabimals',  hint: 'There’s a patch in the ranch garden. Every patch has notes.' },
     slither:    { name: 'Sssssecret',          where: 'Glabimals',  hint: 'Something in the ranch’s tall grass goes sssss. Catch it peeking.' },
     lostpost:   { name: 'The Lost Post',       where: 'Glabimals',  hint: 'The ranch fence is missing a post. Somebody knows something.' },
-    monk:       { name: 'Monk Check',          where: 'Glabimals',  hint: 'Fropo sits by the pond, very still. How is the monk doing these days?' },
-    plane:      { name: 'Frequent Flyer',      where: 'Glabimals',  hint: 'Zippy has places to be. Tap until it takes off.' },
+    monk:       { name: 'Monk Check',          where: 'Glabimals',  hint: 'Once Fropo lives on the ranch, keep asking how the monk is doing. Not after midnight; he’s asleep.' },
+    plane:      { name: 'Frequent Flyer',      where: 'Glabimals',  hint: 'Once Zippy lives on the ranch, tap until it takes off. Quickly. Not after midnight.' },
     book:       { name: 'Bookworm',            where: 'Glabimals',  hint: 'Something on the ranch lives in a hole and likes to read.' },
     ama:        { name: 'Ask Me Anything',     where: 'Glabimals',  hint: 'The ranch has a mailbox. Don’t hesitate to reach out.' },
     // Games
@@ -161,7 +161,7 @@
     prize:      { name: 'Rigged (Mostly)',     where: 'Games',      hint: 'The Games heading is a claw machine. Keep playing. It’s rigged, but not forever.' },
     technically:{ name: 'Technically',         where: 'Resume',     hint: 'It’s a resume. Technically. Press on that.' },
     locksmith:  { name: 'Locksmith',           where: 'Secrets',    hint: 'The Vault mention on the Secrets page says it’s locked. Is it?' },
-    status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Change it.' },
+    status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Keep clicking it until it changes its mind.' },
     trespass:   { name: 'Trespasser',          where: 'The Vault',  hint: 'The Vault says it’s a restricted area. Negotiate.' },
     vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
     lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' },
@@ -267,7 +267,13 @@
     setTimeout(function () { s.remove(); }, 1600);
   }
 
-  function reset() { found = []; save(); renderCount(); tiers(); }
+  // Forgetting has to reach the progress that earns secrets too, or a reset ranch never refills.
+  var PROGRESS = ['bg-ranch', 'bg-items', 'bg-flae-glimmer', 'bg-called', 'bg-tour', 'bg-games', 'bg-time', 'bg-visits', 'bg-vault', 'ff-rares'];
+  function reset() {
+    found = []; save();
+    PROGRESS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    renderCount(); tiers();
+  }
 
   function hint() {
     var left = Object.keys(REGISTRY).filter(function (id) { return !has(id); });
@@ -482,7 +488,7 @@
     setTimeout(function () { u.remove(); if (logo) logo.classList.remove('abducted'); toast('The logo has been returned. It doesn’t want to talk about it.'); }, 5200);
     find('ufo');
   };
-  WORDS.earthquake = function () {
+  WORDS.quake = WORDS.earthquake = function () {
     if (!calm()) page().animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-12px,6px) rotate(-1deg)' }, { transform: 'translate(10px,-8px) rotate(1deg)' }, { transform: 'translate(-8px,-4px) rotate(-.5deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 160, iterations: 12 });
     toast('🌎 That was a 4.2. Everyone in California barely looked up.');
     find('quake');
@@ -516,7 +522,7 @@
   WORDS.rain = function () { rain(['💧', '|', '❘'], 70, 'raindrop', 3000); toast('🌧 Beach day cancelled.'); find('rain'); };
   WORDS.konami = function () { toast('That’s… not how the code works. But I respect the confidence.'); find('literal'); };
   WORDS.pizza = function () { rain(['🍕'], 30, 'snowflake pizza', 5000); toast('🍕 Pizza party. Babuska is upset you didn’t ask her.'); find('pizza'); };
-  WORDS.thanks = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
+  WORDS.thanks = WORDS.thankyou = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
   WORDS.sorry = function () { toast('It’s okay. I forgive you. (What did you do?)'); find('sorry'); };
   WORDS.lol = function () {
     if (!calm()) page().animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 500, iterations: 2 });
@@ -747,7 +753,7 @@
     } catch (e) {}
     var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/secrets.html', '/vault/'];
     try {
-      var path = location.pathname.replace(/index\.html$/, '');
+      var path = location.pathname.replace(/index\.html$/, '').replace(/^\/secrets$/, '/secrets.html');
       var toured = JSON.parse(localStorage.getItem('bg-tour')) || [];
       if (TOUR.indexOf(path) !== -1 && toured.indexOf(path) === -1) { toured.push(path); localStorage.setItem('bg-tour', JSON.stringify(toured)); }
       if (TOUR.every(function (t) { return toured.indexOf(t) !== -1; })) find('grandtour');
@@ -778,6 +784,7 @@
     find('console');
     return 'shhh. there are ' + (total() - count()) + ' left. try hint() if you’re stuck.';
   };
+  window.hint = function () { hint(); return 'Look at the page.'; };
 
   function wire() {
   /* ---------- Items lying around (the Glimmerstone) ---------- */
