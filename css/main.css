@@ -604,41 +604,6 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .claw-msg.pop { animation: claw-msg .35s ease-out; }
 @keyframes claw-msg { from { opacity: 0; transform: translateY(-4px); } }
 
-/* Portal surfing. */
-.portal-zone { margin-top: 4rem; }
-.portal-zone h2 { margin-bottom: .35em; }
-.portal-zone .lede { color: var(--muted); max-width: 38rem; }
-.portal-zone .lede a { color: var(--ink); }
-.portal-board { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(1rem, 4vw, 2rem); margin: 1.75rem 0; padding: clamp(1.25rem, 4vw, 2rem); border-radius: 24px; background: var(--deep); color: #F2EEE1; overflow: hidden; position: relative; }
-.portal { all: unset; cursor: pointer; position: relative; width: clamp(7rem, 22vw, 9.5rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
-.portal:focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
-.portal-ring, .portal-core { position: absolute; inset: 0; border-radius: 50%; }
-.portal-ring { background: conic-gradient(from 0deg, #D9AF42, #7C8A52, #3fb6a8, #8a5cf6, #D9AF42); -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%, #000 70%, transparent 72%, transparent 76%, #000 78%); mask: radial-gradient(circle, transparent 52%, #000 54%, #000 70%, transparent 72%, transparent 76%, #000 78%); animation: portal-spin 6s linear infinite; filter: drop-shadow(0 0 10px rgba(217, 175, 66, .45)); }
-.portal-core { inset: 22%; background: radial-gradient(circle at 50% 50%, #F2EEE1 0, #a88cf0 25%, #3b2a6b 60%, #12150E 100%); animation: portal-pulse 2.4s ease-in-out infinite; }
-.portal-label { position: relative; font: 700 .75rem "Courier New", monospace; letter-spacing: .15em; text-transform: uppercase; color: #12150E; background: #F2EEE1; padding: .2rem .5rem; border-radius: 99px; transition: transform .2s; }
-.portal:hover .portal-label { transform: scale(1.08); }
-.portal:hover .portal-ring { animation-duration: 1.5s; }
-.portal.warp .portal-ring { animation: portal-spin .35s linear 3; }
-.portal.warp .portal-core { animation: portal-warp .9s ease-in-out; }
-@keyframes portal-spin { to { transform: rotate(360deg); } }
-@keyframes portal-pulse { 50% { transform: scale(1.08); filter: brightness(1.2); } }
-@keyframes portal-warp { 40% { transform: scale(1.5); filter: brightness(2.2) hue-rotate(90deg); } }
-.portal-dest { min-width: 0; transition: opacity .4s, transform .4s, filter .4s; }
-.portal-dest p { margin: 0; }
-.portal-dest.leaving { opacity: 0; transform: scale(.85) rotate(-4deg); filter: blur(6px); }
-.portal-dest.arriving { animation: portal-arrive .45s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes portal-arrive { from { opacity: 0; transform: scale(1.15); filter: blur(4px); } }
-.portal-kicker { font: 700 .75rem "Courier New", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--pop); }
-.portal-name { font: 600 clamp(1.6rem, 5vw, 2.3rem)/1.1 var(--serif); margin: .25rem 0 .4rem !important; }
-.portal-line { color: #C9C6B2; }
-.portal-log { margin-top: .9rem !important; font: 700 .75rem "Courier New", monospace; letter-spacing: .1em; color: #8f8c78; }
-.glab-extras { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.5rem; }
-.glab-extras li { padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); font-size: 1rem; }
-.glab-extras b { color: var(--ink); font-weight: 600; }
-@media (max-width: 520px) {
-  .portal-board { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-}
-
 /* ==========================================================================
    Resume
    ========================================================================== */

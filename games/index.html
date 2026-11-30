@@ -51,34 +51,6 @@ class: games
   </li>
 </ul>
 
-<section class="portal-zone" aria-labelledby="portal-title">
-  <h2 id="portal-title"><button class="clicky" type="button" data-secret="insatiable" data-cycle="[&quot;Still want more?&quot;, &quot;Even more?&quot;, &quot;Insatiable. I respect it.&quot;]">Want more?</button></h2>
-  <p class="lede">These five are the warm-up. <a href="/glabimals/">Glabimals</a> has 35+ places, and you don’t walk between them. You surf portals. Grab one and see where it spits you out.</p>
-
-  <div class="portal-board">
-    <button class="portal" type="button" aria-label="Surf the portal to another Glabimals place" aria-controls="portal-dest">
-      <span class="portal-ring" aria-hidden="true"></span>
-      <span class="portal-core" aria-hidden="true"></span>
-      <span class="portal-label">Surf it</span>
-    </button>
-    <div class="portal-dest" id="portal-dest" aria-live="polite">
-      <p class="portal-kicker">Now arriving</p>
-      <p class="portal-name">Somewhere</p>
-      <p class="portal-line">The portal is open. It’s been open this whole time. Press it.</p>
-      <p class="portal-log"><span class="portal-seen">0</span> / <span class="portal-total">0</span> places visited</p>
-    </div>
-  </div>
-
-  <ul class="glab-extras">
-    <li><b>Colonize an island.</b> Plant a flag, start a tiny civilization, and govern it like you’ve read one book about it.</li>
-    <li><b>Breed them.</b> Two Glabimals walk through a door. Something new walks out. Nobody asks follow-up questions.</li>
-    <li><b>Hunt the stones.</b> Every place hides one. Some hide them politely. Most don’t.</li>
-    <li><b>Take everyone to space.</b> They did not pack. They are going anyway.</li>
-  </ul>
-
-  <p><a class="store-btn" href="{{ site.glabimals_app_store }}">Get Glabimals free <span aria-hidden="true">↗</span></a></p>
-</section>
-
 <script src="/js/claw.js"></script>
 <script>
 (function () {
@@ -117,62 +89,6 @@ class: games
       document.querySelector('.cabinets').classList.add('free-play');
       Secrets.find('coin');
     }
-  });
-
-  /* ---------- Portal surfing (a tiny tour of Glabimals) ---------- */
-  var PLACES = [
-    ['Shellback Island', 'A lovely little island. It’s a giant turtle. It’s fine. Tap before the tide.'],
-    ['Sky Island', 'Stack your Glabimals as high as you dare. Gravity is undefeated, but it’s never met Grungle.'],
-    ['Pinball Palace', 'Three tables. A portcullis. An oubliette. The king will see you now.'],
-    ['The Desert', 'Match three in the heat. Mind the cactus. Something out here is spinning a strange wheel.'],
-    ['Glab Putt', 'Mini golf with pixel physics and zero mercy. Somewhere out there is a golden putter.'],
-    ['The Castle', 'A castle with a temper. Climb it floor by floor. It does not want you to.'],
-    ['The Forest', 'Catch fireflies in the dark. Keep the streak alive. Stay for the moonset.'],
-    ['The Ranch', 'A fishing spot, a vending machine, and an alarming amount of things hidden in both.'],
-    ['The Haunted House', 'It’s haunted. You brought something stronger than a flashlight.'],
-    ['Baseball','Your Glabimals take the field. Some of them understand baseball. Bloopi understands home runs.'],
-    ['The Glabyss', 'Build your strongest team and go down. Way, way down. Bring snacks.'],
-    ['The Moon', 'There are tide pools on the moon. Don’t ask how. Just look in them.'],
-    ['The Caves', 'Dark, damp, and there’s a chest. There’s always a chest.'],
-    ['The Oasis', 'Water in the middle of nowhere. Ten rounds. Round ten is personal.'],
-    ['The Void', 'There’s nothing here. Say something anyway. It talks back.'],
-    ['Space', 'You can take your pets to space. They did not pack. They’re going anyway.']
-  ];
-  var portal = document.querySelector('.portal');
-  var dest = document.querySelector('.portal-dest');
-  var pName = dest.querySelector('.portal-name');
-  var pLine = dest.querySelector('.portal-line');
-  var pSeen = dest.querySelector('.portal-seen');
-  dest.querySelector('.portal-total').textContent = PLACES.length;
-  var seen = {}, deck = [], last = -1, surfing = false;
-  try { seen = JSON.parse(localStorage.getItem('portal-seen') || '{}') || {}; } catch (e) {}
-  function seenCount() { return Object.keys(seen).filter(function (k) { return k < PLACES.length; }).length; }
-  pSeen.textContent = seenCount();
-  function draw() {
-    if (!deck.length) {
-      deck = PLACES.map(function (_, i) { return i; }).sort(function () { return Math.random() - .5; });
-      if (deck[0] === last) deck.push(deck.shift());
-    }
-    return deck.shift();
-  }
-  portal.addEventListener('click', function () {
-    if (surfing) return;
-    surfing = true;
-    var i = draw(); last = i;
-    portal.classList.remove('warp'); void portal.offsetWidth; portal.classList.add('warp');
-    dest.classList.add('leaving');
-    beep([523, 659, 784, 1047].map(function (f) { return f * (0.9 + Math.random() * 0.2); }), 'sine', 0.05);
-    setTimeout(function () {
-      pName.textContent = PLACES[i][0];
-      pLine.textContent = PLACES[i][1];
-      seen[i] = 1;
-      try { localStorage.setItem('portal-seen', JSON.stringify(seen)); } catch (e) {}
-      pSeen.textContent = seenCount();
-      dest.classList.remove('leaving');
-      dest.classList.add('arriving');
-      setTimeout(function () { dest.classList.remove('arriving'); surfing = false; }, calm ? 0 : 450);
-      if (seenCount() >= PLACES.length) Secrets.find('house');
-    }, calm ? 0 : 420);
   });
 })();
 </script>
