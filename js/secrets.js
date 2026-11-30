@@ -108,11 +108,21 @@
     // Glabimals
     credit:     { name: 'Credit Where Due',    where: 'Glabimals',  hint: 'Who really made this game?' },
     boom:       { name: 'Population Boom',     where: 'Glabimals',  hint: 'There are 60+ more. Are you sure?' },
-    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Stare at the big Meet the Glabimals picture. Keep staring.' },
+    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Watch the ranch. Just watch them for a while.' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
     jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Fill the jar. Really fill it. Fifty should do it.' },
+    // The ranch at the top of the Glabimals page
+    memory:     { name: 'Memory Lane',         where: 'Glabimals',  hint: 'The ranch sign says when it was established. Jog its memory.' },
+    wander:     { name: 'Wanderlust',          where: 'Glabimals',  hint: 'The ranch sign points Elsewhere. Where exactly is “Elsewhere”?' },
+    changelog:  { name: 'Patch Notes',         where: 'Glabimals',  hint: 'There’s a patch in the ranch garden. Every patch has notes.' },
+    slither:    { name: 'Sssssecret',          where: 'Glabimals',  hint: 'Something in the ranch’s tall grass goes sssss. Catch it peeking.' },
+    lostpost:   { name: 'The Lost Post',       where: 'Glabimals',  hint: 'The ranch fence is missing a post. Somebody knows something.' },
+    monk:       { name: 'Monk Check',          where: 'Glabimals',  hint: 'Fropo sits by the pond, very still. How is the monk doing these days?' },
+    plane:      { name: 'Frequent Flyer',      where: 'Glabimals',  hint: 'Zippy has places to be. Tap until it takes off.' },
+    book:       { name: 'Bookworm',            where: 'Glabimals',  hint: 'Something on the ranch lives in a hole and likes to read.' },
+    ama:        { name: 'Ask Me Anything',     where: 'Glabimals',  hint: 'The ranch has a mailbox. Don’t hesitate to reach out.' },
     // Games
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
@@ -613,7 +623,7 @@
 
   var rageClicks = [];
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a, button, input, label, select, textarea, canvas, video, .term, dialog')) return;
+    if (e.target.closest && e.target.closest('a, button, input, label, select, textarea, canvas, video, .term, dialog, .ranch')) return;
     var now = Date.now();
     rageClicks = rageClicks.filter(function (t) { return now - t < 2500; });
     rageClicks.push(now);
@@ -665,7 +675,7 @@
   /* ---------- Triple-clicks, loyalty, and the grand tour ---------- */
 
   document.addEventListener('click', function (e) {
-    if (e.detail === 3 && !(e.target.closest && e.target.closest('button, a, input, canvas'))) {
+    if (e.detail === 3 && !(e.target.closest && e.target.closest('button, a, input, canvas, .ranch'))) {
       if (find('triple')) setTimeout(function () { toast('Three clicks. Committed.'); }, 600);
     }
   });

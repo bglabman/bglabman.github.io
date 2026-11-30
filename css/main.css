@@ -452,8 +452,79 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 
 .g-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
 .g-hero h1 { font-size: clamp(3rem, 10vw, 6rem); }
-.g-hero-art { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
-.g-hero-art:hover { transform: rotate(-1deg) scale(1.02); }
+
+/* ---------- The ranch: a few Glabimals hanging out, like in the game ----------
+   Ground and props are 1px-per-pixel art (120 x 150), scaled up crisp.
+   Positions are in % of that grid; js/ranch.js does the wandering. */
+.ranch { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #56873e; transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.ranch:hover, .ranch:focus-within { transform: rotate(0); }
+.ranch img { display: block; image-rendering: pixelated; pointer-events: none; -webkit-user-drag: none; }
+.ranch-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ranch button { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.ranch button:focus-visible { outline: 2px solid var(--pop); outline-offset: 2px; border-radius: 6px; }
+.ranch-spot img { width: 100%; height: auto; }
+.ranch-gap { left: 73%; top: 5%; width: 8.5%; height: 8%; z-index: 5; }
+.ranch-patch { left: 6.5%; top: 79.5%; width: 20%; height: 12.5%; z-index: 5; }
+.ranch-hole { left: 79.5%; top: 82%; width: 9%; height: 5%; z-index: 5; }
+.ranch-tuft { left: 25%; top: 60.5%; width: 10.8%; z-index: 76; }
+.ranch-mailbox { left: 83.5%; top: 11.5%; width: 10.8%; z-index: 20; }
+.ranch-mailbox:hover img, .ranch-patch:hover, .ranch-tuft:hover img:last-child { filter: brightness(1.08); }
+.ranch-tuft > img { position: relative; z-index: 1; }
+.ranch-tuft.rustle > img { animation: rustle .5s ease-in-out; transform-origin: 50% 100%; }
+@keyframes rustle { 25% { transform: skewX(-8deg); } 50% { transform: skewX(7deg); } 75% { transform: skewX(-4deg); } }
+/* Things that peek out of the ground: clipped at ground level, then slide up */
+.ranch-peek { position: absolute; left: 50%; bottom: 55%; width: 70%; height: 220%; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+.ranch-peek img { position: absolute; left: 0; bottom: 0; width: 100%; transform: translateY(105%); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
+.ranch-hole .ranch-peek { width: 120%; height: 200%; bottom: 40%; }
+.ranch-spot.out .ranch-peek img { transform: translateY(0); }
+.ranch-mailbox.flagged img { animation: mail .6s ease-in-out; transform-origin: 50% 100%; }
+@keyframes mail { 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
+
+.ranch-sign { position: absolute; left: 8%; top: 38.5%; z-index: 55; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2cqw; }
+.ranch .ranch-board { position: relative; font: 800 2.7cqw/1 ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: #fdf3dc; background: #8a5a32; border: .55cqw solid #5e3b1e; border-radius: .7cqw; padding: 1cqw 1.6cqw; box-shadow: 0 .7cqw 0 rgba(0, 0, 0, .25); transition: transform .2s cubic-bezier(.3, 1.6, .5, 1); }
+.ranch .ranch-board:hover { transform: translateY(-1px) rotate(-1deg); color: #fff; }
+.ranch .ranch-elsewhere { transform: rotate(-4deg); margin-left: 2.5cqw; }
+.ranch .ranch-elsewhere:hover { transform: rotate(-6deg) translateX(2px); }
+
+.critter { width: 20%; aspect-ratio: 1; }
+.critter::before { content: ""; position: absolute; left: 30%; right: 30%; bottom: 7%; height: 7%; border-radius: 50%; background: rgba(0, 0, 0, .18); }
+.critter-body { position: absolute; inset: 0; }
+.critter-body img { width: 100%; height: 100%; }
+.critter.left .critter-body img { transform: scaleX(-1); }
+.critter.flying::before { opacity: 0; }
+.critter[hidden] { display: none; }
+.glint { position: absolute; width: 3.6cqw; height: 3.6cqw; margin: -1.8cqw 0 0 -1.8cqw; pointer-events: none; filter: drop-shadow(0 0 2px rgba(255, 236, 140, .9)); }
+.glint::before, .glint::after { content: ""; position: absolute; background: #fff59e; border-radius: 1px; }
+.glint::before { left: 39%; width: 22%; top: 0; bottom: 0; }
+.glint::after { top: 39%; height: 22%; left: 0; right: 0; }
+.ranch-z { position: absolute; z-index: 260; font: 800 3cqw/1 ui-monospace, Menlo, monospace; color: #e8f0ff; pointer-events: none; animation: z-up 2.4s ease-out forwards; }
+@keyframes z-up { from { opacity: 0; transform: translate(0, 0); } 20% { opacity: 1; } to { opacity: 0; transform: translate(3cqw, -8cqw); } }
+
+.ranch-say { position: absolute; z-index: 300; width: max-content; max-width: 62cqw; transform: translate(-50%, -100%); padding: .45em .7em; border-radius: 9px; background: #fffaf0; color: #2A3023; font: 600 max(11px, 3.2cqw)/1.3 var(--sans); text-align: center; box-shadow: 0 2px 0 rgba(0, 0, 0, .22), 0 6px 16px rgba(0, 0, 0, .18); pointer-events: none; animation: say-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+.ranch-say::after { content: ""; position: absolute; left: var(--tail, 50%); bottom: -5px; width: 10px; height: 10px; margin-left: -5px; background: inherit; transform: rotate(45deg); }
+.ranch-say.below { transform: translate(-50%, 0); }
+.ranch-say.below::after { bottom: auto; top: -5px; }
+.ranch-say.note { max-width: 66cqw; text-align: left; font: 500 max(10.5px, 2.9cqw)/1.45 ui-monospace, Menlo, monospace; background: #f6ecd0; }
+.ranch-say.note b { display: block; margin-bottom: .2em; letter-spacing: .06em; }
+.ranch-say.bye { animation: say-out .25s ease-in forwards; }
+@keyframes say-in { from { opacity: 0; translate: 0 6px; scale: .85; } }
+@keyframes say-out { to { opacity: 0; translate: 0 -4px; } }
+.ranch-heart { position: absolute; z-index: 290; color: #ff6b8a; font-size: max(14px, 4.4cqw); pointer-events: none; animation: heart-up 1.1s ease-out forwards; }
+@keyframes heart-up { from { opacity: 0; transform: translate(-50%, 0) scale(.6); } 20% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -9cqw) scale(1.1); } }
+.ranch-gem { position: absolute; z-index: 295; width: 7cqw; pointer-events: none; animation: gem-up 1.9s cubic-bezier(.2, .9, .3, 1) forwards; }
+.ranch-gem img { width: 100%; }
+.ranch-gem::after { content: ""; position: absolute; right: -12%; top: -8%; width: 30%; height: 30%; background: linear-gradient(#f8f0dc, #f8f0dc) center / 100% 22% no-repeat, linear-gradient(#f8f0dc, #f8f0dc) center / 22% 100% no-repeat; animation: blink .36s steps(1) infinite; }
+@keyframes gem-up { from { opacity: 0; transform: translate(-50%, 0) scale(.5); } 15% { opacity: 1; transform: translate(-50%, -4cqw) scale(1.1); } 75% { opacity: 1; transform: translate(-50%, -9cqw) scale(1); } to { opacity: 0; transform: translate(-50%, -11cqw) scale(1); } }
+@keyframes blink { 50% { opacity: 0; } }
+
+.ranch-ask { position: absolute; left: 6%; right: 6%; bottom: 5%; z-index: 400; padding: 3.2cqw; border-radius: 12px; background: #fffaf0; color: #2A3023; box-shadow: 0 10px 30px rgba(0, 0, 0, .35); font: 600 max(13px, 3.4cqw)/1.3 var(--sans); animation: say-in .3s cubic-bezier(.3, 1.6, .5, 1); }
+.ranch-ask[hidden] { display: none; }
+.ranch-ask-row { display: flex; gap: .5em; margin-top: .5em; }
+.ranch-ask input { flex: 1; min-width: 0; padding: .45em .6em; border: 2px solid #d8c9a0; border-radius: 8px; background: #fff; color: #2A3023; font: 500 max(14px, 3.4cqw)/1.2 var(--sans); }
+.ranch-ask input:focus { outline: none; border-color: #8a5a32; }
+.ranch .ranch-ask button { position: static; padding: .45em .9em; border-radius: 8px; background: #8a5a32; color: #fdf3dc; font-weight: 700; }
+
+.ranch.night::after { content: ""; position: absolute; inset: 0; z-index: 250; background: radial-gradient(ellipse at 50% 40%, rgba(24, 34, 80, .35), rgba(10, 14, 40, .62)); pointer-events: none; }
 
 
 
@@ -836,7 +907,7 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 @media (max-width: 720px) {
   .g-hero { grid-template-columns: 1fr; }
-  .g-hero-art { max-width: 340px; }
+  .ranch { max-width: 420px; }
 }
 
 /* ---------- Motion preferences ---------- */
