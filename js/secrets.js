@@ -14,8 +14,8 @@
     r_chomploot:{ name: 'Chomploot Moved In',  where: 'The Ranch',  hint: 'Chomploot is sitting on the page that doesn’t exist. Click him.' },
     r_grungle:  { name: 'Grungle Moved In',    where: 'The Ranch',  hint: 'Grungle lurks on the page you were told not to click.' },
     r_george:   { name: 'George Moved In',     where: 'The Ranch',  hint: 'There is a bush on the Resume page. His name is George.' },
-    r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy runs laps through the Arcade. Be quick.' },
-    r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo naps wherever the secrets are kept.' },
+    r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy naps wherever the secrets are kept.' },
+    r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo runs laps through the Arcade. Be quick.' },
     r_flae:     { name: 'Flae Moved In',       where: 'The Ranch',  hint: 'Something warm is locked in the Vault.' },
     stone:      { name: 'Shiny',               where: 'The Ranch',  hint: 'A Glimmerstone glints somewhere in the Forest after dark.' },
     glimmer:    { name: 'Glimmer Time',        where: 'The Ranch',  hint: 'Give Flae something shiny.' },
@@ -284,8 +284,8 @@
     chomploot: { name: 'Chomploot', where: 'a page that doesn’t exist' },
     grungle:   { name: 'Grungle',   where: 'Don’t Click Here' },
     george:    { name: 'George',    where: 'Resume' },
-    zippy:     { name: 'Zippy',     where: 'the Arcade' },
-    cheezo:    { name: 'Cheezo',    where: 'Secrets' },
+    zippy:     { name: 'Zippy',     where: 'Secrets' },
+    cheezo:    { name: 'Cheezo',    where: 'the Arcade' },
     flae:      { name: 'Flae',      where: 'the Vault' }
   };
   function ranch() { try { return (JSON.parse(localStorage.getItem(RANCH_KEY)) || []).filter(function (id) { return RANCH[id]; }); } catch (e) { return []; } }
@@ -805,8 +805,8 @@
         el.classList.remove('running'); void el.offsetWidth; el.classList.add('running');
         clearInterval(stepper);
         stepper = setInterval(function () { img.src = '/assets/glab/' + id + '_' + (f++ % 2 ? 3 : 2) + '.png'; }, 120);
-        setTimeout(function () { clearInterval(stepper); }, 1700);
-        setTimeout(run, 7000 + Math.random() * 6000);
+        setTimeout(function () { clearInterval(stepper); }, 2700);
+        setTimeout(run, 6000 + Math.random() * 4000);
       };
       setTimeout(run, 2500 + Math.random() * 2000);
     }

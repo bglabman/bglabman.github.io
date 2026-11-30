@@ -898,9 +898,10 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .moving-out { animation: move-out .9s cubic-bezier(.4, 0, .6, 1) forwards; pointer-events: none; }
 @keyframes move-out { 30% { transform: translateY(-40px) scale(1.15); } 100% { transform: translateY(-160px) scale(.2); opacity: 0; } }
 .glab-hide .bubble { white-space: nowrap; }
-.glab-runner { all: unset; position: fixed; bottom: 6px; left: 0; z-index: 35; width: 52px; cursor: pointer; transform: translateX(-80px); }
+.glab-runner { all: unset; position: fixed; bottom: 6px; left: 0; z-index: 35; width: 60px; cursor: pointer; transform: translateX(-80px); -webkit-tap-highlight-color: transparent; }
+.glab-runner::before { content: ""; position: absolute; inset: -18px -22px -6px; } /* a forgiving hit area around the sprite */
 .glab-runner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.glab-runner.running { animation: run-across 1.6s linear forwards; }
+.glab-runner.running { animation: run-across 2.6s linear forwards; }
 .glab-runner.caught { animation: none; }
 @keyframes run-across { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
 
