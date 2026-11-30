@@ -138,12 +138,7 @@
     millionaire:{ name: 'Paper Millionaire',   where: 'Arcade',     hint: 'Make a million in the Idle Game. Taxes not included.' },
     // Resume
     hiring:     { name: 'Not Currently Hiring',where: 'Resume',     hint: 'Download the resume.' },
-    skills:     { name: 'Skill Issue',         where: 'Resume',     hint: 'Skills can be improved with practice.' },
     print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
-    overachiever: { name: 'Overachiever',      where: 'Resume',     hint: 'The objective was achieved. Achieve it harder.' },
-    ducks:      { name: 'School Spirit',       where: 'Resume',     hint: 'Go Ducks. Louder.' },
-    versions:   { name: 'Version Control',     where: 'Resume',     hint: 'Every musician has a file called final_final. Open it.' },
-    humble:     { name: 'Humblebrag',          where: 'Resume',     hint: 'The surfing line says it’s more than most people can say. Say more.' },
     refs:       { name: 'References Available',where: 'Resume',     hint: 'References are available upon request. Request them.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
