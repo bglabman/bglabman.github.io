@@ -275,19 +275,19 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .peeker {
   all: unset;
   position: fixed;
-  bottom: -14px;
+  bottom: -6px;
   left: 12%;
   width: 64px;
   cursor: pointer;
   z-index: 30;
   transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
-  transform: translateY(70%);
+  transform: translateY(18%);
 }
 .peeker img { width: 100%; display: block; image-rendering: pixelated; }
-.peeker:hover, .peeker:focus-visible, .peeker.asleep { transform: translateY(35%); }
+.peeker:hover, .peeker:focus-visible, .peeker.asleep { transform: translateY(0); }
 .peeker.hop { animation: hop .7s cubic-bezier(.3, 1.4, .5, 1); }
 .peeker.gone { transform: translateY(140%); pointer-events: none; }
-@keyframes hop { 0% { transform: translateY(70%); } 45% { transform: translateY(-80%) rotate(-8deg); } 100% { transform: translateY(70%); } }
+@keyframes hop { 0% { transform: translateY(18%); } 45% { transform: translateY(-80%) rotate(-8deg); } 100% { transform: translateY(18%); } }
 .bubble {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -451,7 +451,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
    Glabimals
    ========================================================================== */
 
-.g-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.g-hero { max-width: 44rem; }
 .g-hero h1 { font-size: clamp(3rem, 10vw, 6rem); }
 .g-hero .claw-head { margin-top: .75em; }
 .g-hero .claw-machine { padding-right: 0; }
@@ -461,8 +461,14 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 /* ---------- The ranch: a few Glabimals hanging out, like in the game ----------
    Ground and props are 1px-per-pixel art (120 x 150), scaled up crisp.
    Positions are in % of that grid; js/ranch.js does the wandering. */
-.ranch { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #56873e; transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.ranch:hover, .ranch:focus-within { transform: rotate(0); }
+/* The ranch is a place, not a picture: a wide field that runs edge to edge, with the
+   original 120x150 ranch art in the middle and the Glabimals free to roam all of it. */
+.ranch-land { --rh: min(600px, 125vw); position: relative; width: 100vw; height: var(--rh); margin: 3.5rem calc(50% - 50vw) 0; overflow: hidden; background: #56873e; }
+.ranch-land::before, .ranch-land::after { content: ""; position: absolute; left: 0; right: 0; height: 28px; z-index: 300; pointer-events: none; }
+.ranch-land::before { top: 0; background: linear-gradient(var(--bg), transparent); }
+.ranch-land::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+.ranch-wide { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); image-rendering: pixelated; pointer-events: none; user-select: none; }
+.ranch { position: absolute; top: 0; left: 50%; width: calc(var(--rh) * .8); height: var(--rh); transform: translateX(-50%); overflow: visible; background: none; container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .ranch img { display: block; image-rendering: pixelated; pointer-events: none; -webkit-user-drag: none; }
 .ranch-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ranch button { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -861,14 +867,48 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 @keyframes glab-jump { 0% { transform: translateY(40px) scale(.3); opacity: 0; } 18% { opacity: 1; } 45% { transform: translateY(-38px) scale(1.05) rotate(-8deg); opacity: 1; } 72% { transform: translateY(-12px) rotate(6deg); opacity: 1; } 100% { transform: translateY(40px) scale(.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .jump-glab { animation: none; } }
 
+/* Ranch: empty state and the roster of who's moved in */
+.ranch-empty { position: absolute; left: 50%; top: 50%; z-index: 250; transform: translate(-50%, -50%); width: min(26rem, 86vw); padding: 1.1rem 1.3rem; border-radius: 14px; background: rgba(27, 31, 22, .86); color: #F2EEE1; text-align: center; font: 500 .98rem/1.5 var(--sans); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.ranch-empty b { color: #D9AF42; }
+.ranch-roster { margin-top: 2.5rem; }
+.ranch-roster h2 { margin-bottom: .3em; }
+.roster { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+@media (max-width: 560px) { .roster { grid-template-columns: repeat(2, 1fr); } }
+.roster li { display: grid; justify-items: center; gap: .2rem; padding: .8rem .5rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.roster img { width: 60px; height: auto; image-rendering: pixelated; }
+.roster .r-name { font: 600 1rem var(--serif); }
+.roster .r-hint { font-size: .8rem; line-height: 1.35; color: var(--muted); }
+.roster li.missing img { filter: brightness(0) opacity(.35); }
+.roster li.missing .r-name { color: var(--muted); letter-spacing: .15em; }
+.roster li.home { border-color: var(--accent); }
+
+/* Glabimals hiding around the site */
+.glab-hide { all: unset; position: fixed; z-index: 35; width: 58px; cursor: pointer; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); -webkit-tap-highlight-color: transparent; }
+.glab-hide img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.glab-hide:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 8px; }
+.glab-hide.peek-bottom { bottom: -4px; width: 64px; transform: translateY(4%); }
+.glab-hide.peek-bottom:hover, .glab-hide.peek-bottom:focus-visible { transform: translateY(-8%); }
+.glab-hide.peek-right { right: -6px; transform: translateX(30%) rotate(-8deg); }
+.glab-hide.peek-right:hover, .glab-hide.peek-right:focus-visible { transform: translateX(6%) rotate(-4deg); }
+.glab-hide.inline { position: relative; display: inline-block; vertical-align: middle; width: 1.1em; z-index: 1; transform: none; }
+.glab-hide.inline:hover { transform: translateY(-3px) rotate(-6deg); }
+.cv-head h1 .glab-hide.inline { width: .85em; margin-left: .1em; }
+.vault-flae.inline { position: absolute; width: 64px; left: calc(50% + 2.4rem); bottom: .4rem; }
+.glab-inner { display: block; }
+.moving-out { animation: move-out .9s cubic-bezier(.4, 0, .6, 1) forwards; pointer-events: none; }
+@keyframes move-out { 30% { transform: translateY(-40px) scale(1.15); } 100% { transform: translateY(-160px) scale(.2); opacity: 0; } }
+.glab-hide .bubble { white-space: nowrap; }
+.glab-runner { all: unset; position: fixed; bottom: 6px; left: 0; z-index: 35; width: 52px; cursor: pointer; transform: translateX(-80px); }
+.glab-runner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.glab-runner.running { animation: run-across 1.6s linear forwards; }
+.glab-runner.caught { animation: none; }
+@keyframes run-across { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */
 
-@media (max-width: 720px) {
-  .g-hero { grid-template-columns: 1fr; }
-  .ranch { max-width: 420px; }
-}
+
 
 /* ---------- Motion preferences ---------- */
 

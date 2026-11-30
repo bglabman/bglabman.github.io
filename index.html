@@ -113,7 +113,7 @@ class: home
     cheezo: ['fastest glabimal alive', 'for 6 seconds', 'I’m tired now'],
     george: ['*rustle*', '…', 'his name is George. I’m George.']
   };
-  var who = Object.keys(LINES)[Math.floor(Math.random() * Object.keys(LINES).length)];
+  var who = 'fropo';
   var peeker = document.querySelector('.peeker');
   if (!peeker) return;
   var img = peeker.querySelector('img');
@@ -137,6 +137,7 @@ class: home
   if (Secrets.isNight) { asleep = true; frame(8); peeker.classList.add('asleep'); }
   peeker.addEventListener('click', function () {
     Secrets.find('peeker');
+    if (Secrets.collect && Secrets.collect('fropo')) { say('see you at the ranch!'); return; }
     if (asleep) {
       nudges++;
       if (nudges < 4) return say(['shhh. it’s sleeping.', 'zzz…', 'it’s still sleeping'][nudges - 1]);

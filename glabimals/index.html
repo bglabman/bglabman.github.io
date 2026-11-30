@@ -14,8 +14,11 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
     <p><a class="store-btn" href="{{ site.glabimals_app_store }}">Free on the App Store <span aria-hidden="true">↗</span></a></p>
     <p class="prize-tray" hidden>PRIZES <span class="prize-letters"></span></p>
   </div>
-  <div class="ranch" role="group" aria-label="The ranch. A few Glabimals hang out here: Fropo, Zippy, Cheezo, George, Chomploot, and Flae, who is a Glimmer. Tap anything." data-dwell="hypno" data-dwell-ms="6000" data-dwell-msg="You are getting very sleepy… you want to download Glabimals… (Snap out of it.)">
-    <img class="ranch-ground" src="/assets/glabimals/ranch/ground.png" alt="" width="120" height="150" fetchpriority="high">
+</section>
+
+<section class="ranch-land" aria-label="The ranch">
+  <img class="ranch-wide" src="/assets/glabimals/ranch/ground-wide.png" alt="" width="480" height="150" fetchpriority="high">
+  <div class="ranch" role="group" aria-label="Your ranch. Glabimals you find around the site live here. Tap anything." data-dwell="hypno" data-dwell-ms="6000" data-dwell-msg="You are getting very sleepy… you want to download Glabimals… (Snap out of it.)">
     <button class="ranch-spot ranch-gap" type="button" aria-label="The fence. One post is missing."></button>
     <button class="ranch-spot ranch-patch" type="button" aria-label="The garden patch"></button>
     <button class="ranch-spot ranch-hole" type="button" aria-label="A little hole in the ground"><span class="ranch-peek"><img class="ranch-worm" src="/assets/glabimals/ranch/worm.png" alt="" width="13" height="12"></span></button>
@@ -33,6 +36,13 @@ image_alt: "Glabimals: 60+ pixel pets, 35+ places, and every single one of them 
       </div>
     </form>
   </div>
+  <p class="ranch-empty" hidden>The ranch is empty. <b>The Glabimals are hiding around this website.</b> Find one and it’ll move in here.</p>
+</section>
+
+<section class="ranch-roster" aria-labelledby="roster-title">
+  <h2 id="roster-title">Who lives here</h2>
+  <p class="muted roster-count"></p>
+  <ol class="roster"></ol>
 </section>
 
 <section class="g-cta">
