@@ -14,8 +14,8 @@
     r_chomploot:{ name: 'Chomploot Moved In',  where: 'The Ranch',  hint: 'Chomploot is wherever pages go missing.' },
     r_grungle:  { name: 'Grungle Moved In',    where: 'The Ranch',  hint: 'Grungle lurks on the page you were told not to click.' },
     r_george:   { name: 'George Moved In',     where: 'The Ranch',  hint: 'There is a bush on the Resume page. His name is George.' },
-    r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy runs laps through the Arcade. Be quick.' },
-    r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo naps wherever the secrets are kept.' },
+    r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy naps wherever the secrets are kept.' },
+    r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo runs laps through the Arcade. Be quick.' },
     r_flae:     { name: 'A Glimmer Moved In',  where: 'The Ranch',  hint: 'Something warm and sparkly is locked in the Vault.' },
     fullranch:  { name: 'Full Ranch',          where: 'The Ranch',  hint: 'Find all eight Glabimals and bring them home.' },
     // Everywhere
@@ -283,8 +283,8 @@
     chomploot: { name: 'Chomploot', where: 'a page that doesn’t exist' },
     grungle:   { name: 'Grungle',   where: 'Don’t Click Here' },
     george:    { name: 'George',    where: 'Resume' },
-    zippy:     { name: 'Zippy',     where: 'the Arcade' },
-    cheezo:    { name: 'Cheezo',    where: 'Secrets' },
+    zippy:     { name: 'Zippy',     where: 'Secrets' },
+    cheezo:    { name: 'Cheezo',    where: 'the Arcade' },
     flae:      { name: 'Flae',      where: 'the Vault' }
   };
   function ranch() { try { return (JSON.parse(localStorage.getItem(RANCH_KEY)) || []).filter(function (id) { return RANCH[id]; }); } catch (e) { return []; } }
