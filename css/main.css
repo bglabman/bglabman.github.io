@@ -476,18 +476,8 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .ranch-spot img { width: 100%; height: auto; }
 .ranch-gap { left: 73%; top: 5%; width: 8.5%; height: 8%; z-index: 5; }
 .ranch-patch { left: 6.5%; top: 79.5%; width: 20%; height: 12.5%; z-index: 5; }
-.ranch-hole { left: 79.5%; top: 82%; width: 9%; height: 5%; z-index: 5; }
-.ranch-tuft { left: 25%; top: 60.5%; width: 10.8%; z-index: 76; }
 .ranch-mailbox { left: 83.5%; top: 11.5%; width: 10.8%; z-index: 20; }
-.ranch-mailbox:hover img, .ranch-patch:hover, .ranch-tuft:hover img:last-child { filter: brightness(1.08); }
-.ranch-tuft > img { position: relative; z-index: 1; }
-.ranch-tuft.rustle > img { animation: rustle .5s ease-in-out; transform-origin: 50% 100%; }
-@keyframes rustle { 25% { transform: skewX(-8deg); } 50% { transform: skewX(7deg); } 75% { transform: skewX(-4deg); } }
-/* Things that peek out of the ground: clipped at ground level, then slide up */
-.ranch-peek { position: absolute; left: 50%; bottom: 55%; width: 70%; height: 220%; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
-.ranch-peek img { position: absolute; left: 0; bottom: 0; width: 100%; transform: translateY(105%); transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); }
-.ranch-hole .ranch-peek { width: 120%; height: 200%; bottom: 40%; }
-.ranch-spot.out .ranch-peek img { transform: translateY(0); }
+.ranch-mailbox:hover img, .ranch-patch:hover { filter: brightness(1.08); }
 .ranch-mailbox.flagged img { animation: mail .6s ease-in-out; transform-origin: 50% 100%; }
 @keyframes mail { 30% { transform: rotate(-6deg); } 60% { transform: rotate(4deg); } }
 
@@ -764,9 +754,6 @@ html.disco body { animation: disco 1s linear infinite; }
 
 
 /* Typed-word effects */
-.page.askew { transform: rotate(-1.5deg); transition: transform .4s ease; }
-.page.mirrored { transform: scaleX(-1); }
-html.comic body, html.comic h1, html.comic h2, html.comic h3, html.comic .lede { font-family: "Comic Sans MS", "Comic Sans", "Chalkboard SE", cursive !important; }
 .rainer { position: fixed; top: -40px; z-index: 56; pointer-events: none; animation-name: fall; animation-timing-function: linear; animation-fill-mode: forwards; }
 .rainer.snowflake { color: #9fd3ff; text-shadow: 0 0 4px rgba(255,255,255,.8); }
 .rainer.heart { top: auto; bottom: -40px; color: #ff6b8b; animation-name: rise; }
@@ -793,10 +780,6 @@ html.comic body, html.comic h1, html.comic h2, html.comic h3, html.comic .lede {
 .logo.abducted { animation: abduct 1.2s ease-in forwards; }
 @keyframes abduct { to { transform: translateY(-80px) scale(.3) rotate(25deg); opacity: 0; } }
 .rainer.raindrop { color: #6fb6ff; animation-timing-function: linear; }
-.rainer.balloon { font-size: 34px !important; }
-.fw { position: fixed; inset: 0; z-index: 57; pointer-events: none; }
-.page.upside { transform: rotate(180deg); }
-html.inverted { filter: invert(1) hue-rotate(180deg); }
 .shortcuts { border: 0; border-radius: 18px; padding: 1.5rem 1.75rem; max-width: min(440px, calc(100vw - 2rem)); background: var(--bg); color: var(--ink); box-shadow: var(--shadow); }
 .shortcuts::backdrop { background: rgba(10, 8, 14, .5); }
 .shortcuts h2 { font-size: 1.5rem; margin-top: 0; }

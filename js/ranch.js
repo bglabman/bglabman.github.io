@@ -3,7 +3,7 @@
    A few Glabimals hang out, like they do on the Ranch in the game. They wander,
    they get happy when you tap them, and Flae is a Glimmer: the Glimmer sheet
    with four gold crosses circling it, same as the game draws one.
-   Nine secrets live here. Positions are % of the ranch (x of its width, y of
+   Seven secrets live here. Positions are % of the ranch (x of its width, y of
    its height, measured at the feet).
    ========================================================================== */
 (function () {
@@ -431,42 +431,6 @@
   ranch.querySelector('.ranch-patch').addEventListener('click', function () {
     sayAt('patch', 17, 78, NOTES[noteN++ % NOTES.length], { note: true, html: true, ms: 5200 });
     if (noteN === 1) S().find('changelog');
-  });
-
-  /* ---------- Secret: Bookworm (the hole) ---------- */
-  var hole = ranch.querySelector('.ranch-hole');
-  var BOOK = ['Shh. I’m at a good part.', 'It’s a mystery. The butler did it. Probably.', 'Chapter twelve. No spoilers.'];
-  var bookN = 0;
-  hole.addEventListener('click', function () {
-    hole.classList.add('out');
-    sayAt('hole', 84, 71, BOOK[bookN++ % BOOK.length], { ms: 2800 });
-    if (bookN === 1) S().find('book');
-    clearTimeout(hole._t);
-    hole._t = setTimeout(function () { hole.classList.remove('out'); }, 3400);
-  });
-
-  /* ---------- Secret: Sssssecret (the tall grass) ---------- */
-  var tuft = ranch.querySelector('.ranch-tuft');
-  function peek(ms) {
-    tuft.classList.add('out');
-    clearTimeout(tuft._t);
-    tuft._t = setTimeout(function () { tuft.classList.remove('out'); }, ms);
-  }
-  (function lurk() {
-    setTimeout(function () {
-      if (visible && !document.hidden) peek(1500);
-      lurk();
-    }, rand(5000, 9000));
-  })();
-  tuft.addEventListener('click', function () {
-    if (tuft.classList.contains('out')) {
-      peek(2200);
-      sayAt('tuft', 30.5, 55, 'sssssecret!', { ms: 2200 });
-      S().find('slither');
-    } else {
-      tuft.classList.remove('rustle'); void tuft.offsetWidth; tuft.classList.add('rustle');
-      setTimeout(function () { peek(1300); }, 650);
-    }
   });
 
   /* ---------- Secret: Ask Me Anything (the mailbox) ---------- */
