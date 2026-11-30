@@ -30,8 +30,29 @@
     { id: 'cheezo',    name: 'Cheezo',    x: 36, y: 77, speed: 11 },
     { id: 'george',    name: 'George',    x: 84, y: 67, speed: 2.2 },
     { id: 'chomploot', name: 'Chomploot', x: 60, y: 89, speed: 4.5 },
-    { id: 'flae',      name: 'Flae',      x: 54, y: 61, speed: 7, glimmer: true }
+    { id: 'flae',      name: 'Flae',      x: 54, y: 61, speed: 7 },
+    { id: 'grungle',   name: 'Grungle',   x: 22, y: 88, speed: 3 },
+    { id: 'babuska',   name: 'Babuska',   x: 74, y: 82, speed: 2.5 }
   ];
+  // Only the Glabimals you've found around the site live here.
+  var FOUND = (window.Secrets && window.Secrets.ranch) ? window.Secrets.ranch() : [];
+  var GLIMMER = !!(window.Secrets && window.Secrets.flaeGlimmer && window.Secrets.flaeGlimmer());
+  CREW.forEach(function (c) { if (c.id === 'flae' && GLIMMER) c.glimmer = true; });
+  var ALL = CREW.slice();
+  CREW = CREW.filter(function (c) { return FOUND.indexOf(c.id) !== -1; });
+
+  // The field is wider than the original ranch art: let everyone roam what's on screen.
+  var land = ranch.parentNode;
+  var VIS = { x0: 0, x1: 100 };
+  function measure() {
+    var w = ranch.clientWidth || 1, W = land.clientWidth || w;
+    var e = Math.max(0, (W - w) / 2 / w * 100);
+    VIS.x0 = -e; VIS.x1 = 100 + e;
+    BOUNDS.x0 = Math.max(-140, VIS.x0 + 8);
+    BOUNDS.x1 = Math.min(240, VIS.x1 - 8);
+  }
+  measure();
+  addEventListener('resize', measure);
 
   var LINES = {
     fropo:     ['Same rock, same moss.', 'Fropo remains unbothered.', '…'],
@@ -39,7 +60,9 @@
     cheezo:    ['Fastest one on the ranch. I checked.', 'A lap in six seconds. Nobody timed it. I did.', '*purr* (competitively)'],
     george:    ['*rustle*', 'Hello. I am George. I am a bush.', 'That is everything.'],
     chomploot: ['*creak*', 'Do not open me.', 'Come closer. Closer. No reason.'],
-    flae:      ['✨ I’m a Glimmer. Don’t make it weird.', 'Rare AND warm.', 'Here. Have a Glimmerstone.']
+    flae:      ['✨ I’m a Glimmer. Don’t make it weird.', 'Rare AND warm.', 'Here. Have a Glimmerstone.'],
+    grungle:   ['…what.', 'I’m not brooding. I’m thinking. Loudly.', 'Smells fine to me.'],
+    babuska:   ['Finally you visit.', 'You look thin. Babuska made soup.', 'Sit. Eat. Then you can go.']
   };
   var MONK = ['…', 'Fropo is meditating.', 'Fropo has made peace with everything.', 'The monk is doing great, thanks for asking.'];
   var ANSWERS = {
@@ -48,7 +71,9 @@
     cheezo:    'Asked and answered in six seconds. Yes.',
     george:    'I am a bush. But also: yes.',
     chomploot: 'Open me and find out. (Don’t.)',
-    flae:      'Outlook: hot. ✨'
+    flae:      'Outlook: hot. ✨',
+    grungle:   'No. (Ask again later. Still no.)',
+    babuska:   'Yes. Now eat something.'
   };
 
   function src(c, f) { return '/assets/glab/' + c.id + (c.glimmer ? '_glimmer' : '') + '_' + f + '.png'; }
@@ -58,7 +83,8 @@
   var byId = {};
 
   /* ---------- Build the Glabimals ---------- */
-  CREW.forEach(function (c) {
+  CREW.forEach(function (c, i) {
+    if (c.speed) c.x = clamp(c.x + (i % 2 ? 1 : -1) * rand(0, 40), BOUNDS.x0, BOUNDS.x1);
     byId[c.id] = c;
     c.el = document.createElement('button');
     c.el.type = 'button';
@@ -72,15 +98,7 @@
     c.tx = c.x; c.ty = c.y;
     c.timer = rand(0.5, 3);
     c.walkT = 0;
-    if (c.glimmer) {
-      c.glints = [];
-      for (var i = 0; i < 4; i++) {
-        var g = document.createElement('span');
-        g.className = 'glint';
-        c.el.appendChild(g);
-        c.glints.push(g);
-      }
-    }
+    if (c.glimmer) addGlints(c);
     c.el.addEventListener('click', function () { tap(c); });
     ranch.appendChild(c.el);
     setFrame(c, night && c.id === 'fropo' ? 6 : 1);
@@ -88,6 +106,32 @@
     // warm the walk frames so the first steps don't flicker
     [2, 3].forEach(function (f) { new Image().src = src(c, f); });
   });
+
+  function addGlints(c) {
+    c.glints = [];
+    for (var i = 0; i < 4; i++) {
+      var g = document.createElement('span');
+      g.className = 'glint';
+      c.el.appendChild(g);
+      c.glints.push(g);
+    }
+  }
+  /* Give Flae the Glimmerstone and he becomes a Glimmer, for good. */
+  var PLAIN_FLAE = ['Warm. Normal. For now.', 'I heard there’s a Glimmerstone in the Forest after dark…', 'If you ever find something shiny, I know a guy. It’s me.'];
+  function glimmerUp(c) {
+    window.Secrets.useItem('glimmerstone');
+    window.Secrets.flaeGlimmer(true);
+    c.glimmer = true;
+    addGlints(c);
+    c.el.setAttribute('aria-label', c.name + '. A Glimmer!');
+    c.frame = 0;
+    happy(c, 2.2);
+    glimmerstone(c);
+    say(c, '✨ A Glimmerstone? For me? …I’m a Glimmer now. Don’t make it weird.', { ms: 3600 });
+    S().find('glimmer');
+    var r = document.querySelector('.roster li[data-id="flae"]');
+    if (r) { r.querySelector('img').src = src(c, 1); r.querySelector('.r-name').textContent = 'Flae ✨'; }
+  }
 
   function setFrame(c, f) {
     if (c.frame === f) return;
@@ -118,7 +162,7 @@
     // keep it inside the ranch, and point the tail back at whoever spoke
     var rw = ranch.clientWidth, bw = b.offsetWidth;
     var half = bw / 2 / rw * 100;
-    var left = clamp(x, 2 + half, 98 - half);
+    var left = clamp(x, VIS.x0 + 2 + half, VIS.x1 - 2 - half);
     b.style.left = left + '%';
     b.style.setProperty('--tail', clamp(50 + (x - left) * rw / bw, 12, 88) + '%');
     bubbles[key] = b;
@@ -178,6 +222,12 @@
       if (c.tapTimes.length >= 3) { c.tapTimes = []; fly(c); return; }
     }
 
+    if (c.id === 'flae' && !c.glimmer) {
+      if (window.Secrets && window.Secrets.hasItem && window.Secrets.hasItem('glimmerstone')) { glimmerUp(c); return; }
+      happy(c);
+      say(c, PLAIN_FLAE[c.taps++ % PLAIN_FLAE.length]);
+      return;
+    }
     happy(c);
     say(c, LINES[c.id][c.taps++ % LINES[c.id].length]);
     if (c.glimmer) glimmerstone(c);
@@ -198,7 +248,7 @@
     f.t += dt;
     var p = Math.min(1, f.t / f.dur);
     var e = p * p * (3 - 2 * p);
-    c.x = clamp(f.x0 + Math.sin(e * Math.PI * 2) * 26, 8, 92);
+    c.x = clamp(f.x0 + Math.sin(e * Math.PI * 2) * 26, BOUNDS.x0, BOUNDS.x1);
     c.y = f.y0 - Math.sin(e * Math.PI) * 34 - Math.sin(e * Math.PI * 2) * 5;
     c.el.classList.toggle('left', Math.cos(e * Math.PI * 2) < 0);
     setFrame(c, Math.floor(f.t * 8) % 2 ? 3 : 2);
@@ -318,7 +368,7 @@
   /* ---------- Night: everyone's asleep ---------- */
   if (night) {
     setInterval(function () {
-      if (!visible || calm()) return;
+      if (!visible || calm() || !CREW.length) return;
       var c = pick(CREW);
       var z = document.createElement('span');
       z.className = 'ranch-z';
@@ -335,13 +385,14 @@
   var trips = 0;
   ranch.querySelector('.ranch-elsewhere').addEventListener('click', function () {
     var c = byId.cheezo;
+    if (!c) { sayAt('sign', 22, 30, 'Nobody here fast enough to go Elsewhere. Yet.', { ms: 2600 }); return; }
     if (c.away || c.goal || c.flying) return;
     say(c, trips ? 'Again? Fine. Six seconds.' : 'Elsewhere? On it.', { ms: 1400 });
     c.pause = 0;
     var back = function () {
       c.away = false;
       c.el.hidden = false;
-      c.x = 112; c.y = rand(60, 85);
+      c.x = VIS.x1 + 12; c.y = rand(60, 85);
       var land = function () {
         happy(c);
         say(c, SOUVENIRS[trips++ % SOUVENIRS.length], { ms: 3200 });
@@ -356,7 +407,7 @@
       setTimeout(back, 2600);
     };
     if (calm() || night) setTimeout(leave, 900);
-    else setTimeout(function () { c.goal = { x: 114, y: c.y, speed: 55, done: leave }; }, 700);
+    else setTimeout(function () { c.goal = { x: VIS.x1 + 14, y: c.y, speed: 55, done: leave }; }, 700);
   });
 
   /* ---------- Secret: The Lost Post (the gap in the fence) ---------- */
@@ -364,6 +415,7 @@
   var postN = 0;
   ranch.querySelector('.ranch-gap').addEventListener('click', function () {
     var c = byId.chomploot;
+    if (!c) { sayAt('gap', 78, 12, 'A post is missing. Someone with teeth would know why.', { ms: 2800 }); if (!postN++) S().find('lostpost'); return; }
     c.el.classList.toggle('left', c.x > 78);
     say(c, POST[postN++ % POST.length], { ms: 3000 });
     if (postN === 1) S().find('lostpost');
@@ -433,8 +485,9 @@
     var q = input.value.trim();
     if (!q) { input.focus(); return; }
     var here = CREW.filter(function (c) { return !c.away && !c.flying; });
-    var c = /bush|george/i.test(q) ? byId.george : /glimmer|sparkl|shiny/i.test(q) ? byId.flae : pick(here);
-    var a = /bush|george/i.test(q) ? 'Yes. I am a bush. That is everything.' : ANSWERS[c.id];
+    if (!here.length) { input.value = ''; closeAsk(); sayAt('mail', 84, 14, 'Nobody lives here yet to answer. Go find some Glabimals.', { ms: 3200 }); S().find('ama'); return; }
+    var c = (/bush|george/i.test(q) && byId.george) || (/glimmer|sparkl|shiny/i.test(q) && byId.flae) || pick(here);
+    var a = (/bush|george/i.test(q) && c.id === 'george') ? 'Yes. I am a bush. That is everything.' : ANSWERS[c.id];
     input.value = '';
     closeAsk();
     if (night) a = 'zzz… (' + a + ')';
@@ -442,4 +495,26 @@
     say(c, a, { ms: 3400 });
     S().find('ama');
   });
+
+  /* ---------- Empty ranch, and the roster of who lives here ---------- */
+  var empty = land.querySelector('.ranch-empty');
+  if (empty) empty.hidden = CREW.length > 0;
+  var roster = document.querySelector('.roster');
+  if (roster && window.Secrets && window.Secrets.ranchInfo) {
+    var info = window.Secrets.ranchInfo, reg = window.Secrets.registry || {};
+    Object.keys(info).forEach(function (id) {
+      var home = FOUND.indexOf(id) !== -1;
+      var li = document.createElement('li');
+      li.className = home ? 'home' : 'missing';
+      li.dataset.id = id;
+      li.innerHTML = '<img alt="" width="108" height="108"><span class="r-name"></span><span class="r-hint"></span>';
+      li.querySelector('img').src = '/assets/glab/' + (id === 'flae' && GLIMMER ? 'flae_glimmer' : id) + '_1.png';
+      li.querySelector('.r-name').textContent = home ? info[id].name + (id === 'flae' && GLIMMER ? ' ✨' : '') : '???';
+      li.querySelector('.r-hint').textContent = home ? 'Found on ' + info[id].where + '.' : ((reg['r_' + id] || {}).hint || 'Hiding somewhere.');
+      roster.appendChild(li);
+    });
+    var n = FOUND.length, total = Object.keys(info).length;
+    var count = document.querySelector('.roster-count');
+    if (count) count.textContent = n === total ? 'All ' + total + ' are home. Full ranch.' : n + ' of ' + total + ' have moved in. The rest are hiding around this website.';
+  }
 })();

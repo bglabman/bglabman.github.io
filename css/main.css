@@ -90,6 +90,7 @@ p { margin: 0 0 1.1em; }
 .clicky:hover { color: var(--accent); }
 .clicky:active { transform: scale(.96); }
 .clicky:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.clicky .cycle-aside { font-size: min(.5em, 4vw); white-space: nowrap; letter-spacing: 0; }
 
 /* ---------- Header ---------- */
 
@@ -194,7 +195,7 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .site-footer a:hover { color: var(--accent); }
 .secret-count { margin-left: auto; font-variant-numeric: tabular-nums; }
 .secret-count.bump { animation: bump .5s cubic-bezier(.3, 1.8, .5, 1); }
-@keyframes bump { 50% { transform: scale(1.25); color: var(--accent); } }
+@keyframes bump { 40% { transform: translateY(-4px); color: var(--accent); } 70% { transform: translateY(1px); } }
 
 /* ---------- Toasts ---------- */
 
@@ -274,19 +275,19 @@ nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: 
 .peeker {
   all: unset;
   position: fixed;
-  bottom: -14px;
+  bottom: -6px;
   left: 12%;
   width: 64px;
   cursor: pointer;
   z-index: 30;
   transition: transform .5s cubic-bezier(.3, 1.6, .5, 1);
-  transform: translateY(70%);
+  transform: translateY(18%);
 }
-.peeker img { width: 100%; display: block; image-rendering: pixelated; }
-.peeker:hover, .peeker:focus-visible, .peeker.asleep { transform: translateY(35%); }
+.peeker img { width: 100%; height: auto; display: block; image-rendering: pixelated; }
+.peeker:hover, .peeker:focus-visible, .peeker.asleep { transform: translateY(0); }
 .peeker.hop { animation: hop .7s cubic-bezier(.3, 1.4, .5, 1); }
 .peeker.gone { transform: translateY(140%); pointer-events: none; }
-@keyframes hop { 0% { transform: translateY(70%); } 45% { transform: translateY(-80%) rotate(-8deg); } 100% { transform: translateY(70%); } }
+@keyframes hop { 0% { transform: translateY(18%); } 45% { transform: translateY(-80%) rotate(-8deg); } 100% { transform: translateY(18%); } }
 .bubble {
   position: absolute;
   bottom: calc(100% + 10px);
@@ -450,7 +451,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
    Glabimals
    ========================================================================== */
 
-.g-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; }
+.g-hero { max-width: 44rem; }
 .g-hero h1 { font-size: clamp(3rem, 10vw, 6rem); }
 .g-hero .claw-head { margin-top: .75em; }
 .g-hero .claw-machine { padding-right: 0; }
@@ -460,8 +461,14 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 /* ---------- The ranch: a few Glabimals hanging out, like in the game ----------
    Ground and props are 1px-per-pixel art (120 x 150), scaled up crisp.
    Positions are in % of that grid; js/ranch.js does the wandering. */
-.ranch { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); background: #56873e; transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-.ranch:hover, .ranch:focus-within { transform: rotate(0); }
+/* The ranch is a place, not a picture: a wide field that runs edge to edge, with the
+   original 120x150 ranch art in the middle and the Glabimals free to roam all of it. */
+.ranch-land { --rh: min(600px, 125vw); position: relative; width: 100vw; height: var(--rh); margin: 3.5rem calc(50% - 50vw) 0; overflow: hidden; background: #56873e; }
+.ranch-land::before, .ranch-land::after { content: ""; position: absolute; left: 0; right: 0; height: 28px; z-index: 300; pointer-events: none; }
+.ranch-land::before { top: 0; background: linear-gradient(var(--bg), transparent); }
+.ranch-land::after { bottom: 0; background: linear-gradient(transparent, var(--bg)); }
+.ranch-wide { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; transform: translateX(-50%); image-rendering: pixelated; pointer-events: none; user-select: none; }
+.ranch { position: absolute; top: 0; left: 50%; width: calc(var(--rh) * .8); height: var(--rh); transform: translateX(-50%); overflow: visible; background: none; container-type: inline-size; isolation: isolate; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .ranch img { display: block; image-rendering: pixelated; pointer-events: none; -webkit-user-drag: none; }
 .ranch-ground { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ranch button { position: absolute; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
@@ -528,7 +535,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .ranch-ask input:focus { outline: none; border-color: #8a5a32; }
 .ranch .ranch-ask button { position: static; padding: .45em .9em; border-radius: 8px; background: #8a5a32; color: #fdf3dc; font-weight: 700; }
 
-.ranch.night::after { content: ""; position: absolute; inset: 0; z-index: 250; background: radial-gradient(ellipse at 50% 40%, rgba(24, 34, 80, .35), rgba(10, 14, 40, .62)); pointer-events: none; }
+.ranch.night::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: 250; background: radial-gradient(ellipse at 50% 40%, rgba(24, 34, 80, .35), rgba(10, 14, 40, .62)); pointer-events: none; }
 
 
 
@@ -612,18 +619,6 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .cv-contact { color: var(--muted); }
 .cv-section { margin-top: 3rem; }
 .cv-section h2 { font-size: .85rem; font-family: var(--sans); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
-.cv-item { margin: 1.25rem 0; }
-.cv-item h3 { font-size: 1.3rem; margin-bottom: .25rem; }
-.cv-item h3 a { color: var(--accent); }
-.cv-item p { margin: 0; color: var(--muted); }
-.skills { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: .75rem; }
-.skill { all: unset; cursor: pointer; display: grid; gap: .35rem; width: 100%; }
-.skill:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.skill-name { font-weight: 500; }
-.skill-bar { height: 10px; background: var(--surface); border-radius: 99px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
-.skill-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .5s cubic-bezier(.3, 1.4, .5, 1); }
-.skill.maxed .skill-bar span { background: linear-gradient(90deg, #D9AF42, #ff6b8b, #8a7dff, #3bc9db, #D9AF42); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
 .print-only { display: none; }
 
 .monk { margin: 2rem 0; text-align: center; }
@@ -631,7 +626,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .monk figcaption { color: var(--muted); font-style: italic; margin-top: .5rem; }
 
 @media print {
-  .cord, .site-header, .site-footer, .bottom, .toast-shelf, .cv-download, .skills + p { display: none !important; }
+  .cord, .site-header, .site-footer, .bottom, .toast-shelf, .cv-download { display: none !important; }
   body { background: #fff; color: #000; }
   .print-only { display: block; border: 2px dashed #999; padding: 1rem; margin-top: 2rem; }
 }
@@ -871,14 +866,71 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 @keyframes glab-jump { 0% { transform: translateY(40px) scale(.3); opacity: 0; } 18% { opacity: 1; } 45% { transform: translateY(-38px) scale(1.05) rotate(-8deg); opacity: 1; } 72% { transform: translateY(-12px) rotate(6deg); opacity: 1; } 100% { transform: translateY(40px) scale(.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .jump-glab { animation: none; } }
 
+/* Ranch: empty state and the roster of who's moved in */
+.ranch-empty { position: absolute; left: 50%; top: 50%; z-index: 250; transform: translate(-50%, -50%); width: min(26rem, 86vw); padding: 1.1rem 1.3rem; border-radius: 14px; background: rgba(27, 31, 22, .86); color: #F2EEE1; text-align: center; font: 500 .98rem/1.5 var(--sans); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.ranch-empty b { color: #D9AF42; }
+.ranch-roster { margin-top: 2.5rem; }
+.ranch-roster h2 { margin-bottom: .3em; }
+.roster { list-style: none; padding: 0; margin: 1.25rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; }
+@media (max-width: 560px) { .roster { grid-template-columns: repeat(2, 1fr); } }
+.roster li { display: grid; justify-items: center; gap: .2rem; padding: .8rem .5rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.roster img { width: 60px; height: auto; image-rendering: pixelated; }
+.roster .r-name { font: 600 1rem var(--serif); }
+.roster .r-hint { font-size: .8rem; line-height: 1.35; color: var(--muted); }
+.roster li.missing img { filter: brightness(0) opacity(.35); }
+.roster li.missing .r-name { color: var(--muted); letter-spacing: .15em; }
+.roster li.home { border-color: var(--accent); }
+
+/* Glabimals hiding around the site */
+.glab-hide { all: unset; position: fixed; z-index: 35; width: 58px; cursor: pointer; transition: transform .45s cubic-bezier(.3, 1.6, .5, 1); -webkit-tap-highlight-color: transparent; }
+.glab-hide img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.glab-hide:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 8px; }
+.glab-hide.peek-bottom { bottom: -4px; width: 64px; transform: translateY(4%); }
+.glab-hide.peek-bottom:hover, .glab-hide.peek-bottom:focus-visible { transform: translateY(-8%); }
+.glab-hide.peek-right { right: -6px; transform: translateX(30%) rotate(-8deg); }
+.glab-hide.peek-right:hover, .glab-hide.peek-right:focus-visible { transform: translateX(6%) rotate(-4deg); }
+.glab-hide.inline { position: relative; display: inline-block; vertical-align: middle; width: 1.1em; z-index: 1; transform: none; }
+.glab-hide.inline:hover { transform: translateY(-3px) rotate(-6deg); }
+.cv-head h1 .glab-hide.inline { width: .85em; margin-left: .1em; }
+.vault-flae.inline { position: absolute; width: 64px; left: calc(50% + 2.4rem); bottom: .4rem; }
+.glab-inner { display: block; }
+.moving-out { animation: move-out .9s cubic-bezier(.4, 0, .6, 1) forwards; pointer-events: none; }
+@keyframes move-out { 30% { transform: translateY(-40px) scale(1.15); } 100% { transform: translateY(-160px) scale(.2); opacity: 0; } }
+.glab-hide .bubble { white-space: nowrap; }
+.glab-runner { all: unset; position: fixed; bottom: 6px; left: 0; z-index: 35; width: 60px; cursor: pointer; transform: translateX(-80px); -webkit-tap-highlight-color: transparent; }
+.glab-runner::before { content: ""; position: absolute; inset: -18px -22px -6px; } /* a forgiving hit area around the sprite */
+.glab-runner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.glab-runner.running { animation: run-across 2.6s linear forwards; }
+.glab-runner.caught { animation: none; }
+@media (prefers-reduced-motion: reduce) { .glab-runner.running { animation: none !important; transform: translateX(14px); } }
+@keyframes run-across { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
+
+/* The Glimmerstone, lying in the grass */
+.glimmer-stone { all: unset; position: relative; display: inline-block; width: 15px; margin-left: .6rem; vertical-align: middle; cursor: pointer; filter: drop-shadow(0 0 4px rgba(159, 211, 255, .7)); animation: stone-glint 2.6s ease-in-out infinite; }
+.glimmer-stone img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.glimmer-stone:focus-visible { outline: 2px solid var(--pop); outline-offset: 3px; border-radius: 4px; }
+.glimmer-stone.picked { animation: move-out .7s ease-in forwards; }
+@keyframes stone-glint { 0%, 70%, 100% { filter: drop-shadow(0 0 3px rgba(159, 211, 255, .5)); } 80% { filter: drop-shadow(0 0 9px rgba(220, 240, 255, 1)) brightness(1.4); } }
+
+/* Fropo, napping in the footer next to the email */
+.peeker.in-footer { position: relative; left: auto; bottom: auto; display: inline-block; width: 40px; margin: -16px -.5rem -12px -.6rem; vertical-align: middle; transform: none; z-index: 2; }
+.peeker.in-footer:hover, .peeker.in-footer:focus-visible, .peeker.in-footer.asleep { transform: none; }
+.peeker.in-footer.hop { animation: footer-hop .6s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes footer-hop { 45% { transform: translateY(-16px) rotate(-8deg); } }
+.peeker.in-footer .bubble { left: 50%; transform: translateX(-50%); }
+
+/* 404: one Chomploot, who jumps off to the ranch when clicked */
+.glab-hide.lost-chomp { position: relative; display: block; width: 150px; margin: 1.5rem 0 1.75rem; z-index: 1; }
+.glab-hide.lost-chomp:hover .glab-inner { animation: chomp-bob .5s ease-in-out infinite alternate; }
+@keyframes chomp-bob { to { transform: translateY(-6px) rotate(-3deg); } }
+.lost-chomp .moving-out { animation: chomp-jump 1s cubic-bezier(.3, .6, .5, 1) forwards; }
+@keyframes chomp-jump { 25% { transform: translateY(-40px) rotate(-10deg); } 45% { transform: translateY(0) scale(1.05, .92); } 100% { transform: translate(140px, -260px) rotate(25deg) scale(.3); opacity: 0; } }
+
 /* ==========================================================================
    Small screens
    ========================================================================== */
 
-@media (max-width: 720px) {
-  .g-hero { grid-template-columns: 1fr; }
-  .ranch { max-width: 420px; }
-}
+
 
 /* ---------- Motion preferences ---------- */
 

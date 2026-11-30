@@ -19,7 +19,7 @@ class: home
   <li><a href="/cv/"><span class="door-name">Resume</span><span class="door-note">Technically a resume.</span><span class="door-arrow" aria-hidden="true">→</span></a></li>
 </ul>
 
-<button class="peeker" type="button" aria-label="Something small is peeking up from the bottom of the screen"><img src="/assets/glab/wee.png" alt="" width="108" height="108"></button>
+<button class="peeker" type="button" aria-label="Fropo, asleep next to the email address"><img src="/assets/glab/fropo_6.png" alt="" width="108" height="108"></button>
 
 <script>
 (function () {
@@ -99,32 +99,26 @@ class: home
       Secrets.find('idle');
     }, 45000);
   }
-  ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
+  ['keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
+  addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) poke(); }, { passive: true });
   poke();
 
-  // Something small lives at the bottom of the screen. (Real in-game sprites: _1 idle, _2 happy, _5 surprised, _8 asleep.)
-  var LINES = {
-    fropo: ['hello.', 'Fropo remains unbothered.', 'I am a rock. I live here.'],
-    zippy: ['bzzt!', 'gotta go fast', 'don’t make it weird'],
-    grungle: ['*brooding*', 'what.', 'I smell fine.'],
-    flae: ['careful, I’m warm', 'hi!!', 'do not touch the tail'],
-    chomploot: ['*creak*', 'I’m not a chest', 'okay I’m a little bit a chest'],
-    babuska: ['finally you visit', 'you look thin. eat.', 'I made soup'],
-    cheezo: ['fastest glabimal alive', 'for 6 seconds', 'I’m tired now'],
-    george: ['*rustle*', '…', 'his name is George. I’m George.']
-  };
-  var who = Object.keys(LINES)[Math.floor(Math.random() * Object.keys(LINES).length)];
+  // Fropo naps in the footer, next to the email. He only moves to the ranch once he's awake.
   var peeker = document.querySelector('.peeker');
   if (!peeker) return;
+  if (Secrets.ranch && Secrets.ranch().indexOf('fropo') !== -1) { peeker.remove(); return; }
+  function tuckIn() {
+    var email = document.querySelector('.site-footer a[href^="mailto:"]');
+    if (email) email.after(peeker);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tuckIn); else tuckIn();
+  peeker.classList.add('in-footer', 'asleep');
+  peeker.style.left = '';
   var img = peeker.querySelector('img');
-  function frame(n) { img.src = '/assets/glab/' + who + '_' + n + '.png'; }
-  [1, 2, 5, 8].forEach(function (n) { new Image().src = '/assets/glab/' + who + '_' + n + '.png'; });
-  frame(1);
-  peeker.setAttribute('aria-label', who.charAt(0).toUpperCase() + who.slice(1) + ' is peeking up from the bottom of the screen');
-  peeker.style.left = (8 + Math.random() * 74) + '%';
-  var pokes = 0, asleep = false, back;
-  peeker.addEventListener('pointerenter', function () { if (!asleep) frame(5); });
-  peeker.addEventListener('pointerleave', function () { if (!asleep) frame(1); });
+  function frame(n) { img.src = '/assets/glab/fropo_' + n + '.png'; }
+  [1, 2, 5, 6].forEach(function (n) { new Image().src = '/assets/glab/fropo_' + n + '.png'; });
+  frame(6);
+  peeker.setAttribute('aria-label', 'Fropo, asleep next to the email address');
   function say(text) {
     var old = peeker.querySelector('.bubble'); if (old) old.remove();
     var b = document.createElement('span');
@@ -133,33 +127,38 @@ class: home
     peeker.appendChild(b);
     setTimeout(function () { b.remove(); }, 2200);
   }
-  var nudges = 0;
-  if (Secrets.isNight) { asleep = true; frame(8); peeker.classList.add('asleep'); }
+  var asleep = true, nudges = 0, dozeOff;
+  function fallAsleep() {
+    asleep = true; nudges = 0;
+    frame(6);
+    peeker.classList.add('asleep');
+    peeker.setAttribute('aria-label', 'Fropo, asleep next to the email address');
+    say('…zzz');
+  }
+  peeker.addEventListener('pointerenter', function () { if (!asleep) frame(5); });
+  peeker.addEventListener('pointerleave', function () { if (!asleep) frame(1); });
   peeker.addEventListener('click', function () {
     Secrets.find('peeker');
     if (asleep) {
       nudges++;
-      if (nudges < 4) return say(['shhh. it’s sleeping.', 'zzz…', 'it’s still sleeping'][nudges - 1]);
-      asleep = false; nudges = 0; pokes = 0;
+      if (nudges < 4) return say(['shhh. he’s sleeping.', 'zzz…', '*snore*'][nudges - 1]);
+      asleep = false;
       peeker.classList.remove('asleep');
+      peeker.setAttribute('aria-label', 'Fropo, awake. Click him to send him to your ranch.');
       frame(5);
       peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
-      clearTimeout(back); back = setTimeout(function () { if (!asleep) frame(1); }, 1400);
+      setTimeout(function () { if (!asleep) frame(1); }, 1200);
       Secrets.find('wake');
+      clearTimeout(dozeOff); dozeOff = setTimeout(fallAsleep, 9000);
       return say('WHAT. I was SLEEPING.');
     }
-    pokes++;
-    if (pokes >= 7) {
-      asleep = true;
-      frame(8);
-      peeker.classList.add('asleep');
-      return say('zzz');
-    }
-    peeker.classList.remove('hop'); void peeker.offsetWidth; peeker.classList.add('hop');
+    // Awake: off to the ranch.
+    clearTimeout(dozeOff);
     frame(2);
-    clearTimeout(back); back = setTimeout(function () { if (!asleep) frame(1); }, 900);
-    var lines = LINES[who];
-    say(pokes === 5 ? 'I’m getting sleepy' : lines[(pokes - 1) % lines.length]);
+    say('fine. I’m going to the ranch.');
+    Secrets.collect && Secrets.collect('fropo');
+    setTimeout(function () { peeker.classList.add('moving-out'); }, 700);
+    setTimeout(function () { peeker.remove(); }, 1700);
   });
 })();
 </script>
