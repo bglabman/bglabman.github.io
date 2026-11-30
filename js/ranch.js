@@ -30,12 +30,14 @@
     { id: 'cheezo',    name: 'Cheezo',    x: 36, y: 77, speed: 11 },
     { id: 'george',    name: 'George',    x: 84, y: 67, speed: 2.2 },
     { id: 'chomploot', name: 'Chomploot', x: 60, y: 89, speed: 4.5 },
-    { id: 'flae',      name: 'Flae',      x: 54, y: 61, speed: 7, glimmer: true },
+    { id: 'flae',      name: 'Flae',      x: 54, y: 61, speed: 7 },
     { id: 'grungle',   name: 'Grungle',   x: 22, y: 88, speed: 3 },
     { id: 'babuska',   name: 'Babuska',   x: 74, y: 82, speed: 2.5 }
   ];
   // Only the Glabimals you've found around the site live here.
   var FOUND = (window.Secrets && window.Secrets.ranch) ? window.Secrets.ranch() : [];
+  var GLIMMER = !!(window.Secrets && window.Secrets.flaeGlimmer && window.Secrets.flaeGlimmer());
+  CREW.forEach(function (c) { if (c.id === 'flae' && GLIMMER) c.glimmer = true; });
   var ALL = CREW.slice();
   CREW = CREW.filter(function (c) { return FOUND.indexOf(c.id) !== -1; });
 
@@ -96,15 +98,7 @@
     c.tx = c.x; c.ty = c.y;
     c.timer = rand(0.5, 3);
     c.walkT = 0;
-    if (c.glimmer) {
-      c.glints = [];
-      for (var i = 0; i < 4; i++) {
-        var g = document.createElement('span');
-        g.className = 'glint';
-        c.el.appendChild(g);
-        c.glints.push(g);
-      }
-    }
+    if (c.glimmer) addGlints(c);
     c.el.addEventListener('click', function () { tap(c); });
     ranch.appendChild(c.el);
     setFrame(c, night && c.id === 'fropo' ? 6 : 1);
@@ -112,6 +106,32 @@
     // warm the walk frames so the first steps don't flicker
     [2, 3].forEach(function (f) { new Image().src = src(c, f); });
   });
+
+  function addGlints(c) {
+    c.glints = [];
+    for (var i = 0; i < 4; i++) {
+      var g = document.createElement('span');
+      g.className = 'glint';
+      c.el.appendChild(g);
+      c.glints.push(g);
+    }
+  }
+  /* Give Flae the Glimmerstone and he becomes a Glimmer, for good. */
+  var PLAIN_FLAE = ['Warm. Normal. For now.', 'I heard there’s a Glimmerstone in the Forest after dark…', 'If you ever find something shiny, I know a guy. It’s me.'];
+  function glimmerUp(c) {
+    window.Secrets.useItem('glimmerstone');
+    window.Secrets.flaeGlimmer(true);
+    c.glimmer = true;
+    addGlints(c);
+    c.el.setAttribute('aria-label', c.name + '. A Glimmer!');
+    c.frame = 0;
+    happy(c, 2.2);
+    glimmerstone(c);
+    say(c, '✨ A Glimmerstone? For me? …I’m a Glimmer now. Don’t make it weird.', { ms: 3600 });
+    S().find('glimmer');
+    var r = document.querySelector('.roster li[data-id="flae"]');
+    if (r) { r.querySelector('img').src = src(c, 1); r.querySelector('.r-name').textContent = 'Flae ✨'; }
+  }
 
   function setFrame(c, f) {
     if (c.frame === f) return;
@@ -202,6 +222,12 @@
       if (c.tapTimes.length >= 3) { c.tapTimes = []; fly(c); return; }
     }
 
+    if (c.id === 'flae' && !c.glimmer) {
+      if (window.Secrets && window.Secrets.hasItem && window.Secrets.hasItem('glimmerstone')) { glimmerUp(c); return; }
+      happy(c);
+      say(c, PLAIN_FLAE[c.taps++ % PLAIN_FLAE.length]);
+      return;
+    }
     happy(c);
     say(c, LINES[c.id][c.taps++ % LINES[c.id].length]);
     if (c.glimmer) glimmerstone(c);
@@ -480,9 +506,10 @@
       var home = FOUND.indexOf(id) !== -1;
       var li = document.createElement('li');
       li.className = home ? 'home' : 'missing';
+      li.dataset.id = id;
       li.innerHTML = '<img alt="" width="108" height="108"><span class="r-name"></span><span class="r-hint"></span>';
-      li.querySelector('img').src = '/assets/glab/' + (id === 'flae' ? 'flae_glimmer' : id) + '_1.png';
-      li.querySelector('.r-name').textContent = home ? info[id].name : '???';
+      li.querySelector('img').src = '/assets/glab/' + (id === 'flae' && GLIMMER ? 'flae_glimmer' : id) + '_1.png';
+      li.querySelector('.r-name').textContent = home ? info[id].name + (id === 'flae' && GLIMMER ? ' ✨' : '') : '???';
       li.querySelector('.r-hint').textContent = home ? 'Found on ' + info[id].where + '.' : ((reg['r_' + id] || {}).hint || 'Hiding somewhere.');
       roster.appendChild(li);
     });

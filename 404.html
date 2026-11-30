@@ -8,30 +8,10 @@ class: lost
 <p class="kicker"><button class="clicky" type="button" data-secret="status" data-cycle="[&quot;405 (we lost another one)&quot;, &quot;418 (I’m a teapot)&quot;, &quot;200 (just kidding, still lost)&quot;]">404</button></p>
 <h1>This page doesn’t exist.</h1>
 <p class="lede">Either you typed it wrong, or <a href="/glabimals/">Chomploot</a> ate it. Chomploot looks exactly like a treasure chest. Is a treasure chest. Also has teeth. We have discussed this.</p>
-<figure class="lost-art"><img class="chewing" data-glab-hide="chomploot" data-stay src="/assets/glab/chomploot_1.png" alt="Chomploot, a treasure chest with teeth, chewing on something. Probably your page." width="216" height="216"><figcaption>*chomp* *chomp*</figcaption></figure>
+<button class="glab-hide lost-chomp" type="button" data-glab-hide="chomploot" aria-label="Chomploot. Click him and he’ll move to your ranch."><span class="glab-inner"><img src="/assets/glab/chomploot_1.png" alt="" width="108" height="108"></span></button>
+<p class="lost-note" hidden>Chomploot lives on your <a href="/glabimals/">ranch</a> now, so who ate this page? Unclear.</p>
 <p><a class="store-btn" href="/">Take me home</a></p>
 <script>
 Secrets.find('lost');
-(function () {
-  var img = document.querySelector('.chewing'), cap = document.querySelector('.lost-art figcaption'), open = false, spat = false, taps = 0;
-  ['chomploot_1', 'chomploot_3', 'chomploot_5'].forEach(function (n) { new Image().src = '/assets/glab/' + n + '.png'; });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    setInterval(function () { if (spat) return; open = !open; img.src = '/assets/glab/chomploot_' + (open ? 3 : 1) + '.png'; }, 280);
-  }
-  img.style.cursor = 'pointer';
-  img.tabIndex = 0;
-  img.setAttribute('role', 'button');
-  img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); } });
-  img.addEventListener('click', function () {
-    if (spat) return;
-    taps++;
-    if (taps < 5) { cap.textContent = ['*chomp* (hey!)', '*chomp chomp* (give it back)', '*CHOMP* (drop it)', '*…*'][taps - 1]; return; }
-    spat = true;
-    img.src = '/assets/glab/chomploot_5.png';
-    var pages = [['/about/', 'the About page'], ['/glabimals/', 'the Glabimals page'], ['/games/', 'the Arcade'], ['/vault/', 'the Vault']];
-    var pick = pages[Math.floor(Math.random() * pages.length)];
-    cap.innerHTML = '*ptooey!* Chomploot spat out <a href="' + pick[0] + '">' + pick[1] + '</a>. Not the one you wanted, but still.';
-    Secrets.find('ptooey');
-  });
-})();
+if (Secrets.ranch && Secrets.ranch().indexOf('chomploot') !== -1) document.querySelector('.lost-note').hidden = false;
 </script>
