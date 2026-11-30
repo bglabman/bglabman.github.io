@@ -90,6 +90,7 @@ p { margin: 0 0 1.1em; }
 .clicky:hover { color: var(--accent); }
 .clicky:active { transform: scale(.96); }
 .clicky:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.clicky .cycle-aside { font-size: min(.5em, 4vw); white-space: nowrap; letter-spacing: 0; }
 
 /* ---------- Header ---------- */
 

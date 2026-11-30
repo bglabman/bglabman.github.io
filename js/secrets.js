@@ -785,7 +785,16 @@
     var i = 0;
     el.addEventListener('click', function () {
       i = (i + 1) % lines.length;
-      el.textContent = lines[i];
+      var m = 'aside' in el.dataset && /^(.*?) (\(.*\))$/.exec(lines[i]);
+      if (m) {
+        /* "Title (aside)": the aside is whispered smaller and never splits across lines. */
+        var small = document.createElement('small');
+        small.className = 'cycle-aside';
+        small.textContent = m[2];
+        el.replaceChildren(m[1] + ' ', small);
+      } else {
+        el.textContent = lines[i];
+      }
       if (i === lines.length - 1 && el.dataset.secret) find(el.dataset.secret);
     });
   });
