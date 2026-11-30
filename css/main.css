@@ -791,7 +791,7 @@ html.disco body { animation: disco 1s linear infinite; }
 @keyframes ufo-blink { 50% { fill: #fff; } }
 @keyframes ufo-eek { 0% { transform: translate(-1px,0); } 50% { transform: translate(1px,-1px); } 100% { transform: translate(-1px,0); } }
 @keyframes scorch-in { from { opacity: 0; transform: translate(-50%, -50%) scale(.6); } }
-.rainer.raindrop { color: #6fb6ff; animation-timing-function: linear; }
+.storm { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 56; pointer-events: none; }
 .shortcuts { border: 0; border-radius: 18px; padding: 1.5rem 1.75rem; max-width: min(440px, calc(100vw - 2rem)); background: var(--bg); color: var(--ink); box-shadow: var(--shadow); }
 .shortcuts::backdrop { background: rgba(10, 8, 14, .5); }
 .shortcuts h2 { font-size: 1.5rem; margin-top: 0; }

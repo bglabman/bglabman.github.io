@@ -32,7 +32,7 @@
     sudo:       { name: 'Not in the Sudoers File', where: 'Everywhere', hint: 'Once you’re in the terminal, try to take charge.' },
     choochoo:   { name: 'Choo Choo',           where: 'Everywhere', hint: 'In the terminal, make the classic typo of ls.' },
     namecall:   { name: 'Name Caller',         where: 'Everywhere', hint: 'Type a Glabimal’s name. Anywhere. They come when called.' },
-    rollcall:   { name: 'Roll Call',           where: 'Everywhere', hint: 'Call all nine Glabimals by name.' },
+    rollcall:   { name: 'Roll Call',           where: 'Everywhere', hint: 'Call all eight Glabimals by name.' },
     selectall:  { name: 'Select All',          where: 'Everywhere', hint: 'The keyboard shortcut for “all of it, please.”' },
     copycat:    { name: 'Copycat',             where: 'Everywhere', hint: 'Copy something. Anything.' },
     dance:      { name: 'Dance Party',         where: 'Everywhere', hint: 'Type the thing you do at a party when the music is good.' },
@@ -40,7 +40,7 @@
     disco:      { name: 'Disco Inferno',       where: 'Everywhere', hint: 'Don’t pull the light cord. Hold it.' },
     glabsay:    { name: 'Ventriloquist',       where: 'Everywhere', hint: 'In the terminal, make a Glabimal say something (glabsay).' },
     matrix:     { name: 'Red Pill',            where: 'Everywhere', hint: 'In the terminal, ask to see the matrix.' },
-    snow:       { name: 'Let It Snow',         where: 'Everywhere', hint: 'Type the weather Newport Beach never gets.' },
+    snow:       { name: 'Let It Snow',         where: 'Everywhere', hint: 'Type the weather it never, ever does here.' },
     love:       { name: 'Lovebug',             where: 'Everywhere', hint: 'Type the four-letter word that isn’t a swear.' },
     boo:        { name: 'Spooked',             where: 'Everywhere', hint: 'Type what a ghost says.' },
     nap:        { name: 'Nap Time',            where: 'Everywhere', hint: 'Type what the Glabimals do at night.' },
@@ -103,7 +103,7 @@
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
-    jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Catch fifty fireflies in one Firefly Night. Wee will be very proud.' },
+    jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Catch fifty fireflies in one Firefly Night. Zippy will be very proud.' },
     rares:      { name: 'Rare Find',           where: 'Glabimals',  hint: 'Some fireflies in the Forest are rare. Catch one. Any one.' },
     // The ranch at the top of the Glabimals page
     memory:     { name: 'Memory Lane',         where: 'Glabimals',  hint: 'The ranch sign says when it was established. Jog its memory.' },
@@ -359,7 +359,7 @@
 
   /* Type a Glabimal's name and it pops up to say hi. */
   var GLABS = {
-    wee: 'blub!', fropo: 'you rang?', zippy: 'bzzt! already here!', grungle: '…what.', flae: 'hi!! careful, I’m warm',
+    fropo: 'you rang?', zippy: 'bzzt! already here!', grungle: '…what.', flae: 'hi!! careful, I’m warm',
     chomploot: '*creak* you called?', babuska: 'finally you call', cheezo: 'I came as fast as I could (6 seconds)', george: '*rustle*'
   };
   var called = [];
@@ -383,8 +383,9 @@
       called.push(name);
       try { localStorage.setItem('bg-called', JSON.stringify(called)); } catch (e) {}
     }
-    if (called.length >= Object.keys(GLABS).length) find('rollcall');
-    else if (called.length > 1 && !has('rollcall')) toast('Roll call: ' + called.length + '/9');
+    var got = called.filter(function (n) { return GLABS[n]; }).length, all = Object.keys(GLABS).length;
+    if (got >= all) find('rollcall');
+    else if (got > 1 && !has('rollcall')) toast('Roll call: ' + got + '/' + all);
   }
   Object.keys(GLABS).forEach(function (n) { WORDS[n] = function () { popGlab(n); }; });
   window.Secrets.popGlab = popGlab;
@@ -405,7 +406,7 @@
       setTimeout(f.remove.bind(f), ms * 1.4 + 1300);
     }
   }
-  WORDS.snow = function () { rain(['❄', '❅', '❆'], 60, 'snowflake', 6000); toast('❄ It’s snowing. In Newport Beach. Call the news.'); find('snow'); };
+  WORDS.snow = function () { rain(['❄', '❅', '❆'], 60, 'snowflake', 6000); toast('❄ It’s snowing. Here. Somebody call the news.'); find('snow'); };
   WORDS.love = function () { rain(['♥', '💛', '💙', '💜'], 30, 'heart', 4000); find('love'); };
   WORDS.boo = function () {
     if (document.body) {
@@ -506,7 +507,9 @@
 
   function ufoAbduct(logo) {
     var calmMode = calm();
-    var ship = makeShip(), spot = hoverSpot(logo), hx = spot.x, hy = spot.y, r = spot.r;
+    var ship = makeShip(), spot = hoverSpot(logo), hx = spot.x, hy = spot.y, r = spot.r, box = spot.box;
+    logo.style.transformOrigin = (r.left + r.width / 2 - box.left) + 'px ' + (r.top + r.height / 2 - box.top) + 'px';
+    function settle() { logo.getAnimations().forEach(function (a) { a.cancel(); }); logo.style.pointerEvents = ''; logo.style.transformOrigin = ''; }
     var at = 'translate(' + hx + 'px,' + hy + 'px)';
     var phase = 'arrive', spooked = false, logoAnim = null;
     var btn = ship.querySelector('.ufo-ship');
@@ -527,6 +530,7 @@
       toast('🛸 Your logo has been abducted.');
       return wait(2600).then(function () {
         logo.style.opacity = '';
+        logo.style.transformOrigin = '';
         ship.remove();
         toast('The logo has been returned. It doesn’t want to talk about it.');
         tally();
@@ -571,7 +575,7 @@
       find('encounter');
       fly(logo, [{ transform: 'translateY(-14px)' }, { transform: 'translateY(4px)', offset: .6 }, { transform: 'translateY(-3px)', offset: .8 }, { transform: 'none' }], 600, 'ease-in');
       return fly(ship, [{ transform: at }, { transform: 'translate(' + (hx - 10) + 'px,' + (hy - 6) + 'px) rotate(-12deg)', offset: .2 }, { transform: 'translate(' + (innerWidth + 120) + 'px,-160px) rotate(20deg)' }], 900, 'ease-in')
-        .then(function () { ship.remove(); logo.getAnimations().forEach(function (a) { a.cancel(); }); logo.style.pointerEvents = ''; });
+        .then(function () { ship.remove(); settle(); });
     }
 
     function getaway() {
@@ -609,8 +613,7 @@
           return fly(logo, [{ transform: 'rotate(180deg)' }, { transform: 'rotate(170deg)' }, { transform: 'rotate(190deg)' }, { transform: 'rotate(-20deg) translateY(-8px)', offset: .7 }, { transform: 'rotate(6deg)', offset: .85 }, { transform: 'rotate(0)' }], 900, 'ease-in-out');
         })
         .then(function () {
-          logo.getAnimations().forEach(function (a) { a.cancel(); });
-          logo.style.pointerEvents = '';
+          settle();
           toast('The logo has been returned. It doesn’t want to talk about it.');
           tally();
         });
@@ -626,7 +629,61 @@
     toast('🔍 ENHANCE.');
     find('zoom');
   };
-  WORDS.rain = function () { rain(['💧', '|', '❘'], 70, 'raindrop', 3000); toast('🌧 Beach day cancelled.'); find('rain'); };
+  WORDS.rain = function () { storm(); toast('🌧 Beach day cancelled.'); find('rain'); };
+  /* A real rain shower: slanted streaks that splash at the bottom of the screen. */
+  function storm() {
+    if (!document.body || calm() || document.querySelector('.storm')) return;
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    if (!x) return;
+    c.className = 'storm';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var dpr = Math.min(devicePixelRatio || 1, 2), W, H;
+    function size() { W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var light = root.dataset.theme === 'light';
+    var ink = light ? '64,92,128' : '178,204,232', wind = 0.16, DUR = 5600;
+    var drops = [], splats = [], t0 = performance.now(), last = t0;
+    function spawn(k) {
+      for (var i = 0; i < k; i++) {
+        var z = 0.35 + Math.random() * 0.65;
+        drops.push({ x: Math.random() * (W + H * wind), y: -30 - Math.random() * 60, z: z, v: 700 + z * 700, len: 10 + z * 20, floor: H - Math.random() * 10 * z });
+      }
+    }
+    function frame(now) {
+      var dt = Math.min((now - last) / 1000, 0.05), age = now - t0; last = now;
+      // Ease in, pour, ease out.
+      var amt = age < 900 ? age / 900 : age > DUR - 1400 ? Math.max(0, (DUR - age) / 1400) : 1;
+      if (age < DUR) spawn(Math.round(amt * (W / 1280) * 9 + amt * 2));
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = 'rgba(' + (light ? '60,80,110' : '8,14,24') + ',' + (0.14 * amt) + ')';
+      x.fillRect(0, 0, W, H);
+      x.lineCap = 'round';
+      for (var i = drops.length - 1; i >= 0; i--) {
+        var d = drops[i];
+        d.y += d.v * dt; d.x -= d.v * wind * dt;
+        if (d.y >= d.floor) {
+          splats.push({ x: d.x, y: d.floor, z: d.z, t: 0, bits: [[-1, -1.6], [1, -1.4], [0.3, -2]].map(function (b) { return { x: d.x, y: d.floor, vx: b[0] * (40 + Math.random() * 40) * d.z, vy: b[1] * (60 + Math.random() * 50) * d.z }; }) });
+          drops.splice(i, 1); continue;
+        }
+        x.strokeStyle = 'rgba(' + ink + ',' + (0.25 + d.z * 0.45) + ')';
+        x.lineWidth = 0.6 + d.z * 0.9;
+        x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x + d.len * wind, d.y - d.len); x.stroke();
+      }
+      for (var j = splats.length - 1; j >= 0; j--) {
+        var s = splats[j]; s.t += dt;
+        if (s.t > 0.45) { splats.splice(j, 1); continue; }
+        var a = (1 - s.t / 0.45) * (0.35 + s.z * 0.4);
+        x.strokeStyle = 'rgba(' + ink + ',' + a + ')'; x.lineWidth = 1;
+        x.beginPath(); x.ellipse(s.x, s.y, 2 + s.t * 26 * s.z, 0.8 + s.t * 5 * s.z, 0, 0, Math.PI * 2); x.stroke();
+        x.fillStyle = 'rgba(' + ink + ',' + a + ')';
+        s.bits.forEach(function (b) { b.x += b.vx * dt; b.vy += 600 * dt; b.y += b.vy * dt; if (b.y < s.y) { x.beginPath(); x.arc(b.x, b.y, 0.6 + s.z * 0.8, 0, Math.PI * 2); x.fill(); } });
+      }
+      if (age < DUR || drops.length || splats.length) requestAnimationFrame(frame);
+      else { removeEventListener('resize', size); c.remove(); }
+    }
+    requestAnimationFrame(frame);
+  }
   WORDS.pizza = function () { rain(['🍕'], 30, 'snowflake pizza', 5000); toast('🍕 Pizza party. Babuska is upset you didn’t ask her.'); find('pizza'); };
   WORDS.thanks = WORDS.thankyou = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
   WORDS.lol = function () {
@@ -645,7 +702,7 @@
     c.className = 'credits-roll';
     c.innerHTML = '<div class="credits-inner">' +
       '<h2>bglabman.github.io</h2><p class="muted">A website in one act</p>' +
-      '<h3>Starring</h3><p>Wee · Fropo · Zippy · Grungle · Flae<br>Chomploot · Babuska · Cheezo · George</p>' +
+      '<h3>Starring</h3><p>Fropo · Zippy · Grungle · Flae<br>Chomploot · Babuska · Cheezo · George</p>' +
       '<h3>Written, directed and over-engineered by</h3><p>Ben Glabman</p>' +
       '<h3>Catering</h3><p>Babuska (soup)</p><h3>Stunt bush</h3><p>George</p><h3>Light cord</h3><p>Itself</p>' +
       '<h3>Special thanks</h3><p>You, for clicking on everything</p>' +

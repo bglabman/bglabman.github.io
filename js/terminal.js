@@ -11,7 +11,7 @@
     'fireflies': '/glabimals/fireflies/', 'pet': '/pet/', 'adopt': '/pet/'
   };
   var PETS = {
-    wee: 'blub.', fropo: 'Fropo has accepted your pat.', zippy: 'Zippy was gone before you finished.',
+    fropo: 'Fropo has accepted your pat.', zippy: 'Zippy was gone before you finished.',
     grungle: 'Your hand smells now.', flae: 'Ow. Warm.', chomploot: '*CHOMP*. You have nine fingers now. (Kidding.)',
     babuska: 'You are too thin. Babuska made soup.', cheezo: 'Fastest pat alive for 6 seconds.', george: 'You pet a bush. His name is George.'
   };
@@ -81,7 +81,7 @@
     cat: function (a) {
       var f = (a[0] || '').toLowerCase();
       var files = {
-        'about.txt': 'Grew up in Newport Beach. University of Oregon graduate. Surfs, makes music, reads, travels, builds Glabimals.',
+        'about.txt': 'University of Oregon, then a master’s at Pepperdine. Makes music, builds stuff, most recently Glabimals.',
         'todo.txt': '1. Rebuild website ✔<br>2. Add secrets ✔<br>3. Add more secrets ✔<br>4. Go outside ✘',
         'secrets.txt': 'cat: secrets.txt: Permission denied. Nice try.',
         'resume.pdf': 'This file is a gif of a monk. Opening it anyway…',
@@ -108,7 +108,7 @@
       setTimeout(function () { document.body.classList.remove('surfing'); }, 2600);
       print('🌊 cowabunga');
     },
-    date: function () { print(new Date().toString() + '<br>(It’s 72° and sunny in Newport.)'); },
+    date: function () { print(new Date().toString() + '<br>(It’s 72° and sunny here. It’s always 72° and sunny here.)'); },
     echo: function (a) { print(esc(a.join(' ')) || '&nbsp;'); },
     clear: function () { out.innerHTML = ''; },
     history: function () { print(history.map(function (h, i) { return (i + 1) + '  ' + esc(h); }).join('<br>')); },

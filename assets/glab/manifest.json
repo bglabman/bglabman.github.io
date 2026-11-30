@@ -9,27 +9,6 @@
   "notes": "Each character: <id>.png is the idle frame (sheet frame 0). <id>_1..<id>_9 are all 9 sheet frames in reading order (left-to-right, top-to-bottom); _1 is idle, _2 is the happy frame the Ranch and Home use. Only the 9 Glabimals bglabman.github.io uses (its meet/ cards, quiz and terminal). Exported at native resolution, unscaled. Order is the Title screen parade order.",
   "characters": [
     {
-      "id": "wee",
-      "name": "Wee",
-      "idle": "wee.png",
-      "frames": [
-        "wee_1.png",
-        "wee_2.png",
-        "wee_3.png",
-        "wee_4.png",
-        "wee_5.png",
-        "wee_6.png",
-        "wee_7.png",
-        "wee_8.png",
-        "wee_9.png"
-      ],
-      "frame_size": [
-        108,
-        108
-      ],
-      "source": "assets/sprites/glabimals/wee.png"
-    },
-    {
       "id": "fropo",
       "name": "Fropo",
       "idle": "fropo.png",

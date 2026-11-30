@@ -33,7 +33,7 @@ wr=(s,w,z)=>{fo(z);let o=[],l='';for(const p of s.split(' ')){const q=l?l+' '+p:
 ln=(A,x,y,z,c,h,a)=>A.forEach((s,i)=>tx(s,x,y+i*h,z,c,a)),
 rt=(s,f)=>max(f,min(1+s.length/11,7.5)),
 RM=matchMedia('(prefers-reduced-motion: reduce)'),
-img=s=>Object.assign(new Image,{src:s}),WI=[...'123456789'].map(i=>img(`/assets/glab/wee_${i}.png`)),QI=img('/glabimals/fireflies/queen.png'),
+img=s=>Object.assign(new Image,{src:s}),WI=[...'123456789'].map(i=>img(`/assets/glab/zippy_${i}.png`)),QI=img('/glabimals/fireflies/queen.png'),
 T={glow:[60,18,1,1,'e6ff66','8ce61a'],wisp:[24,48,.9,.95,'8ce0ff','408cf2'],gold:[6,66,.72,.95,'8ce0ff','408cf2'],bolt:[18,52,.85,1.05,'f2261f','bf0d0d'],
 moonmoth:[0,13,2.2,1.45,'f7faff','b8ccff'],seedling:[0,21,2,1.3,'dbff9e','6bdb57'],queen:[0,15,2.2,1.6,'ffb8f0','db3db8'],lantern:[0,11,2.4,1.7,'ffeba8','ffa82e'],hush:[0,12,2.2,1.4,'ccfff0','33c7b8'],dew:[0,0,0,0,'8cfae0','40bfb2']},
 N=[['still',26,'STILL NIGHT',1,1,1,1,0,1,0,0,'hush'],
@@ -155,7 +155,7 @@ X.setTransform(2,0,0,2,0,0);
 tx('Caught  '+sc,12,34,16,nb?'#ffdb4c':'#f0ecf6','left');co>1&&tx('✦'+co+' streak',348,44,13,C('bdffc7',.9),'right');
 for(let i=0;i<max(3,hp);i++){const s=i==hp-1?hq*4:0,w=(14+s)/7,h=(12+s)/6,x=round(332-i*16-s/2),y=round(14-s/2);X.fillStyle=i<hp?'#f54c61':'#4c2933';HG.forEach((b,j)=>{for(let k=0;k<7;k++)b>>k&1&&X.fillRect(x+k*w,y+j*h,w+.2,h+.2)})}
 hint&&S==1&&tx('Tap or drag to catch!',180,70,13,C('ffffff',hint*.6));
-if(S>1){const A=['The grove went dark.',{bolt:'A Lightning Bug zapped Wee.',zone:'A firefly got too close to Wee.',mark:'The silver one got away.'}[lc],nd[2],'Caught: '+sc,bc>19&&'Best streak: '+bc,sc>bb?'A new best!':'Best: '+bb,rTh&&RA[rTh][1]].filter(Boolean).flatMap(s=>wr(s,284,17));
+if(S>1){const A=['The grove went dark.',{bolt:'A Lightning Bug zapped Zippy.',zone:'A firefly got too close to Zippy.',mark:'The silver one got away.'}[lc],nd[2],'Caught: '+sc,bc>19&&'Best streak: '+bc,sc>bb?'A new best!':'Best: '+bb,rTh&&RA[rTh][1]].filter(Boolean).flatMap(s=>wr(s,284,17));
 box(30,208,300,186,'#1e1927','#4a3f5c');ln(A,180,316-A.length*10.5,17,'#f0ecf6',21)}
 S||(tx('Tap to start',180,330,16,C('f0ecf6',.6+.35*sin(clk*2.6))),bb&&tx('Best: '+bb,180,356,13,'#9ebda3'))}
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]},
@@ -164,6 +164,6 @@ cv.onpointerdown=e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}ca
 cv.onpointermove=e=>{if(held&&S==1){const[x,y]=pt(e),l=Tr[Tr.length-1];(tb||!l||ds(l.x,l.y,x,y)>=5)&&Tr.push({x,y,t:.28,g:tb});tb=0;Tr.length>48&&Tr.shift();grab(x,y)}};cv.onpointerup=cv.onpointercancel=()=>held=0;
 const sb=()=>{SB.textContent=mute?'🔇 Sound off':'🔊 Sound on';SB.setAttribute('aria-pressed',!mute)};SB.onclick=()=>{mute=!mute;st('mute',mute);sb()};sb();
 go();S=0;bu=0;sec('firefly');let t0;const loop=t=>{up(min((t-(t0||t))/1e3,.05));t0=t;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop);
-// Wee would like it noted that he has never once been caught.
+// Zippy would like it noted that he has never once been caught.
 })();
 </script>
