@@ -112,7 +112,7 @@
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
-    jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Fill the jar. Really fill it. Fifty should do it.' },
+    jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Catch fifty fireflies in one Firefly Night. Wee will be very proud.' },
     rares:      { name: 'Rare Form',           where: 'Glabimals',  hint: 'There are six rare fireflies in the Forest. Catch every one. Any nights, any order.' },
     // Games
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },

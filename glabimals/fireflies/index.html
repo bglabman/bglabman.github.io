@@ -63,7 +63,7 @@ DF=['9ef5eb','00001g3o3s3s3s3o3g30','edfffc','00001g0o0c'].concat(DO.slice(4)),
 BD={moonmoth:[bug(MF),bug(MO)],dew:[bug(DF),bug(DO)],seedling:bug(['ebffd1','8gf4fofsfof0c0','389438','000000000000008080e0fgfoe0c0','ccff94','!000000000000000000006060','0d2912','o']),
 lantern:bug(['fce69e','40e0fgfsfufufufufsfge0c08080','804012','0000000g0g0g0g0g0g','804012','00e00000000000000000e0','fffff0','00000000c0e0c0','331705','o']),
 hush:bug(['6bebdb','0000003s3v3s003o3v3o','e0fff5','00c0c0c0c0c0c0c0c0c08080','0a3030','o','0a3030','0040'])},
-bd=(k,o)=>(k=BD[k])&&(k.at?k[+o]:k),
+bd=(k,o)=>(k=BD[k])&&(k.map?k[+o]:k),
 MOON=pix(21,21,g=>{const D=(x,y,r,c)=>{for(let j=0;j<21;j++)for(let i=0;i<21;i++)((i+.5-x)/r)**2+((j+.5-y)/r)**2<=1&&(c?(g.fillStyle='#'+c,g.fillRect(i,j,1,1)):g.clearRect(i,j,1,1))};
 D(10,10,9,'c9cdb4');D(10,10,7.83,'f5fadb');D(14,8.5,7.5);D(7.12,11.62,1.53,'c9cdb4');D(6.04,7.84,1.08,'c9cdb4');g.fillStyle='#fafced';g.fillRect(5,10,1,1)}),
 HG=[54,127,127,62,28,8],
@@ -155,7 +155,7 @@ X.strokeStyle=C('2b2114',.45+nv*.45);X.lineWidth=1.8;X.beginPath();X.moveTo(x+w*
 for(const[o,k,c2]of[[[0,.4,-1.5,1.1,1.5,1.1,-.9,-.5,.9,-.5,0,1.9],1.5,'#081a0a'],[[-.6,.2,.7,.5,.1,-.4,-1,.9],1.05,'#0f290f'],[[.5,-.6,1.05,-.05,.2,-.95],.66,C('1f401c',.55+nv*.45)]])for(let i=0;i<o.length;i+=2)ci(x+o[i]*u,c+o[i+1]*u,u*k,c2)},
 blit=(m,x,y,a=1,s=2)=>{X.globalAlpha=a;X.drawImage(m,M.round(x-m.width*s/2),M.round(y-m.height*s/2),m.width*s,m.height*s);X.globalAlpha=1},
 heart=(x,y,w,h,c)=>{X.fillStyle=c;HG.forEach((r,j)=>{for(let i=0;i<7;i++)r>>i&1&&X.fillRect(x+i*w/7,y+j*h/6,w/7+.2,h/6+.2)})},
-box=(x,y,w,h,r,f,s)=>{X.beginPath();X.roundRect(x,y,w,h,r);X.fillStyle=f;X.fill();if(s){X.strokeStyle=s;X.lineWidth=s.length>9?2:1;X.stroke()}},
+box=(x,y,w,h,r,f,s)=>{X.beginPath();X.roundRect?X.roundRect(x,y,w,h,r):X.rect(x,y,w,h);X.fillStyle=f;X.fill();if(s){X.strokeStyle=s;X.lineWidth=s.length>9?2:1;X.stroke()}},
 ring=f=>{const u=cl(1-f.l/2.2),r=L(41,19,u);if(u>0)for(let i=0;i<16;i+=2){const a=i*TAU/16+clk*1.6;re(M.round(f.x+M.cos(a)*r-1),M.round(f.y+M.sin(a)*r-1),3,3,C('ff9e47',.35+.55*u))}},
 lines=(A,x,y,z,c,lh,al)=>A.forEach((s,i)=>tx(s,x,y+i*lh,z,c,al));
 function draw(){X.setTransform(2,0,0,2,sx*2,sy*2);X.imageSmoothingEnabled=false;
@@ -201,7 +201,8 @@ lines(wr('Catch fireflies. Every one is a point. Run out of hearts and the night
 [['e6ff66','Tap a firefly to catch it.'],['e6ff66','Drag through a crowd of them to sweep them all up.'],['f2261f','Never the red one. A Lightning Bug zaps a heart.']].forEach(([c,s],i)=>{ci(52,302+i*44,6,'#'+c);lines(wr(s,236,12),70,306+i*44,12,'#f0ecf6',15,'left')});
 tx('Twenty in a row wins a heart back.',180,438,12,'#9ebda3');tx('Tap to start',180,464,13,C('b8d1bd',.6+.35*M.sin(clk*2.6)))}}
 const pt=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]},
-act=(x,y)=>S==1?grab(x,y):S==2?skip<=0&&go():go(),
+fit=()=>{const r=cv.getBoundingClientRect();(r.top<0||r.bottom>((window.visualViewport||{}).height||innerHeight))&&cv.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})},
+act=(x,y)=>S==1?grab(x,y):(fit(),S==2?skip<=0&&go():go()),
 trail=(x,y)=>{const l=Tr[Tr.length-1];if(!l||tb||ds(l.x,l.y,x,y)>=5){Tr.push({x,y,t:.28,g:tb});tb=0;Tr.length>48&&Tr.shift()}};
 cv.addEventListener('pointerdown',e=>{e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}held=1;tb=1;kb=0;act(...pt(e))});
 cv.addEventListener('pointermove',e=>{if(held&&S==1){const p=pt(e);trail(...p);grab(...p)}});
