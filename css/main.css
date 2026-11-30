@@ -455,24 +455,8 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .g-hero-art { width: 100%; height: auto; border-radius: 18px; box-shadow: var(--shadow); transform: rotate(2deg); transition: transform .4s cubic-bezier(.3, 1.6, .5, 1); }
 .g-hero-art:hover { transform: rotate(-1deg) scale(1.02); }
 
-.pet-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 2vw, 1.25rem); margin-top: 1.5rem; }
-.pet { all: unset; position: relative; cursor: pointer; border-radius: 14px; -webkit-tap-highlight-color: transparent; }
-.pet img { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
-.pet:hover img { transform: translateY(-4px) rotate(-1deg); }
-.pet:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.pet.petting img { animation: squish .5s cubic-bezier(.3, 1.6, .5, 1); }
-@keyframes squish { 30% { transform: scale(1.04, .94); } 60% { transform: scale(.97, 1.04); } }
-.pet-heart { position: absolute; top: 10px; right: 12px; color: #ff6b8b; font-size: 1.4rem; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s cubic-bezier(.3, 1.8, .5, 1); text-shadow: 0 2px 6px rgba(0,0,0,.4); }
-.pet.petted .pet-heart { opacity: 1; transform: scale(1); }
-.pet-says { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); max-width: 90%; text-align: center; background: #fff; color: #17141d; border-radius: 12px; padding: .4rem .7rem; font: 600 .85rem/1.25 var(--sans); box-shadow: 0 6px 18px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .2s; }
-.pet.petting .pet-says:not(:empty) { opacity: 1; }
 
-.meet-title span { display: inline-block; }
-.meet-title.bitten span { animation: chomp .5s steps(3); mask-image: radial-gradient(circle 18px at 100% 30%, transparent 98%, #000 100%), radial-gradient(circle 14px at 100% 80%, transparent 98%, #000 100%); mask-composite: intersect; -webkit-mask-composite: source-in; padding-right: 10px; }
-@keyframes chomp { 33% { transform: scaleX(.95); } 66% { transform: scaleX(1.03); } }
 
-.places { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1rem .25rem 1.25rem; margin: 0 calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); scrollbar-width: thin; }
-.places img { flex: 0 0 auto; width: min(260px, 70vw); height: auto; border-radius: 14px; scroll-snap-align: start; box-shadow: var(--shadow); }
 
 /* A single firefly that wandered off from the Forest. Follow it. */
 .stray-firefly { display: block; position: relative; height: 0; width: 0; -webkit-tap-highlight-color: transparent; }
@@ -482,32 +466,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 @keyframes stray-drift { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(14px, -7px); } 50% { transform: translate(26px, 3px); } 75% { transform: translate(9px, 8px); } }
 @keyframes stray-blink { 0%, 55%, 70%, 100% { opacity: 1; } 50%, 62% { opacity: .12; } }
 
-.tv { max-width: 380px; margin: 1.5rem auto 0; background: linear-gradient(#5a4632, #3d2f22); border-radius: 28px; padding: 22px 22px 16px; box-shadow: var(--shadow), inset 0 2px 0 rgba(255,255,255,.12); }
-.tv-screen { position: relative; aspect-ratio: 9 / 16; background: #0b0a0f; border-radius: 22px / 18px; overflow: hidden; box-shadow: inset 0 0 40px rgba(0,0,0,.9), 0 0 0 6px #1d1712; }
-.tv-screen::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 1px, transparent 1px 3px); border-radius: inherit; }
-.tv-video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
-.tv-static { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .1s; image-rendering: pixelated; pointer-events: none; }
-.tv-osd { position: absolute; top: 12px; left: 14px; right: 14px; color: #6dff7a; font: 700 15px/1.2 "Courier New", monospace; text-shadow: 0 0 6px rgba(109,255,122,.8); opacity: 0; pointer-events: none; }
-.tv-osd.show { animation: osd 3s forwards; }
-@keyframes osd { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
-.tv-test { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: #fff; font: 700 16px/1.4 "Courier New", monospace; }
-.tv-test .bars { position: absolute; inset: 0; background: linear-gradient(90deg, #c0c0c0 0 14.28%, #c0c000 0 28.56%, #00c0c0 0 42.84%, #00c000 0 57.12%, #c000c0 0 71.4%, #c00000 0 85.68%, #0000c0 0); opacity: .85; }
-.tv-test p { position: relative; background: #000; padding: .5rem 1rem; margin: 0; }
-.tv-panel { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; margin-top: 14px; }
-.tv-btn { all: unset; cursor: pointer; background: #2a211a; color: #e9d9c4; border-radius: 8px; padding: .4rem .7rem; font: 700 .8rem/1 var(--sans); box-shadow: inset 0 -2px 0 rgba(0,0,0,.4); }
-.tv-btn:active { transform: translateY(1px); box-shadow: none; }
-.tv-btn:focus-visible { outline: 2px solid var(--pop); }
-.tv-brand { margin-left: auto; color: #e3c899; font: italic 700 .75rem var(--serif); letter-spacing: .1em; }
 
-.quiz-form { display: grid; gap: 1.25rem; margin-top: 1.5rem; max-width: 40rem; }
-.quiz fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.25rem 1.1rem; margin: 0; }
-.quiz legend { font: 600 1.2rem var(--serif); padding: 0 .4rem; }
-.quiz label { display: flex; gap: .6rem; align-items: baseline; padding: .3rem 0; cursor: pointer; }
-.quiz input { accent-color: var(--accent); }
-.quiz-form .store-btn { justify-self: start; }
-.quiz-result { display: grid; grid-template-columns: minmax(0, 220px) 1fr; gap: 1.5rem; align-items: center; margin-top: 1.5rem; }
-.quiz-result > img { width: 100%; height: auto; border-radius: 14px; box-shadow: var(--shadow); animation: squish .6s; }
-.quiz-name { font: 700 clamp(2.5rem, 8vw, 4rem)/1 var(--serif); margin: 0 0 .5rem; color: var(--accent); }
 
 .g-cta { margin-top: 5rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 24px; background: var(--deep); color: #F2EEE1; text-align: center; }
 .g-cta .lede { color: #C9C6B2; margin-left: auto; margin-right: auto; }
@@ -671,8 +630,6 @@ html.tier-3:not(.completionist) .logo-stage { animation: logo-glow 2.4s ease-in-
 @keyframes logo-glow { 50% { filter: drop-shadow(0 0 6px var(--pop)); } }
 
 /* Real Glabimal sprites in odd places */
-.quiz-sprite { width: 72px; height: auto; vertical-align: middle; image-rendering: pixelated; animation: cheer 1s ease-in-out infinite; }
-@keyframes cheer { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 .term-sprite { image-rendering: pixelated; display: inline-block; margin: .25rem 0; }
 
 /* Type a Glabimal's name */
@@ -721,7 +678,6 @@ html.comic body, html.comic h1, html.comic h2, html.comic h3, html.comic .lede {
 .nap span:nth-child(3) { animation-delay: 1s; font-size: 3.2rem; }
 .nap p { font: 500 .9rem var(--sans); margin-top: 2rem; color: #8f88a8; }
 .loot-item { font-size: 5rem; position: relative; }
-.tv-brand.clicky { margin-left: auto; }
 
 /* Round five effects */
 .dino { position: fixed; bottom: 4px; left: -90px; z-index: 56; font-size: 64px; pointer-events: none; animation: waddle 6.5s linear forwards; }
@@ -816,9 +772,6 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 @media (max-width: 720px) {
   .g-hero { grid-template-columns: 1fr; }
   .g-hero-art { max-width: 340px; }
-  .pet-grid { grid-template-columns: repeat(2, 1fr); }
-  .quiz-result { grid-template-columns: 1fr; }
-  .quiz-result > img { max-width: 240px; }
 }
 
 /* ---------- Motion preferences ---------- */
