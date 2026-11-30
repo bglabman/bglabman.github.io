@@ -126,7 +126,7 @@
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
     jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Catch fifty fireflies in one Firefly Night. Wee will be very proud.' },
-    rares:      { name: 'Rare Form',           where: 'Glabimals',  hint: 'There are six rare fireflies in the Forest. Catch every one. Any nights, any order.' },
+    rares:      { name: 'Rare Find',           where: 'Glabimals',  hint: 'Some fireflies in the Forest are rare. Catch one. Any one.' },
     // The ranch at the top of the Glabimals page
     memory:     { name: 'Memory Lane',         where: 'Glabimals',  hint: 'The ranch sign says when it was established. Jog its memory.' },
     wander:     { name: 'Wanderlust',          where: 'Glabimals',  hint: 'The ranch sign points Elsewhere. Somebody fast has to live on the ranch to go and look.' },
