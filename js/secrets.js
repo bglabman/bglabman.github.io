@@ -9,14 +9,16 @@
 
   var REGISTRY = {
     // The ranch: find the Glabimals hiding around the site
-    r_fropo:    { name: 'Fropo Moved In',      where: 'The Ranch',  hint: 'A rock is peeking up from the bottom of the home page.' },
+    r_fropo:    { name: 'Fropo Moved In',      where: 'The Ranch',  hint: 'Fropo is napping on the home page. He won’t go anywhere until he’s awake.' },
     r_babuska:  { name: 'Babuska Moved In',    where: 'The Ranch',  hint: 'Babuska is waiting on the About page. You never visit.' },
-    r_chomploot:{ name: 'Chomploot Moved In',  where: 'The Ranch',  hint: 'Chomploot is wherever pages go missing.' },
+    r_chomploot:{ name: 'Chomploot Moved In',  where: 'The Ranch',  hint: 'Chomploot is sitting on the page that doesn’t exist. Click him.' },
     r_grungle:  { name: 'Grungle Moved In',    where: 'The Ranch',  hint: 'Grungle lurks on the page you were told not to click.' },
     r_george:   { name: 'George Moved In',     where: 'The Ranch',  hint: 'There is a bush on the Resume page. His name is George.' },
     r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy naps wherever the secrets are kept.' },
     r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo runs laps through the Arcade. Be quick.' },
-    r_flae:     { name: 'A Glimmer Moved In',  where: 'The Ranch',  hint: 'Something warm and sparkly is locked in the Vault.' },
+    r_flae:     { name: 'Flae Moved In',       where: 'The Ranch',  hint: 'Something warm is locked in the Vault.' },
+    stone:      { name: 'Shiny',               where: 'The Ranch',  hint: 'A Glimmerstone glints somewhere in the Forest after dark.' },
+    glimmer:    { name: 'Glimmer Time',        where: 'The Ranch',  hint: 'Give Flae something shiny.' },
     fullranch:  { name: 'Full Ranch',          where: 'The Ranch',  hint: 'Find all eight Glabimals and bring them home.' },
     // Everywhere
     lights:     { name: 'Lights!',             where: 'Everywhere', hint: 'Something hangs from the ceiling.' },
@@ -102,8 +104,8 @@
     welcome:    { name: 'The Welcome Mat',     where: 'Home',       hint: 'Make yourself at home. Then keep doing that.' },
     dot:        { name: 'Loose Punctuation',   where: 'Home',       hint: 'Full stop.' },
     idle:       { name: 'Patience',            where: 'Home',       hint: 'Do absolutely nothing on the home page.' },
-    peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Look down.' },
-    wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Poke the little one until it falls asleep. Then keep poking.' },
+    peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Someone is napping next to Ben’s email on the home page.' },
+    wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Fropo is asleep on the home page. Waking him takes a few tries.' },
     waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where does Ben live, again?' },
@@ -152,7 +154,6 @@
     refs:       { name: 'References Available',where: 'Resume',     hint: 'References are available upon request. Request them.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
-    ptooey:     { name: 'Ptooey',              where: 'Nowhere',    hint: 'Make Chomploot give back what it ate.' },
     nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     shh:        { name: 'Shh',                 where: 'Secrets',    hint: 'Secrets should be quiet. Tell the heading.' },
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
@@ -303,7 +304,17 @@
     return true;
   }
 
-  window.Secrets = { ranch: ranch, collect: collect, ranchInfo: RANCH, find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
+  /* Things you can carry (just the Glimmerstone, for now) */
+  var ITEMS_KEY = 'bg-items';
+  function items() { try { return JSON.parse(localStorage.getItem(ITEMS_KEY)) || []; } catch (e) { return []; } }
+  function hasItem(id) { return items().indexOf(id) !== -1; }
+  function giveItem(id) { var it = items(); if (it.indexOf(id) === -1) { it.push(id); try { localStorage.setItem(ITEMS_KEY, JSON.stringify(it)); } catch (e) {} } }
+  function useItem(id) { var it = items().filter(function (x) { return x !== id; }); try { localStorage.setItem(ITEMS_KEY, JSON.stringify(it)); } catch (e) {} }
+  function flaeGlimmer(on) {
+    try { if (on) localStorage.setItem('bg-flae-glimmer', '1'); return localStorage.getItem('bg-flae-glimmer') === '1'; } catch (e) { return false; }
+  }
+
+  window.Secrets = { ranch: ranch, collect: collect, ranchInfo: RANCH, hasItem: hasItem, giveItem: giveItem, useItem: useItem, flaeGlimmer: flaeGlimmer, find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
 
   tiers();
 
@@ -769,6 +780,19 @@
   };
 
   function wire() {
+  /* ---------- Items lying around (the Glimmerstone) ---------- */
+  document.querySelectorAll('[data-item]').forEach(function (el) {
+    var id = el.dataset.item;
+    if (hasItem(id) || (id === 'glimmerstone' && flaeGlimmer())) { el.remove(); return; }
+    el.addEventListener('click', function () {
+      giveItem(id);
+      toast('✨ You picked up a <b>Glimmerstone</b>. Someone warm on the ranch might like it.');
+      find('stone');
+      el.classList.add('picked');
+      setTimeout(function () { el.remove(); }, 700);
+    });
+  });
+
   /* ---------- Glabimals hiding around the site ---------- */
   document.querySelectorAll('[data-glab-hide]').forEach(function (el) {
     var id = el.dataset.glabHide, stay = el.hasAttribute('data-stay');
