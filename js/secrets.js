@@ -51,6 +51,8 @@
     grandtour:  { name: 'Grand Tour',          where: 'Everywhere', hint: 'Visit every main page at least once (yes, including the Vault).' },
     rawr:       { name: 'Jurassic',            where: 'Everywhere', hint: 'Type the noise a dinosaur makes.' },
     ufo:        { name: 'Abducted',            where: 'Everywhere', hint: 'Type three letters for a flying saucer.' },
+    encounter:  { name: 'Close Encounter',     where: 'Everywhere', hint: 'Spook the flying saucer before it gets away with the logo.' },
+    frequent:   { name: 'Frequent Flyer',      where: 'Everywhere', hint: 'Let the logo get abducted three times. It’s fine. It always comes back.' },
     zoom:       { name: 'Enhance',             where: 'Everywhere', hint: 'Type what a camera lens does.' },
     rain:       { name: 'Rainy Day',           where: 'Everywhere', hint: 'Type the weather that ruins a beach day.' },
     shortcuts:  { name: 'Shortcut Seeker',     where: 'Everywhere', hint: 'Press the key you press when you have a question.' },
@@ -434,15 +436,191 @@
     toast('🦖 RAWR. (It means “hello” in dinosaur.)');
     find('rawr');
   };
+  /* ---------- The UFO: scrolls you up, beams the logo away, brings it back (eventually) ---------- */
+  var ufoBusy = false;
+  var UFO_SVG = '<svg viewBox="0 0 84 44" aria-hidden="true">' +
+    '<ellipse class="ufo-dome" cx="42" cy="17" rx="15" ry="14"/>' +
+    '<g class="ufo-alien"><ellipse cx="42" cy="17" rx="6.5" ry="7" fill="#8fd16a"/><ellipse cx="39.4" cy="16" rx="1.6" ry="2.3" fill="#1b1f16"/><ellipse cx="44.6" cy="16" rx="1.6" ry="2.3" fill="#1b1f16"/><path d="M37 9 L35 4 M47 9 L49 4" stroke="#8fd16a" stroke-width="1.6" stroke-linecap="round"/><circle cx="35" cy="4" r="1.5" fill="#d4a017"/><circle cx="49" cy="4" r="1.5" fill="#d4a017"/></g>' +
+    '<ellipse cx="42" cy="28" rx="40" ry="10" fill="#8d96a0"/><ellipse cx="42" cy="25.5" rx="38" ry="6" fill="#c4cbd2"/>' +
+    '<ellipse cx="42" cy="33" rx="14" ry="3.5" fill="#5d6570"/>' +
+    '<g class="ufo-lights"><circle cx="12" cy="28" r="2.4"/><circle cx="25" cy="30.5" r="2.4"/><circle cx="42" cy="31.5" r="2.4"/><circle cx="59" cy="30.5" r="2.4"/><circle cx="72" cy="28" r="2.4"/></g></svg>';
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function fly(el, frames, ms, ease) {
+    return el.animate(frames, { duration: ms, easing: ease || 'ease-in-out', fill: 'forwards' }).finished.catch(function () {});
+  }
+  function scrollHome() {
+    if (scrollY < 4) return Promise.resolve();
+    toast('📡 Something is approaching your logo. Taking you there.');
+    scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' });
+    return new Promise(function (res) {
+      var t0 = Date.now();
+      (function check() { if (scrollY < 4 || Date.now() - t0 > 1600) res(); else requestAnimationFrame(check); })();
+    });
+  }
   WORDS.ufo = function () {
-    var logo = document.querySelector('.logo');
-    if (!document.body) return;
-    var u = document.createElement('div'); u.className = 'ufo'; u.innerHTML = '<span class="ufo-ship">🛸</span><span class="ufo-beam"></span>';
-    document.body.appendChild(u);
-    if (logo) setTimeout(function () { logo.classList.add('abducted'); }, 1400);
-    setTimeout(function () { u.remove(); if (logo) logo.classList.remove('abducted'); toast('The logo has been returned. It doesn’t want to talk about it.'); }, 5200);
+    if (!document.body || ufoBusy) return;
+    ufoBusy = true;
     find('ufo');
+    var logo = document.querySelector('.logo');
+    var gone = !logo || logo.style.visibility === 'hidden' || !logo.offsetWidth;
+    if (logo) logo.classList.add('ufo-held');
+    scrollHome().then(function () { return gone ? ufoNoLogo(logo) : ufoAbduct(logo); })
+      .catch(function () {}).then(function () { ufoBusy = false; if (logo) logo.classList.remove('ufo-held'); });
   };
+
+  function makeShip() {
+    var s = document.createElement('div');
+    s.className = 'ufo';
+    s.innerHTML = '<div class="ufo-beam"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="ufo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="ufo-g1"/><stop offset=".8" class="ufo-g2"/><stop offset="1" class="ufo-g3"/></linearGradient></defs><polygon points="34,0 66,0 100,100 0,100" fill="url(#ufo-g)"/></svg></div><button class="ufo-ship" type="button" aria-label="A flying saucer. Click it.">' + UFO_SVG + '</button>';
+    document.body.appendChild(s);
+    return s;
+  }
+  // Where the saucer hovers: centered over the logo, belly just above it.
+  function hoverSpot(logo) {
+    var r = logo.getBoundingClientRect(), on = logo.querySelector('.lv.on');
+    var t = on ? on.getBoundingClientRect() : r;
+    if (!t.width) t = r;
+    // r stays the logo's box (what moves); the saucer lines up with the letters you can see.
+    var mid = t.left + t.width / 2;
+    return { x: mid - 42, y: Math.max(-12, t.top - 40), r: { left: mid - t.width / 2, width: t.width, top: t.top, bottom: t.bottom, height: t.height }, box: r };
+  }
+  function beam(ship, on, r, hy) {
+    var b = ship.querySelector('.ufo-beam');
+    if (on) {
+      b.style.height = Math.max(40, r.bottom - hy - 34 + 16) + 'px';
+      b.style.width = Math.max(90, r.width + 36) + 'px';
+    }
+    return fly(b, on ? [{ transform: 'translateX(-50%) scaleY(0)', opacity: 0 }, { transform: 'translateX(-50%) scaleY(1)', opacity: 1 }]
+                     : [{ transform: 'translateX(-50%) scaleY(1)', opacity: 1 }, { transform: 'translateX(-50%) scaleY(0)', opacity: 0 }], 320, 'ease-out');
+  }
+
+  function ufoNoLogo(logo) {
+    var ship = makeShip(), hx = innerWidth * .2, hy = 10;
+    if (logo) { var h = hoverSpot(logo); hx = h.x; hy = h.y; }
+    return fly(ship, [{ transform: 'translate(' + (innerWidth + 60) + 'px,' + (hy - 30) + 'px)' }, { transform: 'translate(' + hx + 'px,' + hy + 'px)' }], 1300, 'cubic-bezier(.2,.8,.3,1)')
+      .then(function () { ship.classList.add('hovering'); return wait(900); })
+      .then(function () { toast('🛸 The UFO came for your logo. Someone already broke it. It looks disappointed.'); return wait(900); })
+      .then(function () { ship.classList.remove('hovering'); return fly(ship, [{ transform: 'translate(' + hx + 'px,' + hy + 'px)' }, { transform: 'translate(' + (hx - 60) + 'px,-140px)' }], 700, 'ease-in'); })
+      .then(function () { ship.remove(); });
+  }
+
+  function ufoAbduct(logo) {
+    var calmMode = calm();
+    var ship = makeShip(), spot = hoverSpot(logo), hx = spot.x, hy = spot.y, r = spot.r;
+    var at = 'translate(' + hx + 'px,' + hy + 'px)';
+    var phase = 'arrive', spooked = false, logoAnim = null;
+    var btn = ship.querySelector('.ufo-ship');
+    btn.addEventListener('click', function () {
+      if (phase === 'grab' && !spooked) {
+        spooked = true;
+        if (logoAnim) logoAnim.cancel();
+        return;
+      }
+      btn.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(10deg)' }, { transform: 'rotate(0)' }], { duration: 400 });
+    });
+    function cx() { return 'translate(' + (hx + 42 - (r.left + r.width / 2)) + 'px,' + (hy + 26 - (r.top + r.height / 2)) + 'px)'; }
+
+    if (calmMode) {
+      logo.style.transition = 'opacity .6s';
+      ship.style.transform = at;
+      logo.style.opacity = '0';
+      toast('🛸 Your logo has been abducted.');
+      return wait(2600).then(function () {
+        logo.style.opacity = '';
+        ship.remove();
+        toast('The logo has been returned. It doesn’t want to talk about it.');
+        tally();
+      });
+    }
+
+    return fly(ship, [
+      { transform: 'translate(' + (innerWidth + 90) + 'px,' + (hy + 60) + 'px) rotate(-8deg)' },
+      { transform: 'translate(' + (hx + 70) + 'px,' + (hy - 8) + 'px) rotate(6deg)', offset: .75 },
+      { transform: at + ' rotate(0)' }
+    ], 1500, 'cubic-bezier(.25,.8,.35,1)')
+      .then(function () { ship.classList.add('hovering'); return beam(ship, true, r, hy); })
+      .then(function () {
+        phase = 'grab';
+        logo.style.pointerEvents = 'none';
+        // A nervous wobble, then up it goes.
+        return fly(logo, [{ transform: 'rotate(0)' }, { transform: 'rotate(-4deg) translateY(-2px)' }, { transform: 'rotate(4deg) translateY(-4px)' }, { transform: 'rotate(-3deg) translateY(-6px)' }, { transform: 'rotate(0) translateY(-6px)' }], 700);
+      })
+      .then(function () {
+        if (spooked) return;
+        logoAnim = logo.animate([
+          { transform: 'translateY(-6px)', opacity: 1 },
+          { transform: 'translateY(-18px) rotate(-8deg) scale(.9)', opacity: 1, offset: .35 },
+          { transform: cx() + ' rotate(25deg) scale(.12)', opacity: 0 }
+        ], { duration: 1500, easing: 'cubic-bezier(.5,0,.75,1)', fill: 'forwards' });
+        return logoAnim.finished.catch(function () {});
+      })
+      .then(function () {
+        if (spooked) return rescue();
+        phase = 'gone';
+        ship.querySelector('.ufo-ship').animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.12,.86)' }, { transform: 'scale(.94,1.08)' }, { transform: 'scale(1,1)' }], { duration: 420 });
+        return beam(ship, false).then(function () { return wait(350); }).then(getaway);
+      });
+
+    // You clicked the saucer mid-beam. It panics and drops the logo.
+    function rescue() {
+      phase = 'spooked';
+      ship.classList.remove('hovering');
+      ship.classList.add('spooked');
+      beam(ship, false);
+      toast('👽 You spooked it! It dropped the logo and ran.');
+      find('encounter');
+      fly(logo, [{ transform: 'translateY(-14px)' }, { transform: 'translateY(4px)', offset: .6 }, { transform: 'translateY(-3px)', offset: .8 }, { transform: 'none' }], 600, 'ease-in');
+      return fly(ship, [{ transform: at }, { transform: 'translate(' + (hx - 10) + 'px,' + (hy - 6) + 'px) rotate(-12deg)', offset: .2 }, { transform: 'translate(' + (innerWidth + 120) + 'px,-160px) rotate(20deg)' }], 900, 'ease-in')
+        .then(function () { ship.remove(); logo.getAnimations().forEach(function (a) { a.cancel(); }); logo.style.pointerEvents = ''; });
+    }
+
+    function getaway() {
+      ship.classList.remove('hovering');
+      var scorch = document.createElement('div');
+      scorch.className = 'ufo-scorch';
+      scorch.style.left = (r.left + scrollX + r.width / 2) + 'px';
+      scorch.style.top = (r.top + scrollY + r.height / 2) + 'px';
+      scorch.innerHTML = '<span>logo was here</span>';
+      document.body.appendChild(scorch);
+      toast('🛸 Your logo has been abducted.');
+      return fly(ship, [{ transform: at }, { transform: 'translate(' + (hx + 20) + 'px,' + (hy + 6) + 'px)', offset: .25 }, { transform: 'translate(-140px,-120px) rotate(-14deg)' }], 650, 'cubic-bezier(.6,0,.9,.4)')
+        .then(function () { phase = 'away'; return wait(2600); })
+        .then(function () {
+          // It's back. From the other side, obviously.
+          return fly(ship, [{ transform: 'translate(-140px,-120px) rotate(10deg)' }, { transform: at + ' rotate(0)' }], 1100, 'cubic-bezier(.2,.8,.3,1)');
+        })
+        .then(function () { ship.classList.add('hovering'); return beam(ship, true, r, hy); })
+        .then(function () {
+          // Returned upside down. Of course it was.
+          var down = fly(logo, [{ transform: cx() + ' rotate(180deg) scale(.12)', opacity: 0 }, { transform: 'translateY(-10px) rotate(180deg) scale(1)', opacity: 1, offset: .8 }, { transform: 'rotate(180deg)', opacity: 1 }], 1000, 'ease-out');
+          fly(scorch, [{ opacity: 1 }, { opacity: 0 }], 900).then(function () { scorch.remove(); });
+          return down;
+        })
+        .then(function () { return beam(ship, false); })
+        .then(function () {
+          ship.classList.remove('hovering');
+          return fly(ship, [{ transform: at }, { transform: 'translate(' + (innerWidth + 120) + 'px,-180px) rotate(18deg)' }], 700, 'ease-in');
+        })
+        .then(function () {
+          ship.remove();
+          return wait(900);
+        })
+        .then(function () {
+          return fly(logo, [{ transform: 'rotate(180deg)' }, { transform: 'rotate(170deg)' }, { transform: 'rotate(190deg)' }, { transform: 'rotate(-20deg) translateY(-8px)', offset: .7 }, { transform: 'rotate(6deg)', offset: .85 }, { transform: 'rotate(0)' }], 900, 'ease-in-out');
+        })
+        .then(function () {
+          logo.getAnimations().forEach(function (a) { a.cancel(); });
+          logo.style.pointerEvents = '';
+          toast('The logo has been returned. It doesn’t want to talk about it.');
+          tally();
+        });
+    }
+  }
+  function tally() {
+    var n = 0;
+    try { n = +(localStorage.getItem('bg-ufo') || 0) + 1; localStorage.setItem('bg-ufo', n); } catch (e) {}
+    if (n >= 3) setTimeout(function () { find('frequent'); }, 1200);
+  }
   WORDS.zoom = function () {
     if (!calm()) page().animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 1600, easing: 'ease-in-out' });
     toast('🔍 ENHANCE.');
@@ -856,7 +1034,7 @@
     logo.addEventListener('pointerenter', function () { hovering = true; });
     logo.addEventListener('pointerleave', function () { hovering = false; });
     if (!calm()) setInterval(function () {
-      if (hovering || document.hidden) return;
+      if (hovering || document.hidden || logo.classList.contains('ufo-held')) return;
       cur = (cur + 1) % lvs.length;
       showLogo(cur);
     }, 3200);
