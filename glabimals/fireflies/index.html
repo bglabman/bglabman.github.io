@@ -35,32 +35,28 @@ RM=matchMedia('(prefers-reduced-motion: reduce)'),
 img=s=>Object.assign(new Image,{src:s}),WI=[...'123456789'].map(i=>img(`/assets/glab/wee_${i}.png`)),QI=img('/glabimals/fireflies/queen.png'),
 T={glow:[60,18,1,1,'e6ff66','8ce61a'],wisp:[24,48,.9,.95,'8ce0ff','408cf2'],gold:[6,66,.72,.95,'8ce0ff','408cf2'],bolt:[18,52,.85,1.05,'f2261f','bf0d0d'],
 moonmoth:[0,13,2.2,1.45,'f7faff','b8ccff'],seedling:[0,21,2,1.3,'dbff9e','6bdb57'],queen:[0,15,2.2,1.6,'ffb8f0','db3db8'],lantern:[0,11,2.4,1.7,'ffeba8','ffa82e'],hush:[0,12,2.2,1.4,'ccfff0','33c7b8'],dew:[0,0,0,0,'8cfae0','40bfb2']},
-N=[['still',26,'STILL NIGHT','Nothing moves but the lights.','b8dbb2',1,1,1,1,0,1,0,0,'hush'],
-['moonless',20,'MOONLESS','The moon never came up.','9ea8db',.88,1.12,.95,1,.55,0,0,0,'moonmoth'],
-['windy',20,'WIND OFF THE HILL','Everything is leaning.','bdebdb',1,1.05,1.1,1,.1,1,26,0,'seedling'],
-['bloom',18,'FIREFLY BLOOM','Too many of them. Wonderful.','f5e685',.55,.88,1.05,.58,0,1,0,0,'queen'],
-['fog',16,'LOW FOG','You cannot see the far trees.','ccd6cc',.95,1.25,.82,1.05,.22,1,0,1,'lantern']],
-RA={moonmoth:[14,'THE MOONMOTH',"The moon didn't come up, so something else had to."],seedling:[16,'THE SEEDLING','The wind brought it in from somewhere with better weather.'],
-queen:[20,'THE QUEEN','In a bloom this big, one of them is in charge.'],lantern:[14,'THE LANTERN','You saw the glow a long time before you saw the bug.'],
-hush:[26,'THE HUSH','It only comes out when the grove is completely still.'],dew:[0,'THE DEW MOTH','It only finds you when you are already losing.']},
-GO=['This is where I was a puddle. I am still a puddle. But I have SEEN things.','I grew up in this grove. Well. I grew sideways.','I was a raindrop in that tree once. Then I fell. Best day of my life.',"Every light in here knows me. They're pretending they don't.",'Home. I know every puddle in this grove. Some of them are my cousins.','I used to sleep under that leaf. The leaf has moved on.'],
-TE={red:["Don't touch the red ones! They bite.","Don't touch the red one. It's having a bad day.","Don't touch the red ones. I touched one once. I'm still tingly."],
-silver:['A shiny one! Catch it before it goes out.','The shiny one is running out of shiny. Quick!',"A shiny one! Shiny ones don't wait. I've asked."],
-glow:['Too close! Get it out of my glow!',"It's in my glow! That's MY glow! Tap it!","Too close! Nobody's allowed in my glow. Tap it!"]},
+N=[['still',26,'STILL NIGHT',1,1,1,1,0,1,0,0,'hush'],
+['moonless',20,'MOONLESS',.88,1.12,.95,1,.55,0,0,0,'moonmoth'],
+['windy',20,'WIND OFF THE HILL',1,1.05,1.1,1,.1,1,26,0,'seedling'],
+['bloom',18,'FIREFLY BLOOM',.55,.88,1.05,.58,0,1,0,0,'queen'],
+['fog',16,'LOW FOG',.95,1.25,.82,1.05,.22,1,0,1,'lantern']],
+RA={moonmoth:[14,'THE MOONMOTH'],seedling:[16,'THE SEEDLING'],
+queen:[20,'THE QUEEN'],lantern:[14,'THE LANTERN'],
+hush:[26,'THE HUSH'],dew:[0,'THE DEW MOTH']},
+GO=['This is where I was a puddle. I am still a puddle. But I have SEEN things.','I was a raindrop in that tree once. Then I fell. Best day of my life.'],
+TE={red:"Don't touch the red ones! They bite.",silver:'A shiny one! Catch it before it goes out.',glow:"Too close! Nobody's allowed in my glow. Tap it!"},
 MOON=(c=>{const g=c.getContext('2d');c.width=c.height=42;g.fillStyle='#c9cdb4';g.arc(20,20,18,0,TAU);g.fill();g.fillStyle='#f5fadb';g.beginPath();g.arc(20,20,15.7,0,TAU);g.fill();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(28,17,15,0,TAU);g.fill();return c})(document.createElement('canvas')),
 HG=[54,127,127,62,28,8],PF={idle:0,grin:2,cheer:5,hurt:4,down:8},PR={idle:0,grin:1,cheer:2,hurt:3,down:4};
-let S=0,sc,hp,co,bc,F,P,K,nv,dp,ms,mk,mkd,ru,rsp,rsd,cg,sw,ow,dA,dC,rd,rA,rC,ct,cd,sp,hf,hq,shT,shM,sx=0,sy=0,flT,flC,clk,hint,po,poT,fr,fid,bk,bph,by,bu,tId,tUp,tNx,lc,nb,bb,nd,ql,qs,qv,wind,fog,nadd,mu,first,rTh,skip,found,taught,stars,held;
+let S=0,sc,hp,co,bc,F,P,K,nv,dp,ms,mk,mkd,ru,rsp,rsd,cg,sw,ow,dA,dC,rd,rA,rC,sp,hf,hq,shT,shM,sx=0,sy=0,flT,flC,clk,hint,po,poT,fr,fid,bk,bph,by,bu,lc,nb,bb,nd,ql,qs,qv,wind,fog,nadd,mu,rTh,skip,found,taught,stars,held;
 const ramp=(a,b)=>{let t=cl((sc-8)/20);return L(a,b,t*t*(3-2*t))},opk=()=>1-cl((sc-8)/6),
 mp=()=>{const t=L(H*.52,64,nv);return ms<5e-4?[W*.72,t]:[L(W*.72,W*.16,ms),L(t,H*.6,ms*ms)]},
 spk=(x,y,c,n,u=40)=>{while(n--){const a=R()*TAU,s=rr(35,130);K.push({x,y,vx:cos(a)*s,vy:sin(a)*s-u,t:rr(.35,.8),r:rr(1,2.4),c:R()<.72?c:'ffffff'})}},
 pop=(s,x,y,c)=>{const t=rt(s,1.6);P.push({s,x,y,c,t,m:t})},
 shk=m=>{if(!RM.matches){shM=max(shM,m);shT=.24}},flash=(c,a)=>{if(!RM.matches){if(a>=flT)flC=c;flT=max(flT,a)}},
-card=(a,b,c)=>{cd=[a,b,c];ct=3.4},say=(s,h)=>bu={s,a:0,h:rt(s,h)},
+say=(s,h)=>bu={s,a:0,h:rt(s,h)},
 pose=(p,h=0)=>{if(po!='down'&&!(poT>0&&PR[p]<PR[po])){po=p;poT=h;fr=PF[p]}},
 know=k=>{if(found.includes(k))return 0;found.push(k);st('rares',found);found[5]&&sec('rares');return 1},
-learnt=k=>{taught.push(k);st('taught',taught)},
-lesson=k=>{say(pk(TE[k]),1.8);tId=k;tUp=0},
-teach=k=>{if(S==1&&!taught.includes(k)&&k!=tId&&k!=tNx)tId&&k!='glow'?tNx=k:lesson(k)},
+teach=k=>{if(S==1&&(!bu||k=='glow')&&!taught.includes(k)){taught.push(k);st('taught',taught);say(TE[k],1.8)}},
 spt=av=>{let x,y,i=16;while(i--){x=rr(50,310);y=rr(80,540);if(ds(x,y,180,586)<116||av&&mu&&ds(x,y,...mp())<42)continue;break}return[x,ds(x,y,180,586)<116?470:y]},
 wt=(k,b)=>T[k][0]*(k=='bolt'?b?L(1,.6,opk()):0:1),
 pick=b=>{let r=R()*Object.keys(T).reduce((s,k)=>s+wt(k,b),0);for(const k in T)if(wt(k,b)&&(r-=wt(k,b))<0)return k;return'glow'},
@@ -90,17 +86,16 @@ const{x,y}=f,t=T[f.k];
 if(f.d){dA=0;dC=26;heal('Dew Moth  +❤',x,y,t[4]);if(know('dew')){rTh='dew';spk(x,y,t[4],22,76);pop('✦ THE DEW MOTH',x,y-26,t[4])}return}
 if(f.r){rA=0;rC=1;sc++;bc=max(bc,++co);pose('cheer',.8);const n=RA[rd],c=t[4];
 if(f.q){sec('queen');found.includes('queen')||(shk(4),pop('THE QUEEN came down!',x,y-46,'ffdbfa'))}rTh=rd;
-if(know(rd)){shk(3.2);flash(c,.2);spk(x,y,c,26,80);pop('✦ '+n[1],x,y,c);pop(n[2],x,y+26,c)}else{spk(x,y,c,14,70);pop(n[1],x,y,c)}return scored()}
+if(know(rd)){shk(3.2);flash(c,.2);spk(x,y,c,26,80);pop('✦ '+n[1],x,y,c)}else{spk(x,y,c,14,70);pop(n[1],x,y,c)}return scored()}
 if(f.k=='bolt'){pop('Zap!',x,y,t[4]);spk(x,y,t[4],12);return hurt('bolt')}
 sc++;bc=max(bc,++co);spk(x,y,t[4],6,30);pose('grin',.22);
 if(f.mk){mkd=f.mk=0;shk(2.2);spk(x,y,'f5f7ff',10);ru=4;rsp=.3;cg=1;for(let i=6;i--;)rfly();flash('f5f7ff',.18);pose('cheer',.9)}
 co%20||hp>7||heal(co+' STREAK  +❤',180,538,'9effad');scored()},
-die=()=>{S=2;poT=by=0;pose('down');bu&&(bu.a=max(bu.a,bu.h+.12));tNx='';sc>bb&&st('best',sc);skip=1.1},
+die=()=>{S=2;poT=by=0;pose('down');bu&&(bu.a=max(bu.a,bu.h+.12));sc>bb&&st('best',sc);skip=1.1},
 go=()=>{bb=st('best')|0;found=st('rares')||[];taught=st('taught')||[];
-sc=co=bc=clk=nv=dp=ms=mkd=ru=rsp=rsd=cg=ow=dA=dC=rA=rC=flT=shT=shM=hf=hq=poT=fr=bk=bph=by=nb=0;hp=3;sp=.3;sw=5;F=[];P=[];K=[];hint=1;po='idle';fid=2.5;tId=tNx=lc=rTh='';mk=rr(7,11);S=1;
-const w=n=>{let v=n[1],m=!found.includes(n[13]);if(n[0]=='bloom')v=m?bb>19?v*3:v:2;return m?v*2:v};let r=R()*N.reduce((s,n)=>s+w(n),0);
-nd=bb<10?N[0]:N.find(n=>(r-=w(n))<0)||N[0];[,,,,,qs,ql,qv,,nadd,mu,wind,fog,rd]=nd;wind*=R()<.5?1:-1;rd=='queen'&&found.includes(rd)&&(rd=0);
-first=!bb&&!taught.includes('first_night')&&nd[0]=='still';first?card('FIRST NIGHT','Wee wants to show you something.','faebb8'):card(nd[2],nd[3],nd[4]);
+sc=co=bc=clk=nv=dp=ms=mkd=ru=rsp=rsd=cg=ow=dA=dC=rA=rC=flT=shT=shM=hf=hq=poT=fr=bk=bph=by=nb=0;hp=3;sp=.3;sw=5;F=[];P=[];K=[];hint=1;po='idle';fid=2.5;lc=rTh='';mk=rr(7,11);S=1;
+const w=n=>{let v=n[1],m=!found.includes(n[11]);if(n[0]=='bloom')v=m?bb>19?v*3:v:2;return m?v*2:v};let r=R()*N.reduce((s,n)=>s+w(n),0);
+nd=bb<10?N[0]:N.find(n=>(r-=w(n))<0)||N[0];[,,,qs,ql,qv,,nadd,mu,wind,fog,rd]=nd;wind*=R()<.5?1:-1;rd=='queen'&&found.includes(rd)&&(rd=0);
 say(pk(GO),1.4);stars=[...Array(55)].map(_=>[rr(8,352),rr(10,352),rr(.8,2.2),R()*TAU,R()<.45?rr(.7,2.4):0])};
 function up(d){clk+=d;
 if(shT>0){shT-=d;const m=shM*max(shT/.24,0);sx=rr(-m,m);sy=rr(-m,m);shT<=0&&(sx=sy=shM=0)}
@@ -109,14 +104,12 @@ K=K.filter(s=>(s.t-=d)>0&&(s.vy+=210*d,s.x+=s.vx*d,s.y+=s.vy*d));P=P.filter(p=>(
 if(po!='down'){if(poT>0){if((poT-=d)<=0){po='idle';fr=0;fid=rr(1.6,3.6)}}else if((fid-=d)<=0)fr==3?(fr=0,fid=rr(2.2,4.6)):(fr=3,fid=.24);
 if((bk+=d)>=.1){bk%=.1;bph=(bph+.1)%1.6;RM.matches||(by=-round(sin(bph/1.6*TAU)))}}
 bu&&(bu.a+=d)>bu.h+.62&&(bu=0);
-if(!tId){if(tNx&&S==1){const n=tNx;tNx='';taught.includes(n)||lesson(n)}}else if(!bu)tId='';else if((tUp+=d)>=1.8){learnt(tId);tId=''}
 if(S!=1)return;
 ms=L(ms,cl((sc-40)/90),d*.6);const n=sc<40?0:min((sc-40)/10|0,14);
-if(n>dp){dp=n;dp==1&&card('DEEP NIGHT',mu?'The moon is going down. The lights are not.':"It's late. The lights are only getting started.",'c7ccff')}
-if(first&&ct<=1.6){first=0;learnt('first_night')}
-if(sc>4||clk>12)hint=max(0,hint-d*1.2);hf=max(0,hf-d*1.5);nv=L(nv,cl(sc/40+nadd),d*.8);ct=max(0,ct-d);
+dp=max(dp,n);
+if(sc>4||clk>12)hint=max(0,hint-d*1.2);hf=max(0,hf-d*1.5);nv=L(nv,cl(sc/40+nadd),d*.8);
 if(ru>0){ru-=d;if((rsp-=d)<=0){rsp=.3;rfly()}}else{sw-=d;if((sp-=d)<=0){let u=0;if(sc>3&&sw<=0){u=swarm();sw=rr(6,10)}u||(fly(),u=1);sp=ramp(.9,.28)*L(1,.6,opk())*.88**dp*qs*u+rr(-.05,.15)}}
-ru>0||(mk-=d);if(!mkd&&mk<=0)mk=sc>2&&mark()?rr(18,28)*nd[8]:1;
+ru>0||(mk-=d);if(!mkd&&mk<=0)mk=sc>2&&mark()?rr(18,28)*nd[6]:1;
 dC=max(0,dC-d);if(hp<2&&!dA&&dC<=0){dA=1;add(rr(55,305),rr(110,460),18,R()*TAU,4.5,'dew',{d:1})}
 const A=[];for(const f of F){f.ph+=d*3.5;if(f.c){(f.fl-=d*4)>0&&A.push(f);continue}
 const bo=f.k=='bolt';if(bo&&(f.bt-=d)<=0){if(f.da=!f.da){const a=R()*TAU,s=83.2*qv*1.08**dp;f.vx=cos(a)*s;f.vy=sin(a)*s;f.bt=rr(.15,.3)}else{f.vx=f.vy=0;f.bt=rr(.25,.45)}}
@@ -148,7 +141,6 @@ if(f.q){const q=cl(lf*4);ci(x,y,27,C(w,.1*q));ci(x,y,15,C(c,.1*q))}else{ci(x,y,2
 const e=cl(1-f.l/2.2);if(f.mk&&e)for(let i=0;i<16;i+=2){const q=i*TAU/16+clk*1.6,k=L(41,19,e);re(round(x+cos(q)*k-1),round(y+sin(q)*k-1),3,3,C('ff9e47',.35+.55*e))}}
 for(const s of K){const a=cl(s.t/.8),r=max(s.r*(.5+a*.6),1);re(round(s.x-r),round(s.y-r),round(r*2),round(r*2),C(s.c,a))}
 hf&&re(-16,-16,392,672,C('66ff80',.1*hf));flT&&re(-16,-16,392,672,C(flC,flT));
-if(S&&ct){const a=cl(ct/3.4*3.2);tx(cd[0],180,112,20,C(cd[2],a));tx(cd[1],180,132,12,C(cd[2],a*.78))}
 S>1&&skip<0&&tx('Tap to continue',180,420,12,C('b8d1bd',.45+.35*sin(clk*2.6)));
 for(const p of P){const l=cl(p.t/p.m),A=wr(p.s,344,16),w=min(max(...A.map(s=>X.measureText(s).width))+2,344);ln(A,cl(p.x-w/2,8,max(8,352-w))+w/2,p.y-(1-l)*28,16,C(p.c,cl(l*1.5)),18)}
 const m=WI[fr];m.naturalWidth&&X.drawImage(m,158,564+by,44,44);
