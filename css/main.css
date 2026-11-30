@@ -496,8 +496,73 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .cabinets.free-play a { animation: marquee-glow 1.6s ease-in-out infinite alternate; }
 .cabinets.free-play li:nth-child(2n) a { animation-delay: .4s; }
 @keyframes marquee-glow { to { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); } }
-.bonus { margin-top: 2.5rem; padding: 1rem 1.25rem; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; }
-.bonus p { margin: 0; }
+.prize-tray { font: 700 1rem "Courier New", monospace; color: var(--accent); letter-spacing: .15em; display: flex; align-items: center; gap: .4rem; }
+.prize-letters { display: inline-flex; gap: .25rem; }
+.prize-letters b { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; border-radius: 6px; background: var(--accent); color: var(--bg); font: 700 1rem var(--serif); letter-spacing: 0; animation: prize-in .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes prize-in { from { transform: scale(0) rotate(-30deg); } }
+
+/* The heading is a claw machine. */
+.claw-head { position: relative; }
+.claw-machine { all: unset; cursor: pointer; position: relative; display: inline-block; padding-right: 1.4em; -webkit-tap-highlight-color: transparent; }
+.claw-machine:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 6px; }
+.claw-word { display: inline-block; white-space: nowrap; }
+.cl { display: inline-block; transform-origin: 50% 0; transition: color .2s; }
+.claw-machine:hover .cl { color: var(--accent); }
+.cl.won { visibility: hidden; }
+.claw-rig { position: absolute; left: 0; right: 0; top: -.55em; height: 0; pointer-events: none; }
+.claw-rail { position: absolute; left: -.1em; right: 0; top: 0; height: .06em; min-height: 3px; border-radius: 99px; background: var(--line); }
+.claw-rail::after { content: ""; position: absolute; right: 0; top: 0; width: 1em; height: .9em; border: .05em solid var(--line); border-top: 0; border-radius: 0 0 .2em .2em; opacity: .8; }
+.claw { --rest: 0; position: absolute; left: 0; top: 0; width: 0; display: flex; flex-direction: column; align-items: center; }
+.claw-cable { width: .04em; min-width: 2px; height: .22em; background: var(--muted); }
+.claw-head-unit { position: relative; width: .42em; height: .2em; border-radius: .08em .08em .03em .03em; background: var(--accent); box-shadow: inset 0 -.04em 0 rgba(0,0,0,.25); }
+.prong { position: absolute; top: .14em; width: .07em; height: .26em; background: var(--accent); border-radius: 0 0 99px 99px; transition: transform .2s ease; }
+.prong.l { left: .02em; transform-origin: 50% 0; transform: rotate(28deg); }
+.prong.r { right: .02em; transform-origin: 50% 0; transform: rotate(-28deg); }
+.claw.closed .prong.l { transform: rotate(-6deg); }
+.claw.closed .prong.r { transform: rotate(6deg); }
+.claw-machine:not(.playing) .claw { animation: claw-idle 3.2s ease-in-out infinite; }
+.claw-machine:not(.playing):hover .claw { animation-duration: 1.2s; }
+@keyframes claw-idle { 0%, 100% { transform: translateX(0) rotate(0); } 50% { transform: translateX(.12em) rotate(-2deg); } }
+.claw.wobble .claw-head-unit { animation: claw-wobble .4s ease-in-out; }
+@keyframes claw-wobble { 25% { transform: rotate(10deg); } 75% { transform: rotate(-10deg); } }
+.claw-msg { position: absolute; left: 0; top: calc(100% + .15rem); font: 700 .8rem/1.2 "Courier New", monospace; letter-spacing: .08em; color: var(--accent); text-transform: uppercase; white-space: nowrap; max-width: calc(100vw - 2rem); overflow: hidden; text-overflow: ellipsis; }
+.claw-msg.pop { animation: claw-msg .35s ease-out; }
+@keyframes claw-msg { from { opacity: 0; transform: translateY(-4px); } }
+
+/* Portal surfing. */
+.portal-zone { margin-top: 4rem; }
+.portal-zone h2 { margin-bottom: .35em; }
+.portal-zone .lede { color: var(--muted); max-width: 38rem; }
+.portal-zone .lede a { color: var(--ink); }
+.portal-board { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(1rem, 4vw, 2rem); margin: 1.75rem 0; padding: clamp(1.25rem, 4vw, 2rem); border-radius: 24px; background: var(--deep); color: #F2EEE1; overflow: hidden; position: relative; }
+.portal { all: unset; cursor: pointer; position: relative; width: clamp(7rem, 22vw, 9.5rem); aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; -webkit-tap-highlight-color: transparent; }
+.portal:focus-visible { outline: 2px solid var(--pop); outline-offset: 4px; }
+.portal-ring, .portal-core { position: absolute; inset: 0; border-radius: 50%; }
+.portal-ring { background: conic-gradient(from 0deg, #D9AF42, #7C8A52, #3fb6a8, #8a5cf6, #D9AF42); -webkit-mask: radial-gradient(circle, transparent 52%, #000 54%, #000 70%, transparent 72%, transparent 76%, #000 78%); mask: radial-gradient(circle, transparent 52%, #000 54%, #000 70%, transparent 72%, transparent 76%, #000 78%); animation: portal-spin 6s linear infinite; filter: drop-shadow(0 0 10px rgba(217, 175, 66, .45)); }
+.portal-core { inset: 22%; background: radial-gradient(circle at 50% 50%, #F2EEE1 0, #a88cf0 25%, #3b2a6b 60%, #12150E 100%); animation: portal-pulse 2.4s ease-in-out infinite; }
+.portal-label { position: relative; font: 700 .75rem "Courier New", monospace; letter-spacing: .15em; text-transform: uppercase; color: #12150E; background: #F2EEE1; padding: .2rem .5rem; border-radius: 99px; transition: transform .2s; }
+.portal:hover .portal-label { transform: scale(1.08); }
+.portal:hover .portal-ring { animation-duration: 1.5s; }
+.portal.warp .portal-ring { animation: portal-spin .35s linear 3; }
+.portal.warp .portal-core { animation: portal-warp .9s ease-in-out; }
+@keyframes portal-spin { to { transform: rotate(360deg); } }
+@keyframes portal-pulse { 50% { transform: scale(1.08); filter: brightness(1.2); } }
+@keyframes portal-warp { 40% { transform: scale(1.5); filter: brightness(2.2) hue-rotate(90deg); } }
+.portal-dest { min-width: 0; transition: opacity .4s, transform .4s, filter .4s; }
+.portal-dest p { margin: 0; }
+.portal-dest.leaving { opacity: 0; transform: scale(.85) rotate(-4deg); filter: blur(6px); }
+.portal-dest.arriving { animation: portal-arrive .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes portal-arrive { from { opacity: 0; transform: scale(1.15); filter: blur(4px); } }
+.portal-kicker { font: 700 .75rem "Courier New", monospace; letter-spacing: .18em; text-transform: uppercase; color: var(--pop); }
+.portal-name { font: 600 clamp(1.6rem, 5vw, 2.3rem)/1.1 var(--serif); margin: .25rem 0 .4rem !important; }
+.portal-line { color: #C9C6B2; }
+.portal-log { margin-top: .9rem !important; font: 700 .75rem "Courier New", monospace; letter-spacing: .1em; color: #8f8c78; }
+.glab-extras { list-style: none; padding: 0; margin: 0 0 1.75rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: .75rem 1.5rem; }
+.glab-extras li { padding-left: 1rem; border-left: 3px solid var(--accent); color: var(--muted); font-size: 1rem; }
+.glab-extras b { color: var(--ink); font-weight: 600; }
+@media (max-width: 520px) {
+  .portal-board { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+}
 
 /* ==========================================================================
    Resume
