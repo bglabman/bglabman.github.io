@@ -29,7 +29,7 @@
     archive:    { name: 'Archaeologist',       where: 'Everywhere', hint: 'The footer remembers a simpler time.' },
     bottom:     { name: 'Bottom Feeder',       where: 'Everywhere', hint: 'There is a dot at the very bottom of every page.' },
     terminal:   { name: 'Hacker',              where: 'Everywhere', hint: 'Press the key above Tab. (On a phone, the © in the footer is not just a symbol.)' },
-    sudo:       { name: 'Not in the Sudoers File', where: 'Everywhere', hint: 'Once you’re in the terminal, try to take charge.' },
+    sudo:       { name: 'Not in the Sudoers File', where: 'Everywhere', hint: 'Type the word nerds use to say “do it, I’m the boss”: sudo. Anywhere on the site works.' },
     choochoo:   { name: 'Choo Choo',           where: 'Everywhere', hint: 'In the terminal, make the classic typo of ls.' },
     namecall:   { name: 'Name Caller',         where: 'Everywhere', hint: 'Type a Glabimal’s name. Anywhere. They come when called.' },
     rollcall:   { name: 'Roll Call',           where: 'Everywhere', hint: 'Call all eight Glabimals by name.' },
@@ -46,7 +46,7 @@
     nap:        { name: 'Nap Time',            where: 'Everywhere', hint: 'Type what the Glabimals do at night.' },
     coffee:     { name: 'Over-Caffeinated',    where: 'Everywhere', hint: 'Type your morning beverage. Assuming it’s the strong one.' },
     triple:     { name: 'Triple Threat',       where: 'Everywhere', hint: 'Some text deserves more than a double-click.' },
-    regular:    { name: 'Regular',             where: 'Everywhere', hint: 'Come back. A lot. Ten separate visits should do it.' },
+    regular:    { name: 'Regular',             where: 'Everywhere', hint: 'Come back five times. Close the tab, come back later. Each return counts as a visit, and you’ll see your progress.' },
     loiter:     { name: 'Loiterer',            where: 'Everywhere', hint: 'Spend ten whole minutes on this website. Total.' },
     grandtour:  { name: 'Grand Tour',          where: 'Everywhere', hint: 'Visit every main page at least once (yes, including the Vault).' },
     rawr:       { name: 'Jurassic',            where: 'Everywhere', hint: 'Type the noise a dinosaur makes.' },
@@ -354,7 +354,7 @@
     ben:   function () { toast('That’s me!'); },
     glab:  function () { toast('Glab is not a word. It is a <b>lifestyle</b>.'); },
     secret: function () { toast('Shhhhh.'); },
-    sudo:  function () { toast('Nice try.'); }
+    sudo:  function () { toast('Nice try. You’re not the boss of this website.'); find('sudo'); }
   };
 
   /* Type a Glabimal's name and it pops up to say hi. */
@@ -865,12 +865,13 @@
       var visits = Number(localStorage.getItem('bg-visits')) || 0;
       if (!sessionStorage.getItem('bg-counted')) {
         sessionStorage.setItem('bg-counted', '1');
-        if (Date.now() - (Number(localStorage.getItem('bg-last-visit')) || 0) > 18e5) {
+        if (Date.now() - (Number(localStorage.getItem('bg-last-visit')) || 0) > 6e5) {
           localStorage.setItem('bg-visits', ++visits);
           localStorage.setItem('bg-last-visit', Date.now());
+          if (visits > 1 && visits < 5 && count()) setTimeout(function () { toast('👋 Welcome back! Visit ' + visits + ' of 5.'); }, 1500);
         }
       }
-      if (visits >= 10) find('regular');
+      if (visits >= 5) find('regular');
     } catch (e) {}
     var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/secrets.html', '/vault/'];
     try {

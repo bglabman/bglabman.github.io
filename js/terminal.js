@@ -62,6 +62,7 @@
         '<b>cat</b> &lt;file&gt;        read a file',
         '<b>pet</b> &lt;glabimal&gt;    pet a Glabimal',
         '<b>whoami</b>            existential questions',
+        '<b>sudo</b>              take charge (try it)',
         '<b>secrets</b>, <b>hint</b>     how am I doing?',
         '<b>lights</b>, <b>retro</b>     change the vibe',
         '<b>surf</b>, <b>date</b>, <b>echo</b>, <b>clear</b>, <b>history</b>, <b>exit</b>',
