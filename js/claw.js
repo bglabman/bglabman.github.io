@@ -101,6 +101,15 @@
     var tray = machine.dataset.tray && document.querySelector(machine.dataset.tray);
     var trayLetters = tray && tray.querySelector('.prize-letters');
     var busy = false, misses = 0, wins = 0, msgTimer = null;
+    // The odds remember you across reloads. The machine holds a grudge.
+    var oddsKey = 'bg-claw-' + (machine.dataset.secret || text);
+    try {
+      var saved = JSON.parse(localStorage.getItem(oddsKey)) || {};
+      misses = saved.misses | 0; wins = saved.wins | 0;
+    } catch (e) {}
+    function saveOdds() {
+      try { localStorage.setItem(oddsKey, JSON.stringify({ misses: misses, wins: wins })); } catch (e) {}
+    }
 
     function say(t, hold) {
       clearTimeout(msgTimer);
@@ -113,7 +122,6 @@
 
     function award(letter) {
       letter.classList.add('won');
-      wins++;
       if (tray) {
         tray.hidden = false;
         var b = document.createElement('b');
@@ -157,6 +165,8 @@
       var target = pool[Math.floor(Math.random() * pool.length)];
       var odds = misses < 2 && wins === 0 ? 0 : 0.3 + 0.18 * misses;
       var win = Math.random() < odds;
+      if (win) { misses = 0; wins++; } else { misses++; }
+      saveOdds();
 
       var base = rig.getBoundingClientRect();
       var tr = target.getBoundingClientRect();
@@ -178,7 +188,6 @@
       await anim(cable, [{ height: reach + 'px' }, { height: restCable + 'px' }], up);
 
       if (!win) {
-        misses++;
         await wait(120);
         claw.classList.remove('closed');
         claw.classList.add('wobble');
@@ -192,7 +201,6 @@
         say(FAILS[Math.floor(Math.random() * FAILS.length)]);
         claw.classList.remove('wobble');
       } else {
-        misses = 0;
         var chute = base.width - parseFloat(getComputedStyle(machine).fontSize) * (parseFloat(getComputedStyle(rig).getPropertyValue('--chute')) || 1) / 2;
         var dx = chute - x;
         var carry = { duration: 800, easing: 'cubic-bezier(.5,0,.3,1)' };
