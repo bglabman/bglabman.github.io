@@ -99,7 +99,8 @@ class: home
       Secrets.find('idle');
     }, 45000);
   }
-  ['pointermove', 'keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
+  ['keydown', 'scroll', 'touchstart'].forEach(function (ev) { addEventListener(ev, poke, { passive: true }); });
+  addEventListener('pointermove', function (e) { if (e.movementX || e.movementY) poke(); }, { passive: true });
   poke();
 
   // Fropo naps in the footer, next to the email. He only moves to the ranch once he's awake.

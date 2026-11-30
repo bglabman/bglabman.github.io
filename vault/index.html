@@ -37,6 +37,7 @@ class: vault-page
     <p class="vault-msg" aria-live="polite">Tip: hold a button to spin faster. Arrow keys work too.</p>
   </div>
 </div>
+<p class="vault-close-row" hidden><button class="store-btn vault-close" type="button">Close the vault</button></p>
 
 <section class="certificate-maker" hidden>
   <h2>You’re in.</h2>
@@ -120,15 +121,37 @@ class: vault-page
     vault.classList.remove('denied'); void vault.offsetWidth; vault.classList.add('denied');
   });
 
-  function open() {
+  var maker = document.querySelector('.certificate-maker');
+  var closeRow = document.querySelector('.vault-close-row');
+
+  // quiet = reopening on a return visit: no confetti, no scrolling, no fuss.
+  function open(quiet) {
     vault.classList.add('open');
     msg.textContent = '*clunk*';
     Secrets.find('vault');
-    confetti();
-    var maker = document.querySelector('.certificate-maker');
-    setTimeout(function () { maker.hidden = false; maker.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1200);
-    try { localStorage.setItem('bg-vault', '1'); } catch (e) {}
+    closeRow.hidden = false;
+    if (quiet) {
+      maker.hidden = false;
+    } else {
+      confetti();
+      setTimeout(function () { maker.hidden = false; maker.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 1200);
+    }
+    try { localStorage.setItem('bg-vault', '1'); localStorage.setItem('bg-vault-open', '1'); } catch (e) {}
   }
+
+  // The vault only locks when you close it yourself.
+  function close() {
+    vault.classList.remove('open');
+    closeRow.hidden = true;
+    maker.hidden = true;
+    vals = [0, 0, 0];
+    [0, 1, 2].forEach(draw);
+    tries = 0;
+    msg.textContent = 'Locked. The dials spun back to zero. You know the way in.';
+    try { localStorage.removeItem('bg-vault-open'); } catch (e) {}
+    vault.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.querySelector('.vault-close').addEventListener('click', close);
 
   /* ----- Confetti ----- */
   function confetti() {
@@ -195,6 +218,15 @@ class: vault-page
     document.querySelector('.cert-actions').hidden = false;
   });
 
-  try { if (localStorage.getItem('bg-vault')) msg.textContent = 'Welcome back. You know the combination.'; } catch (e) {}
+  try {
+    if (localStorage.getItem('bg-vault-open')) {
+      vals = COMBO.slice();
+      [0, 1, 2].forEach(draw);
+      open(true);
+      msg.textContent = 'You left it open. Nobody took anything.';
+    } else if (localStorage.getItem('bg-vault')) {
+      msg.textContent = 'Welcome back. You know the combination.';
+    }
+  } catch (e) {}
 })();
 </script>

@@ -103,6 +103,7 @@
     lights: function () { var c = document.querySelector('.cord'); if (c) { c.click(); print('*click*'); } else print('No lights here.'); },
     retro: function () { var on = !document.documentElement.classList.contains('retro'); Secrets.retro(on); print(on ? 'Welcome to 1998.' : 'Welcome back to the future.'); },
     surf: function () {
+      if (window.Secrets) Secrets.find('surf');
       document.body.classList.remove('surfing'); void document.body.offsetWidth; document.body.classList.add('surfing');
       setTimeout(function () { document.body.classList.remove('surfing'); }, 2600);
       print('🌊 cowabunga');

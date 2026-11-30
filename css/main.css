@@ -601,8 +601,6 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .claw-msg.pop { animation: claw-msg .35s ease-out; }
 @keyframes claw-msg { from { opacity: 0; transform: translateY(-4px); } }
 
-}
-
 /* ==========================================================================
    Resume
    ========================================================================== */
@@ -688,6 +686,7 @@ html.completionist .logo-stage { filter: drop-shadow(0 0 6px rgba(212, 160, 23, 
 .cert-row input:focus-visible { outline: 2px solid var(--accent); }
 .cert { width: 100%; height: auto; margin-top: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); }
 .vault-note { margin-top: 2rem; font-style: italic; }
+.vault-close-row { text-align: center; margin-top: 1.5rem; }
 .confetti { position: fixed; inset: 0; z-index: 70; pointer-events: none; display: none; }
 
 /* ==========================================================================
@@ -886,6 +885,7 @@ a.word:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .glab-runner img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
 .glab-runner.running { animation: run-across 2.6s linear forwards; }
 .glab-runner.caught { animation: none; }
+@media (prefers-reduced-motion: reduce) { .glab-runner.running { animation: none !important; transform: translateX(14px); } }
 @keyframes run-across { from { transform: translateX(-80px); } to { transform: translateX(calc(100vw + 20px)); } }
 
 /* The Glimmerstone, lying in the grass */
