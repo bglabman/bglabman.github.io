@@ -8,6 +8,18 @@
   'use strict';
 
   var REGISTRY = {
+    // The ranch: find the Glabimals hiding around the site
+    r_fropo:    { name: 'Fropo Moved In',      where: 'The Ranch',  hint: 'Fropo is napping on the home page. He won’t go anywhere until he’s awake.' },
+    r_babuska:  { name: 'Babuska Moved In',    where: 'The Ranch',  hint: 'Babuska is waiting on the About page. You never visit.' },
+    r_chomploot:{ name: 'Chomploot Moved In',  where: 'The Ranch',  hint: 'Chomploot is sitting on the page that doesn’t exist. Click him.' },
+    r_grungle:  { name: 'Grungle Moved In',    where: 'The Ranch',  hint: 'Grungle lurks on the page you were told not to click.' },
+    r_george:   { name: 'George Moved In',     where: 'The Ranch',  hint: 'There is a bush on the Resume page. His name is George.' },
+    r_zippy:    { name: 'Zippy Moved In',      where: 'The Ranch',  hint: 'Zippy naps wherever the secrets are kept.' },
+    r_cheezo:   { name: 'Cheezo Moved In',     where: 'The Ranch',  hint: 'Cheezo runs laps through the Arcade. Be quick.' },
+    r_flae:     { name: 'Flae Moved In',       where: 'The Ranch',  hint: 'Something warm is locked in the Vault.' },
+    stone:      { name: 'Shiny',               where: 'The Ranch',  hint: 'A Glimmerstone glints somewhere in the Forest after dark.' },
+    glimmer:    { name: 'Glimmer Time',        where: 'The Ranch',  hint: 'Give Flae something shiny.' },
+    fullranch:  { name: 'Full Ranch',          where: 'The Ranch',  hint: 'Find all eight Glabimals and bring them home.' },
     // Everywhere
     lights:     { name: 'Lights!',             where: 'Everywhere', hint: 'Something hangs from the ceiling.' },
     bulb:       { name: 'Burnt Out',           where: 'Everywhere', hint: 'Pull it like you mean it.' },
@@ -92,8 +104,8 @@
     welcome:    { name: 'The Welcome Mat',     where: 'Home',       hint: 'Make yourself at home. Then keep doing that.' },
     dot:        { name: 'Loose Punctuation',   where: 'Home',       hint: 'Full stop.' },
     idle:       { name: 'Patience',            where: 'Home',       hint: 'Do absolutely nothing on the home page.' },
-    peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Look down.' },
-    wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Poke the little one until it falls asleep. Then keep poking.' },
+    peeker:     { name: 'Something Small',     where: 'Home',       hint: 'Someone is napping next to Ben’s email on the home page.' },
+    wake:       { name: 'Rude Awakening',      where: 'Home',       hint: 'Fropo is asleep on the home page. Waking him takes a few tries.' },
     waveback:   { name: 'Wave Back',           where: 'Home',       hint: 'Keep waving. Someone will wave back.' },
     // About
     local:      { name: 'Local Knowledge',     where: 'About',      hint: 'Where does Ben live, again?' },
@@ -108,17 +120,27 @@
     // Glabimals
     credit:     { name: 'Credit Where Due',    where: 'Glabimals',  hint: 'Who really made this game?' },
     boom:       { name: 'Population Boom',     where: 'Glabimals',  hint: 'There are 60+ more. Are you sure?' },
-    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Stare at the big Meet the Glabimals picture. Keep staring.' },
+    clawglab:   { name: 'Claw-some',           where: 'Glabimals',  hint: 'The big Glabimals heading is a claw machine too. Win a letter.' },
+    hypno:      { name: 'Hypnotized',          where: 'Glabimals',  hint: 'Watch the ranch. Just watch them for a while.' },
     // Fireflies
     firefly:    { name: 'Follow the Light',    where: 'Glabimals',  hint: 'One firefly wandered out of the Forest. It’s hanging around the bottom of the Glabimals page.' },
     queen:      { name: 'Long Live the Queen', where: 'Glabimals',  hint: 'One of the fireflies is a queen. She does not want to be in a jar.' },
     jar:        { name: 'Jar Full of Night',   where: 'Glabimals',  hint: 'Catch fifty fireflies in one Firefly Night. Wee will be very proud.' },
-    rares:      { name: 'Rare Form',           where: 'Glabimals',  hint: 'There are six rare fireflies in the Forest. Catch every one. Any nights, any order.' },
+    rares:      { name: 'Rare Find',           where: 'Glabimals',  hint: 'Some fireflies in the Forest are rare. Catch one. Any one.' },
+    // The ranch at the top of the Glabimals page
+    memory:     { name: 'Memory Lane',         where: 'Glabimals',  hint: 'The ranch sign says when it was established. Jog its memory.' },
+    wander:     { name: 'Wanderlust',          where: 'Glabimals',  hint: 'The ranch sign points Elsewhere. Somebody fast has to live on the ranch to go and look.' },
+    changelog:  { name: 'Patch Notes',         where: 'Glabimals',  hint: 'There’s a patch in the ranch garden. Every patch has notes.' },
+    slither:    { name: 'Sssssecret',          where: 'Glabimals',  hint: 'Something in the ranch’s tall grass goes sssss. Catch it peeking.' },
+    lostpost:   { name: 'The Lost Post',       where: 'Glabimals',  hint: 'The ranch fence is missing a post. Somebody knows something.' },
+    monk:       { name: 'Monk Check',          where: 'Glabimals',  hint: 'Once Fropo lives on the ranch, keep asking how the monk is doing. Not after midnight; he’s asleep.' },
+    plane:      { name: 'Frequent Flyer',      where: 'Glabimals',  hint: 'Once Zippy lives on the ranch, tap until it takes off. Quickly. Not after midnight.' },
+    book:       { name: 'Bookworm',            where: 'Glabimals',  hint: 'Something on the ranch lives in a hole and likes to read.' },
+    ama:        { name: 'Ask Me Anything',     where: 'Glabimals',  hint: 'The ranch has a mailbox. Don’t hesitate to reach out.' },
     // Games
     coin:       { name: 'Free Play',           where: 'Games',      hint: 'The arcade takes coins.' },
     tourist:    { name: 'Arcade Tourist',      where: 'Games',      hint: 'Visit every game. You don’t have to be good at them.' },
     whale:      { name: 'Big Spender',         where: 'Games',      hint: 'Insert way, way too many coins.' },
-    house:      { name: 'The House Always Wins', where: 'Games',    hint: 'The Arcade page mentions a toad. Ask about the toad.' },
     study:      { name: 'Study Break',         where: 'Games',      hint: 'These games are from the college days. Which days, exactly?' },
     // Arcade
     longboi:    { name: 'Long Boi',            where: 'Arcade',     hint: 'Get the snake into double digits. It’s not bragging if it’s true.' },
@@ -128,25 +150,18 @@
     millionaire:{ name: 'Paper Millionaire',   where: 'Arcade',     hint: 'Make a million in the Idle Game. Taxes not included.' },
     // Resume
     hiring:     { name: 'Not Currently Hiring',where: 'Resume',     hint: 'Download the resume.' },
-    skills:     { name: 'Skill Issue',         where: 'Resume',     hint: 'Skills can be improved with practice.' },
     print:      { name: 'Hard Copy',           where: 'Resume',     hint: 'Some people still print things.' },
-    overachiever: { name: 'Overachiever',      where: 'Resume',     hint: 'The objective was achieved. Achieve it harder.' },
-    ducks:      { name: 'School Spirit',       where: 'Resume',     hint: 'Go Ducks. Louder.' },
-    versions:   { name: 'Version Control',     where: 'Resume',     hint: 'Every musician has a file called final_final. Open it.' },
-    humble:     { name: 'Humblebrag',          where: 'Resume',     hint: 'The surfing line says it’s more than most people can say. Say more.' },
     refs:       { name: 'References Available',where: 'Resume',     hint: 'References are available upon request. Request them.' },
     // Elsewhere
     lost:       { name: 'Lost',                where: 'Nowhere',    hint: 'Go somewhere that doesn’t exist.' },
-    ptooey:     { name: 'Ptooey',              where: 'Nowhere',    hint: 'Make Chomploot give back what it ate.' },
     nosy:       { name: 'Nosy',                where: 'Secrets',    hint: 'Click on a ??? enough times and see what happens.' },
     shh:        { name: 'Shh',                 where: 'Secrets',    hint: 'Secrets should be quiet. Tell the heading.' },
     reading:    { name: 'Reading Comprehension', where: 'About',    hint: 'The page behind “Don’t click here” asks if you can read. Answer it.' },
     selfaware:  { name: 'Self-Aware',          where: 'Home',       hint: 'The home page says everything is clickable, including that sentence. Check.' },
-    prize:      { name: 'Prize Counter',       where: 'Games',      hint: 'Every arcade has a prize counter. Ask the heading.' },
-    insatiable: { name: 'Insatiable',          where: 'Games',      hint: 'Want more? Want more than that?' },
+    prize:      { name: 'Rigged (Mostly)',     where: 'Games',      hint: 'The Games heading is a claw machine. Keep playing. It’s rigged, but not forever.' },
     technically:{ name: 'Technically',         where: 'Resume',     hint: 'It’s a resume. Technically. Press on that.' },
     locksmith:  { name: 'Locksmith',           where: 'Secrets',    hint: 'The Vault mention on the Secrets page says it’s locked. Is it?' },
-    status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Change it.' },
+    status:     { name: 'Status Codes',        where: 'Nowhere',    hint: 'The 404 page has a number on it. Keep clicking it until it changes its mind.' },
     trespass:   { name: 'Trespasser',          where: 'The Vault',  hint: 'The Vault says it’s a restricted area. Negotiate.' },
     vault:      { name: 'Safecracker',         where: 'The Vault',  hint: 'The Secrets page mentions a vault. The combination is three numbers you’ve already seen.' },
     lazy:       { name: 'The Laziest Guess',   where: 'The Vault',  hint: 'Try the combination nobody should ever use.' },
@@ -252,7 +267,13 @@
     setTimeout(function () { s.remove(); }, 1600);
   }
 
-  function reset() { found = []; save(); renderCount(); tiers(); }
+  // Forgetting has to reach the progress that earns secrets too, or a reset ranch never refills.
+  var PROGRESS = ['bg-ranch', 'bg-items', 'bg-flae-glimmer', 'bg-called', 'bg-tour', 'bg-games', 'bg-time', 'bg-visits', 'bg-vault', 'ff-rares'];
+  function reset() {
+    found = []; save();
+    PROGRESS.forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    renderCount(); tiers();
+  }
 
   function hint() {
     var left = Object.keys(REGISTRY).filter(function (id) { return !has(id); });
@@ -261,7 +282,45 @@
     toast('Hint <b>(' + REGISTRY[id].where + ')</b>: ' + REGISTRY[id].hint);
   }
 
-  window.Secrets = { find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
+  /* ---------- The ranch: Glabimals you find move in ---------- */
+  var RANCH_KEY = 'bg-ranch';
+  var RANCH = {
+    fropo:     { name: 'Fropo',     where: 'Home' },
+    babuska:   { name: 'Babuska',   where: 'About' },
+    chomploot: { name: 'Chomploot', where: 'a page that doesn’t exist' },
+    grungle:   { name: 'Grungle',   where: 'Don’t Click Here' },
+    george:    { name: 'George',    where: 'Resume' },
+    zippy:     { name: 'Zippy',     where: 'Secrets' },
+    cheezo:    { name: 'Cheezo',    where: 'the Arcade' },
+    flae:      { name: 'Flae',      where: 'the Vault' }
+  };
+  function ranch() { try { return (JSON.parse(localStorage.getItem(RANCH_KEY)) || []).filter(function (id) { return RANCH[id]; }); } catch (e) { return []; } }
+  function collect(id) {
+    if (!RANCH[id]) return false;
+    var have = ranch();
+    if (have.indexOf(id) !== -1) return false;
+    have.push(id);
+    try { localStorage.setItem(RANCH_KEY, JSON.stringify(have)); } catch (e) {}
+    toast('🏠 <b>' + RANCH[id].name + '</b> moved into your ranch! (' + have.length + '/' + Object.keys(RANCH).length + ')');
+    find('r_' + id);
+    if (have.length === Object.keys(RANCH).length) {
+      setTimeout(function () { toast('🏡 Everyone’s home. <b>Full ranch.</b> Go say hi on the Glabimals page.'); }, 1800);
+      find('fullranch');
+    }
+    return true;
+  }
+
+  /* Things you can carry (just the Glimmerstone, for now) */
+  var ITEMS_KEY = 'bg-items';
+  function items() { try { return JSON.parse(localStorage.getItem(ITEMS_KEY)) || []; } catch (e) { return []; } }
+  function hasItem(id) { return items().indexOf(id) !== -1; }
+  function giveItem(id) { var it = items(); if (it.indexOf(id) === -1) { it.push(id); try { localStorage.setItem(ITEMS_KEY, JSON.stringify(it)); } catch (e) {} } }
+  function useItem(id) { var it = items().filter(function (x) { return x !== id; }); try { localStorage.setItem(ITEMS_KEY, JSON.stringify(it)); } catch (e) {} }
+  function flaeGlimmer(on) {
+    try { if (on) localStorage.setItem('bg-flae-glimmer', '1'); return localStorage.getItem('bg-flae-glimmer') === '1'; } catch (e) { return false; }
+  }
+
+  window.Secrets = { ranch: ranch, collect: collect, ranchInfo: RANCH, hasItem: hasItem, giveItem: giveItem, useItem: useItem, flaeGlimmer: flaeGlimmer, find: find, has: has, count: count, total: total, toast: toast, reset: reset, hint: hint, registry: REGISTRY, retro: function (on) { setRetro(on); } };
 
   tiers();
 
@@ -429,7 +488,7 @@
     setTimeout(function () { u.remove(); if (logo) logo.classList.remove('abducted'); toast('The logo has been returned. It doesn’t want to talk about it.'); }, 5200);
     find('ufo');
   };
-  WORDS.earthquake = function () {
+  WORDS.quake = WORDS.earthquake = function () {
     if (!calm()) page().animate([{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(-12px,6px) rotate(-1deg)' }, { transform: 'translate(10px,-8px) rotate(1deg)' }, { transform: 'translate(-8px,-4px) rotate(-.5deg)' }, { transform: 'translate(0,0) rotate(0)' }], { duration: 160, iterations: 12 });
     toast('🌎 That was a 4.2. Everyone in California barely looked up.');
     find('quake');
@@ -463,7 +522,7 @@
   WORDS.rain = function () { rain(['💧', '|', '❘'], 70, 'raindrop', 3000); toast('🌧 Beach day cancelled.'); find('rain'); };
   WORDS.konami = function () { toast('That’s… not how the code works. But I respect the confidence.'); find('literal'); };
   WORDS.pizza = function () { rain(['🍕'], 30, 'snowflake pizza', 5000); toast('🍕 Pizza party. Babuska is upset you didn’t ask her.'); find('pizza'); };
-  WORDS.thanks = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
+  WORDS.thanks = WORDS.thankyou = function () { toast('You’re welcome! (For what? Doesn’t matter.)'); find('thanks'); };
   WORDS.sorry = function () { toast('It’s okay. I forgive you. (What did you do?)'); find('sorry'); };
   WORDS.lol = function () {
     if (!calm()) page().animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-6px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 500, iterations: 2 });
@@ -614,7 +673,7 @@
 
   var rageClicks = [];
   document.addEventListener('click', function (e) {
-    if (e.target.closest && e.target.closest('a, button, input, label, select, textarea, canvas, video, .term, dialog')) return;
+    if (e.target.closest && e.target.closest('a, button, input, label, select, textarea, canvas, video, .term, dialog, .ranch')) return;
     var now = Date.now();
     rageClicks = rageClicks.filter(function (t) { return now - t < 2500; });
     rageClicks.push(now);
@@ -666,7 +725,7 @@
   /* ---------- Triple-clicks, loyalty, and the grand tour ---------- */
 
   document.addEventListener('click', function (e) {
-    if (e.detail === 3 && !(e.target.closest && e.target.closest('button, a, input, canvas'))) {
+    if (e.detail === 3 && !(e.target.closest && e.target.closest('button, a, input, canvas, .ranch'))) {
       if (find('triple')) setTimeout(function () { toast('Three clicks. Committed.'); }, 600);
     }
   });
@@ -694,7 +753,7 @@
     } catch (e) {}
     var TOUR = ['/', '/about/', '/glabimals/', '/games/', '/cv/', '/secrets.html', '/vault/'];
     try {
-      var path = location.pathname.replace(/index\.html$/, '');
+      var path = location.pathname.replace(/index\.html$/, '').replace(/^\/secrets$/, '/secrets.html');
       var toured = JSON.parse(localStorage.getItem('bg-tour')) || [];
       if (TOUR.indexOf(path) !== -1 && toured.indexOf(path) === -1) { toured.push(path); localStorage.setItem('bg-tour', JSON.stringify(toured)); }
       if (TOUR.every(function (t) { return toured.indexOf(t) !== -1; })) find('grandtour');
@@ -725,8 +784,52 @@
     find('console');
     return 'shhh. there are ' + (total() - count()) + ' left. try hint() if you’re stuck.';
   };
+  window.hint = function () { hint(); return 'Look at the page.'; };
 
   function wire() {
+  /* ---------- Items lying around (the Glimmerstone) ---------- */
+  document.querySelectorAll('[data-item]').forEach(function (el) {
+    var id = el.dataset.item;
+    if (hasItem(id) || (id === 'glimmerstone' && flaeGlimmer())) { el.remove(); return; }
+    el.addEventListener('click', function () {
+      giveItem(id);
+      toast('✨ You picked up a <b>Glimmerstone</b>. Someone warm on the ranch might like it.');
+      find('stone');
+      el.classList.add('picked');
+      setTimeout(function () { el.remove(); }, 700);
+    });
+  });
+
+  /* ---------- Glabimals hiding around the site ---------- */
+  document.querySelectorAll('[data-glab-hide]').forEach(function (el) {
+    var id = el.dataset.glabHide, stay = el.hasAttribute('data-stay');
+    if (ranch().indexOf(id) !== -1) { if (!stay) el.remove(); return; }
+    var inner = el.querySelector('.glab-inner') || el;
+    if (el.hasAttribute('data-runner')) {
+      var img = el.querySelector('img'), f = 0, stepper;
+      var run = function () {
+        if (!el.isConnected || el.classList.contains('caught')) return;
+        el.classList.remove('running'); void el.offsetWidth; el.classList.add('running');
+        clearInterval(stepper);
+        stepper = setInterval(function () { img.src = '/assets/glab/' + id + '_' + (f++ % 2 ? 3 : 2) + '.png'; }, 120);
+        setTimeout(function () { clearInterval(stepper); }, 2700);
+        setTimeout(run, 6000 + Math.random() * 4000);
+      };
+      setTimeout(run, 2500 + Math.random() * 2000);
+    }
+    el.addEventListener('click', function () {
+      if (ranch().indexOf(id) !== -1) return;
+      if (el.hasAttribute('data-runner')) {
+        var tr = getComputedStyle(el).transform;
+        el.classList.add('caught'); el.classList.remove('running'); el.style.transform = tr;
+      }
+      collect(id);
+      if (stay) return;
+      inner.classList.add('moving-out');
+      setTimeout(function () { el.remove(); }, 950);
+    });
+  });
+
   /* ---------- Cyclers: click text, it changes, the last line is a secret ---------- */
   var lg = document.querySelector('.logo');
   if (lg) wireDwell(lg, 4000, 'stare', 'You blinked first. (The logo doesn’t have eyes. It still won.)');
@@ -780,7 +883,16 @@
     var i = 0;
     el.addEventListener('click', function () {
       i = (i + 1) % lines.length;
-      el.textContent = lines[i];
+      var m = 'aside' in el.dataset && /^(.*?) (\(.*\))$/.exec(lines[i]);
+      if (m) {
+        /* "Title (aside)": the aside is whispered smaller and never splits across lines. */
+        var small = document.createElement('small');
+        small.className = 'cycle-aside';
+        small.textContent = m[2];
+        el.replaceChildren(m[1] + ' ', small);
+      } else {
+        el.textContent = lines[i];
+      }
       if (i === lines.length - 1 && el.dataset.secret) find(el.dataset.secret);
     });
   });
