@@ -11,7 +11,7 @@ permalink: /sitemap.xml
   {%- endunless %}
 {%- endfor %}
 {%- for f in site.static_files %}
-  {%- if f.extname == '.html' %}
+  {%- if f.extname == '.html' and f.path != '/spotted/index.html' %}
   <url><loc>{{ f.path | absolute_url }}</loc></url>
   {%- endif %}
 {%- endfor %}
