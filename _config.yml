@@ -5,3 +5,6 @@ markdown: kramdown
 glabimals_app_store: https://apps.apple.com/us/app/glabimals/id6803317686
 exclude:
   - README.md
+# The file that lets Spotted's invite links open the app (Jekyll skips dot folders otherwise)
+include:
+  - .well-known

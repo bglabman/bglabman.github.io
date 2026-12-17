@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You're invited to Spotted</title>
+<meta name="description" content="Photograph the plants and animals around you, and race your friends.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#103E2E">
+<meta property="og:title" content="You're invited to Spotted">
+<meta property="og:description" content="Photograph the plants and animals around you, and race your friends.">
+<meta property="og:image" content="https://bglabman.github.io/spotted/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh; min-height: 100dvh; padding: 32px 24px; background: #103E2E; color: #F7F8F0;
+    font: 17px/1.45 -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+  }
+  img { width: 112px; height: 112px; border-radius: 26px; }
+  h1 { font-size: 34px; line-height: 1.15; font-weight: 800; margin: 24px 0 8px; text-wrap: balance; }
+  p { color: #B7CDBB; max-width: 320px; }
+  .go {
+    display: block; width: 100%; max-width: 320px; margin: 32px 0 20px; padding: 16px; border-radius: 999px;
+    background: #8FBC8F; color: #14251D; font-size: 19px; font-weight: 800; text-decoration: none;
+  }
+  .go:active { opacity: .8; }
+  .open { color: #8FBC8F; font-weight: 700; text-decoration: none; padding: 12px; }
+  :focus-visible { outline: 3px solid #F7F8F0; outline-offset: 3px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+  <img src="icon.png" alt="">
+  <h1>You're invited to Spotted</h1>
+  <p id="what">Photograph the plants and animals around you, and race your friends.</p>
+  <a class="go" id="get" hidden>Get Spotted</a>
+  <p id="after" hidden>Invite copied. Once it's installed, tap your friend's link again.</p>
+  <a class="open" id="open" hidden>I already have it</a>
+
+<script>
+  // Where "Get Spotted" goes: the public TestFlight link, then the App Store one at launch.
+  var GET_APP_URL = '';
+
+  var code = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  var el = function (id) { return document.getElementById(id); };
+  // iPads call themselves Macs, so a touch screen settles it.
+  var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+
+  if (!apple) {
+    el('what').textContent = 'Spotted is on iPhone. Open this link on yours to join.';
+  } else if (GET_APP_URL) {
+    el('get').href = GET_APP_URL;
+    el('get').hidden = false;
+    el('get').addEventListener('click', function (event) {
+      // Copied here so Spotted can paste it in one tap, even if they never come back to the link.
+      if (!code || !navigator.clipboard) return;
+      event.preventDefault();
+      navigator.clipboard.writeText(location.origin + location.pathname + '?c=' + code).then(function () {
+        el('after').hidden = false;
+      }, function () {}).then(function () { location.href = GET_APP_URL; });
+    });
+  } else {
+    el('what').textContent = "Spotted isn't open to everyone yet. Keep this link, it'll work when it is.";
+  }
+  if (apple && code) {
+    el('open').href = 'spotted://invite/' + code;
+    el('open').hidden = false;
+  }
+</script>
+</body>
+</html>

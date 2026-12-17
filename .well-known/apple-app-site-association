@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["5PRNHV8QTM.com.bglab.spotted"],
+        "components": [{ "/": "/spotted/*", "?": { "c": "?*" } }]
+      }
+    ]
+  }
+}
