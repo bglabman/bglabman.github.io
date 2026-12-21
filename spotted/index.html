@@ -41,17 +41,18 @@
   <a class="open" id="open" hidden>I already have it</a>
 
 <script>
-  // Where "Get Spotted" goes: the public TestFlight link, then the App Store one at launch.
-  var GET_APP_URL = '';
+  // Spotted's App Store page (Apple ID 6840255286). This page asks the App Store whether Spotted is out
+  // yet, so the day Apple releases it, "Get Spotted" appears here by itself, with nothing to change.
+  var APP_ID = '6840255286';
+  var GET_APP_URL = 'https://apps.apple.com/app/id' + APP_ID;
 
   var code = (new URLSearchParams(location.search).get('c') || '').replace(/[^A-Za-z0-9]/g, '').toUpperCase();
   var el = function (id) { return document.getElementById(id); };
   // iPads call themselves Macs, so a touch screen settles it.
   var apple = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
-  if (!apple) {
-    el('what').textContent = 'Spotted is on iPhone. Open this link on yours to join.';
-  } else if (GET_APP_URL) {
+  function showGet() {
+    if (!el('get').hidden) return;
     el('get').href = GET_APP_URL;
     el('get').hidden = false;
     el('get').addEventListener('click', function (event) {
@@ -62,8 +63,33 @@
         el('after').hidden = false;
       }, function () {}).then(function () { location.href = GET_APP_URL; });
     });
-  } else {
+  }
+
+  function notYet() {
     el('what').textContent = "Spotted isn't open to everyone yet. Keep this link, it'll work when it is.";
+  }
+
+  // Apple's lookup answers with no results until Spotted is on the App Store. If the answer never comes
+  // (no signal, a blocker), the button shows anyway: once Spotted is out, a stuck page is the worse fault.
+  function checkAppStore() {
+    var done = false;
+    var settle = function (live) {
+      if (done) return;
+      done = true;
+      if (live) showGet(); else notYet();
+    };
+    window.spottedLookup = function (answer) { settle(!!(answer && answer.resultCount > 0)); };
+    var script = document.createElement('script');
+    script.src = 'https://itunes.apple.com/lookup?id=' + APP_ID + '&entity=software&callback=spottedLookup';
+    script.onerror = function () { settle(true); };
+    document.head.appendChild(script);
+    setTimeout(function () { settle(true); }, 4000);
+  }
+
+  if (!apple) {
+    el('what').textContent = 'Spotted is on iPhone. Open this link on yours to join.';
+  } else {
+    checkAppStore();
   }
   if (apple && code) {
     el('open').href = 'spotted://invite/' + code;
