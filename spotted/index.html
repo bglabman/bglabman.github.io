@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>You're invited to Spotted</title>
-<meta name="description" content="Photograph the plants and animals around you, and race your friends.">
+<title>You're invited to Biota Quota</title>
+<meta name="description" content="Spot 3 animals, plants or insects a day, and race your friends for the crown.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#103E2E">
-<meta property="og:title" content="You're invited to Spotted">
-<meta property="og:description" content="Photograph the plants and animals around you, and race your friends.">
+<meta property="og:title" content="You're invited to Biota Quota">
+<meta property="og:description" content="Spot 3 animals, plants or insects a day, and race your friends for the crown.">
 <meta property="og:image" content="https://bglabman.github.io/spotted/icon.png">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
@@ -34,15 +34,15 @@
 </head>
 <body>
   <img src="icon.png" alt="">
-  <h1>You're invited to Spotted</h1>
-  <p id="what">Photograph the plants and animals around you, and race your friends.</p>
-  <a class="go" id="get" hidden>Get Spotted</a>
+  <h1>You're invited to Biota Quota</h1>
+  <p id="what">Spot 3 animals, plants or insects a day, and race your friends for the crown.</p>
+  <a class="go" id="get" hidden>Get Biota Quota</a>
   <p id="after" hidden>Invite copied. Once it's installed, tap your friend's link again.</p>
   <a class="open" id="open" hidden>I already have it</a>
 
 <script>
-  // Spotted's App Store page (Apple ID 6840255286). This page asks the App Store whether Spotted is out
-  // yet, so the day Apple releases it, "Get Spotted" appears here by itself, with nothing to change.
+  // Biota Quota's App Store page (Apple ID 6840255286). This page asks the App Store whether Biota Quota is out
+  // yet, so the day Apple releases it, "Get Biota Quota" appears here by itself, with nothing to change.
   var APP_ID = '6840255286';
   var GET_APP_URL = 'https://apps.apple.com/app/id' + APP_ID;
 
@@ -56,7 +56,7 @@
     el('get').href = GET_APP_URL;
     el('get').hidden = false;
     el('get').addEventListener('click', function (event) {
-      // Copied here so Spotted can paste it in one tap, even if they never come back to the link.
+      // Copied here so Biota Quota can paste it in one tap, even if they never come back to the link.
       if (!code || !navigator.clipboard) return;
       event.preventDefault();
       navigator.clipboard.writeText(location.origin + location.pathname + '?c=' + code).then(function () {
@@ -66,11 +66,11 @@
   }
 
   function notYet() {
-    el('what').textContent = "Spotted isn't open to everyone yet. Keep this link, it'll work when it is.";
+    el('what').textContent = "Biota Quota isn't open to everyone yet. Keep this link, it'll work when it is.";
   }
 
-  // Apple's lookup answers with no results until Spotted is on the App Store. If the answer never comes
-  // (no signal, a blocker), the button shows anyway: once Spotted is out, a stuck page is the worse fault.
+  // Apple's lookup answers with no results until Biota Quota is on the App Store. If the answer never comes
+  // (no signal, a blocker), the button shows anyway: once Biota Quota is out, a stuck page is the worse fault.
   function checkAppStore() {
     var done = false;
     var settle = function (live) {
@@ -81,7 +81,7 @@
     window.spottedLookup = function (answer) { settle(!!(answer && answer.resultCount > 0)); };
     var script = document.createElement('script');
     // A fresh address every time: Apple keeps a copy of each answer for up to a day, and an old
-    // "not out yet" kept this page closed for hours after Spotted went live (2026-12-21).
+    // "not out yet" kept this page closed for hours after the app went live (2026-12-21).
     script.src = 'https://itunes.apple.com/lookup?id=' + APP_ID + '&entity=software&callback=spottedLookup&t=' + Date.now();
     script.onerror = function () { settle(true); };
     document.head.appendChild(script);
@@ -89,7 +89,7 @@
   }
 
   if (!apple) {
-    el('what').textContent = 'Spotted is on iPhone. Open this link on yours to join.';
+    el('what').textContent = 'Biota Quota is on iPhone. Open this link on yours to join.';
   } else {
     checkAppStore();
   }
