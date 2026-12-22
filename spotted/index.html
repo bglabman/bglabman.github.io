@@ -80,7 +80,9 @@
     };
     window.spottedLookup = function (answer) { settle(!!(answer && answer.resultCount > 0)); };
     var script = document.createElement('script');
-    script.src = 'https://itunes.apple.com/lookup?id=' + APP_ID + '&entity=software&callback=spottedLookup';
+    // A fresh address every time: Apple keeps a copy of each answer for up to a day, and an old
+    // "not out yet" kept this page closed for hours after Spotted went live (2026-12-21).
+    script.src = 'https://itunes.apple.com/lookup?id=' + APP_ID + '&entity=software&callback=spottedLookup&t=' + Date.now();
     script.onerror = function () { settle(true); };
     document.head.appendChild(script);
     setTimeout(function () { settle(true); }, 4000);
